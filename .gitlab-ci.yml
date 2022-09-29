@@ -17,33 +17,48 @@
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
 stages:          # List of stages for jobs, and their order of execution
-  - build
-  - test
-  - deploy
+  - Checkout
+  - CreateTag
+  - SonarQube
+  - Build
+  - Publish
+  - PushTag
 
-build-job:       # This job runs in the build stage, which runs first.
-  stage: build
+checkout-job:       # This job runs in the checkout stage, which runs first.
+  stage: Checkout
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
+    - echo "Checking out..."
+    - echo "Checkout complete."
 
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+create-tag-job:       # This job runs in the checkout stage, which runs first.
+  stage: CreateTag
   script:
-    - echo "Running unit tests... This will take about 20 seconds."
-    - sleep 20
-    - echo "Code coverage is 90%"
+    - echo "Creating tag..."
+    - echo "Tag created."
 
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
+sonarqube-job:   # This job runs in the test stage.
+  stage: SonarQube    # It only starts when the job in the build stage completes successfully.
   script:
-    - echo "Linting code... This will take about 10 seconds."
+    - echo "Running SonarQube... This will take about 5 seconds."
+    - sleep 5
+    - echo "SonarQube stage completed."
+
+build-job:   # This job also runs in the test stage.
+  stage: Build    # It can run at the same time as unit-test-job (in parallel).
+  script:
+    - echo "Building code... This will take about 10 seconds."
     - sleep 10
-    - echo "No lint issues found."
+    - echo "Build completed."
 
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+publish-job:      # This job runs in the deploy stage.
+  stage: Publish  # It only runs when *both* jobs in the test stage complete successfully.
   environment: production
   script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."
+    - echo "Publishing changes..."
+    - echo "Changes successfully published."
+
+publish-tag-job:      # This job runs in the deploy stage.
+  stage: PublishTag  # It only runs when *both* jobs in the test stage complete successfully.
+  script:
+    - echo "Publishing tag..."
+    - echo "Tag successfully published."
