@@ -58,7 +58,7 @@ publish-job:      # This job runs in the deploy stage.
     - echo "Changes successfully published."
 
 publish-tag-job:      # This job runs in the deploy stage.
-  stage: PublishTag  # It only runs when *both* jobs in the test stage complete successfully.
+  stage: PushTag  # It only runs when *both* jobs in the test stage complete successfully.
   script:
-    - echo "Publishing tag..."
-    - echo "Tag successfully published."
+    - echo "Pushing tag..."
+    - echo "Tag successfully pushed."
