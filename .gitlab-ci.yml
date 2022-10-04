@@ -30,35 +30,35 @@ checkout-job:       # This job runs in the checkout stage, which runs first.
     - echo "Checking out..."
     - echo "Checkout complete."
 
-create-tag-job:       # This job runs in the checkout stage, which runs first.
+create-tag-job:       # This job runs in the create tag stage, which runs second.
   stage: CreateTag
   script:
     - echo "Creating tag..."
     - echo "Tag created."
 
-sonarqube-job:   # This job runs in the test stage.
-  stage: SonarQube    # It only starts when the job in the build stage completes successfully.
+sonarqube-job:   # This job runs in the sonarqube stage.
+  stage: SonarQube    # It only starts when the job in the previous stages completes successfully.
   script:
     - echo "Running SonarQube... This will take about 5 seconds."
     - sleep 5
     - echo "SonarQube stage completed."
 
-build-job:   # This job also runs in the test stage.
-  stage: Build    # It can run at the same time as unit-test-job (in parallel).
+build-job:   # This job also runs in the build stage.
+  stage: Build 
   script:
     - echo "Building code... This will take about 10 seconds."
     - sleep 10
     - echo "Build completed."
 
-publish-job:      # This job runs in the deploy stage.
-  stage: Publish  # It only runs when *both* jobs in the test stage complete successfully.
+publish-job:      # This job runs in the publish stage.
+  stage: Publish  # It should only runs when *both* jobs in the test stage complete successfully.
   environment: production
   script:
     - echo "Publishing changes..."
     - echo "Changes successfully published."
 
-publish-tag-job:      # This job runs in the deploy stage.
-  stage: PushTag  # It only runs when *both* jobs in the test stage complete successfully.
+publish-tag-job:      # This job runs in the push tag stage.
+  stage: PushTag  # It only runs when all previous stages complete successfully.
   script:
     - echo "Pushing tag..."
     - echo "Tag successfully pushed."
