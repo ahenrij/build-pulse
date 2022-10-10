@@ -23,6 +23,7 @@ stages:          # List of stages for jobs, and their order of execution
   - Build
   - Publish
   - PushTag
+  - ExtractData
 
 checkout-job:       # This job runs in the checkout stage, which runs first.
   stage: Checkout
@@ -62,3 +63,12 @@ publish-tag-job:      # This job runs in the push tag stage.
   script:
     - echo "Pushing tag..."
     - echo "Tag successfully pushed."
+
+extract-data-job:
+  stage: ExtractData
+  variables:
+    arg: $CI_PIPELINE_ID
+  script:
+    - cd jobs && pip install -r requirements.txt
+    - python3 ./pipeline-data-extraction-job.py arg
+
