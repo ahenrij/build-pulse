@@ -73,6 +73,6 @@ extract-data-job:
     - python3 ./pipeline-data-extraction-job.py $ARG
   artifacts:
     paths:
-      - $FILE_NAME
+      - "./jobs/$FILE_NAME"
     expire_in: 1 week
 
