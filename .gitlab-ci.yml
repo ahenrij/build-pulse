@@ -65,6 +65,7 @@ publish-tag-job:      # This job runs in the push tag stage.
     - echo "Tag successfully pushed."
 
 extract-data-job:
+  image: python:3.9.6
   stage: ExtractData
   variables:
     arg: $CI_PIPELINE_ID
