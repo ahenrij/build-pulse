@@ -40,15 +40,13 @@ create-tag-job:       # This job runs in the create tag stage, which runs second
 sonarqube-job:   # This job runs in the sonarqube stage.
   stage: SonarQube    # It only starts when the job in the previous stages completes successfully.
   script:
-    - echo "Running SonarQube... This will take about 5 seconds."
-    - sleep 5
+    - echo "Running SonarQube..."
     - echo "SonarQube stage completed."
 
 build-job:   # This job also runs in the build stage.
   stage: Build 
   script:
-    - echo "Building code... This will take about 10 seconds."
-    - sleep 10
+    - echo "Building code..."
     - echo "Build completed."
 
 publish-job:      # This job runs in the publish stage.
@@ -70,6 +68,7 @@ extract-data-job:
   variables:
     arg: $CI_PIPELINE_ID
   script:
+    - echo $arg
     - cd jobs && pip install -r requirements.txt
     - python3 ./pipeline-data-extraction-job.py $arg
 
