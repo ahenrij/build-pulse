@@ -67,7 +67,7 @@ extract-data-job:
   stage: ExtractData
   variables:
     ARG: $CI_PIPELINE_ID
-    FILE_NAME: "pipeline_$arg-extracted-data.json"
+    FILE_NAME: "pipeline_$ARG-extracted-data.json"
   script:
     - cd jobs && pip install -r requirements.txt
     - python3 ./pipeline-data-extraction-job.py $ARG
