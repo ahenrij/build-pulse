@@ -67,7 +67,7 @@ extract-data-job:
   stage: ExtractData
   variables:
     arg: $CI_PIPELINE_ID
-    file_name: "pipeline_$arg-extracted-data.cvs"
+    file_name: "pipeline_$arg-extracted-data.csv"
   script:
     - echo $arg
     - echo $file_name
