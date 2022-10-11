@@ -67,8 +67,10 @@ extract-data-job:
   stage: ExtractData
   variables:
     arg: $CI_PIPELINE_ID
+    file_name: 'pipeline_' + $arg + '-extracted-data.cvs'
   script:
     - echo $arg
     - cd jobs && pip install -r requirements.txt
     - python3 ./pipeline-data-extraction-job.py $arg
+    - cat $file_name
 
