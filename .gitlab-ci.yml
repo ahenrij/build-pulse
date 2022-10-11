@@ -71,5 +71,5 @@ extract-data-job:
     arg: $CI_PIPELINE_ID
   script:
     - cd jobs && pip install -r requirements.txt
-    - python3 ./pipeline-data-extraction-job.py arg
+    - python3 ./pipeline-data-extraction-job.py $arg
 
