@@ -66,15 +66,13 @@ extract-data-job:
   image: python:3.9.6
   stage: ExtractData
   variables:
-    arg: $CI_PIPELINE_ID
-    file_name: "pipeline_$arg-extracted-data.json"
+    ARG: $CI_PIPELINE_ID
+    FILE_NAME: "pipeline_$arg-extracted-data.json"
   script:
-    - echo $arg
-    - echo $file_name
     - cd jobs && pip install -r requirements.txt
-    - python3 ./pipeline-data-extraction-job.py $arg
+    - python3 ./pipeline-data-extraction-job.py $ARG
   artifacts:
     paths:
-      - $file_name
+      - $FILE_NAME
     expire_in: 1 week
 
