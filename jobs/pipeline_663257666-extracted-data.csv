@@ -1,206 +1,0 @@
-,job_id,success,stage,name,started_at,finished_at,duration,logs
-0,3153216244,failed,ExtractData,extract-data-job,2022-10-11T00:37:01.795Z,2022-10-11T00:37:54.594Z,52.799005,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-3.shared.runners-manager.gitlab.com/default Jhc_Jxvh[0;m
-section_start:1665448622:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image python:3.9.6 ...[0;m
-[0KPulling docker image python:3.9.6 ...[0;m
-[0KUsing docker image sha256:1e76b28bfd4e5803f6f6176a35567bd6347e552d6221d5fc62133888c8caf496 for python:3.9.6 with digest python@sha256:2bd64896cf4ff75bf91a513358457ed09d890715d9aa6bb602323aedbee84d14 ...[0;m
-section_end:1665448651:prepare_executor[0Ksection_start:1665448651:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-jhcjxvh-project-39737093-concurrent-0 via runner-jhcjxvh-shared-1665448577-5645f414...
-section_end:1665448654:prepare_script[0Ksection_start:1665448654:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448656:get_sources[0Ksection_start:1665448656:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:1e76b28bfd4e5803f6f6176a35567bd6347e552d6221d5fc62133888c8caf496 for python:3.9.6 with digest python@sha256:2bd64896cf4ff75bf91a513358457ed09d890715d9aa6bb602323aedbee84d14 ...[0;m
-[32;1m$ echo $arg[0;m
-663257666
-[32;1m$ echo $file_name[0;m
-pipeline_663257666-extracted-data.csv
-[32;1m$ cd jobs && pip install -r requirements.txt[0;m
-Collecting certifi==2022.9.24
-  Downloading certifi-2022.9.24-py3-none-any.whl (161 kB)
-Collecting charset-normalizer==2.1.1
-  Downloading charset_normalizer-2.1.1-py3-none-any.whl (39 kB)
-Collecting idna==3.4
-  Downloading idna-3.4-py3-none-any.whl (61 kB)
-Collecting numpy==1.23.3
-  Downloading numpy-1.23.3-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.1 MB)
-Collecting pandas==1.5.0
-  Downloading pandas-1.5.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
-Collecting python-dateutil==2.8.2
-  Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
-Collecting pytz==2022.4
-  Downloading pytz-2022.4-py2.py3-none-any.whl (500 kB)
-Collecting requests==2.28.1
-  Downloading requests-2.28.1-py3-none-any.whl (62 kB)
-Collecting six==1.16.0
-  Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
-Collecting urllib3==1.26.12
-  Downloading urllib3-1.26.12-py2.py3-none-any.whl (140 kB)
-Installing collected packages: six, urllib3, pytz, python-dateutil, numpy, idna, charset-normalizer, certifi, requests, pandas
-Successfully installed certifi-2022.9.24 charset-normalizer-2.1.1 idna-3.4 numpy-1.23.3 pandas-1.5.0 python-dateutil-2.8.2 pytz-2022.4 requests-2.28.1 six-1.16.0 urllib3-1.26.12
-WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
-WARNING: You are using pip version 21.2.4; however, version 22.2.2 is available.
-You should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.
-[32;1m$ python3 ./pipeline-data-extraction-job.py $arg[0;m
-[32;1m$ cat $file_name[0;m
-cat: pipeline_663257666-extracted-data.csv: No such file or directory
-section_end:1665448672:step_script[0Ksection_start:1665448672:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448672:cleanup_file_variables[0K[31;1mERROR: Job failed: exit code 1
-[0;m
-"
-1,3153216243,success,PushTag,publish-tag-job,2022-10-11T00:36:47.827Z,2022-10-11T00:37:01.521Z,13.693636,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-3.shared.runners-manager.gitlab.com/default Jhc_Jxvh[0;m
-section_start:1665448608:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448616:prepare_executor[0Ksection_start:1665448616:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-jhcjxvh-project-39737093-concurrent-0 via runner-jhcjxvh-shared-1665448570-1c5a357d...
-section_end:1665448617:prepare_script[0Ksection_start:1665448617:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448618:get_sources[0Ksection_start:1665448618:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Pushing tag...""[0;m
-Pushing tag...
-[32;1m$ echo ""Tag successfully pushed.""[0;m
-Tag successfully pushed.
-section_end:1665448619:step_script[0Ksection_start:1665448619:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448619:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
-2,3153216242,success,Publish,publish-job,2022-10-11T00:36:35.869Z,2022-10-11T00:36:47.144Z,11.275228,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-4.shared.runners-manager.gitlab.com/default ntHFEtyX[0;m
-section_start:1665448596:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448601:prepare_executor[0Ksection_start:1665448601:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-nthfetyx-project-39737093-concurrent-0 via runner-nthfetyx-shared-1665448436-a92875cb...
-section_end:1665448602:prepare_script[0Ksection_start:1665448602:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448603:get_sources[0Ksection_start:1665448603:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Publishing changes...""[0;m
-Publishing changes...
-[32;1m$ echo ""Changes successfully published.""[0;m
-Changes successfully published.
-section_end:1665448604:step_script[0Ksection_start:1665448604:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448605:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
-3,3153216241,success,Build,build-job,2022-10-11T00:36:23.773Z,2022-10-11T00:36:35.389Z,11.616262,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-3.shared.runners-manager.gitlab.com/default Jhc_Jxvh[0;m
-section_start:1665448584:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448589:prepare_executor[0Ksection_start:1665448589:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-jhcjxvh-project-39737093-concurrent-0 via runner-jhcjxvh-shared-1665448509-fb948311...
-section_end:1665448590:prepare_script[0Ksection_start:1665448590:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448591:get_sources[0Ksection_start:1665448591:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Building code...""[0;m
-Building code...
-[32;1m$ echo ""Build completed.""[0;m
-Build completed.
-section_end:1665448592:step_script[0Ksection_start:1665448592:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448593:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
-4,3153216240,success,SonarQube,sonarqube-job,2022-10-11T00:36:11.886Z,2022-10-11T00:36:23.385Z,11.499056,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-4.shared.runners-manager.gitlab.com/default ntHFEtyX[0;m
-section_start:1665448572:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448577:prepare_executor[0Ksection_start:1665448577:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-nthfetyx-project-39737093-concurrent-0 via runner-nthfetyx-shared-1665448495-8c2b66e2...
-section_end:1665448578:prepare_script[0Ksection_start:1665448578:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448579:get_sources[0Ksection_start:1665448579:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Running SonarQube...""[0;m
-Running SonarQube...
-[32;1m$ echo ""SonarQube stage completed.""[0;m
-SonarQube stage completed.
-section_end:1665448580:step_script[0Ksection_start:1665448580:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448581:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
-5,3153216238,success,CreateTag,create-tag-job,2022-10-11T00:35:59.783Z,2022-10-11T00:36:11.498Z,11.715388,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-3.shared.runners-manager.gitlab.com/default Jhc_Jxvh[0;m
-section_start:1665448560:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448566:prepare_executor[0Ksection_start:1665448566:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-jhcjxvh-project-39737093-concurrent-0 via runner-jhcjxvh-shared-1665448510-c07b0bea...
-section_end:1665448566:prepare_script[0Ksection_start:1665448566:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448568:get_sources[0Ksection_start:1665448568:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Creating tag...""[0;m
-Creating tag...
-[32;1m$ echo ""Tag created.""[0;m
-Tag created.
-section_end:1665448569:step_script[0Ksection_start:1665448569:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448569:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
-6,3153216237,success,Checkout,checkout-job,2022-10-11T00:35:45.136Z,2022-10-11T00:35:59.367Z,14.231149,"[0KRunning with gitlab-runner 15.4.0~beta.5.gdefc7017 (defc7017)[0;m
-[0K  on green-2.shared.runners-manager.gitlab.com/default ns46NMmJ[0;m
-section_start:1665448545:prepare_executor[0K[0K[36;1mPreparing the ""docker+machine"" executor[0;m[0;m
-[0KUsing Docker executor with image ruby:2.5 ...[0;m
-[0KPulling docker image ruby:2.5 ...[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-section_end:1665448554:prepare_executor[0Ksection_start:1665448554:prepare_script[0K[0K[36;1mPreparing environment[0;m[0;m
-Running on runner-ns46nmmj-project-39737093-concurrent-0 via runner-ns46nmmj-shared-1665448506-c11f3881...
-section_end:1665448554:prepare_script[0Ksection_start:1665448554:get_sources[0K[0K[36;1mGetting source from Git repository[0;m[0;m
-[32;1m$ eval ""$CI_PRE_CLONE_SCRIPT""[0;m
-[32;1mFetching changes with git depth set to 20...[0;m
-Initialized empty Git repository in /builds/baptiste-mouton/pipeline-data-extraction/.git/
-[32;1mCreated fresh repository.[0;m
-[32;1mChecking out 8b0cbdea as main...[0;m
-
-[32;1mSkipping Git submodules setup[0;m
-section_end:1665448556:get_sources[0Ksection_start:1665448556:step_script[0K[0K[36;1mExecuting ""step_script"" stage of the job script[0;m[0;m
-[0KUsing docker image sha256:27d049ce98db4e55ddfaec6cd98c7c9cfd195bc7e994493776959db33522383b for ruby:2.5 with digest ruby@sha256:ecc3e4f5da13d881a415c9692bb52d2b85b090f38f4ad99ae94f932b3598444b ...[0;m
-[32;1m$ echo ""Checking out...""[0;m
-Checking out...
-[32;1m$ echo ""Checkout complete.""[0;m
-Checkout complete.
-section_end:1665448557:step_script[0Ksection_start:1665448557:cleanup_file_variables[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
-section_end:1665448557:cleanup_file_variables[0K[32;1mJob succeeded[0;m
-"
