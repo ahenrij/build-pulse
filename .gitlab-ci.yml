@@ -69,10 +69,9 @@ extract-data-job:
     ARG: $CI_PIPELINE_ID
     FILE_NAME: "pipeline_$ARG-extracted-data.json"
   script:
-    - echo "${GITLAB_PERSONAL_ACCESS_TOKEN}"
-    - echo "${GITLAB_REPO_ROOT_URL}"
     - echo GITLAB_PERSONAL_ACCESS_TOKEN=${GITLAB_PERSONAL_ACCESS_TOKEN} >> .env
     - echo GITLAB_REPO_ROOT_URL=${GITLAB_REPO_ROOT_URL} >> .env
+    - cat .env
     - cd jobs && pip install -r requirements.txt
     - python3 ./pipeline-data-extraction-job.py $ARG
   artifacts:
