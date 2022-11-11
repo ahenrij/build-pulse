@@ -29,8 +29,3 @@ def extract_pipeline_data(pipeline: Pipeline):
         print(pipeline.json())
     
     #TODO: Find a way to persist this data
-
-
-
-
-
