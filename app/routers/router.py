@@ -16,6 +16,7 @@ def extract_pipeline_data(pipeline: Pipeline):
 
     if(pipeline.object_attributes.status == 'running'):
         #We want to wait for the pipeline to be ran to extract its data
+        print("PIPELINE RUNNING:", pipeline)
         return
 
     endpoint = "https://gitlab.com/api/v4/projects/" + str(pipeline.project.id)

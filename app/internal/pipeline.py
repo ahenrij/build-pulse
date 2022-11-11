@@ -1,5 +1,6 @@
 from internal.job import Job
 from pydantic import BaseModel
+from typing import Optional
 
 
 class Project(BaseModel):
@@ -14,9 +15,9 @@ class PipelineInfo(BaseModel):
     source: str
     status: str
     stages: list[str]
-    created_at: str
-    finished_at: str
-    duration: int
+    created_at: Optional[str] = None
+    finished_at: Optional[str] = None
+    duration: Optional[str] = None
 
 class Pipeline(BaseModel):
     object_attributes: PipelineInfo
