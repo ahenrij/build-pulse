@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from fastapi import Header, HTTPException
 
-
+## MIDDLEWARES
 def get_token_header(x_gitlab_token: str = Header()):
     """Middleware that ensures that the requests headers bear the appropriate token"""
     if x_gitlab_token != "my-secret-token":
