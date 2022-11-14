@@ -1,7 +1,7 @@
 import os
 
-from dotenv import load_dotenv
 from fastapi import Header, HTTPException
+
 
 ## MIDDLEWARES
 def get_token_header(x_gitlab_token: str = Header()):
@@ -11,5 +11,4 @@ def get_token_header(x_gitlab_token: str = Header()):
 
 def set_gpat_header_token():
     """Middleware that sets GitLab Personnal Access Token"""
-    load_dotenv()
     return {"PRIVATE-TOKEN": os.getenv("GITLAB_PERSONAL_ACCESS_TOKEN")}
