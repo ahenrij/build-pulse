@@ -25,9 +25,10 @@ class Pipeline(BaseModel):
     object_attributes: PipelineInfo
     builds: list[Job]
     project: Project
+
     def toJSON(self):
         return json.dumps(self, default=lambda o: o.__dict__, 
-            sort_keys=True, indent=4)
+            indent=4)
 
 """
 GitLab pipeline webhook body:
