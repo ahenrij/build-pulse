@@ -21,6 +21,7 @@ stages:          # List of stages for jobs, and their order of execution
   - CreateTag
   - SonarQube
   - Build
+  - Test
   - Publish
   - PushTag
 
@@ -48,6 +49,17 @@ build-job:   # This job also runs in the build stage.
     - echo "Building code..."
     - echo "Build completed."
 
+test:
+  stage: Test
+  before_script:
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - cd app
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - python -m pytest
+  
 publish-job:      # This job runs in the publish stage.
   stage: Publish  # It should only runs when *both* jobs in the test stage complete successfully.
   environment: production
