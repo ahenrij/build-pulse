@@ -51,7 +51,7 @@ build-job:   # This job also runs in the build stage.
 
 test:
   stage: Test
-  image: python:3.8
+  image: python:3.9.6
   before_script:
     - python -m venv .venv
     - source .venv/bin/activate
@@ -59,6 +59,10 @@ test:
     - pip install --upgrade pip
     - pip install -r requirements.txt
   script:
+    - echo GITLAB_PERSONAL_ACCESS_TOKEN=$GITLAB_PERSONAL_ACCESS_TOKEN >> .env
+    - echo GITLAB_REPO_ROOT_URL=$GITLAB_REPO_ROOT_URL >> .env
+    - echo LOGSTASH_ENDPOINT=$LOGSTASH_ENDPOINT >> .env
+    - echo X_GITLAB_TOKEN=$X_GITLAB_TOKEN >> .env
     - python -m pytest
   
 publish-job:      # This job runs in the publish stage.
