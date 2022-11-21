@@ -1,7 +1,7 @@
-import os
 
 import requests
-from dependencies import get_token_header, set_gpat_header_token
+from dependencies import (LOGSTASH_ENDPOINT,
+                          get_token_header, set_gpat_header_token)
 from fastapi import APIRouter, Depends, Response
 from internal.pipeline import Pipeline
 from pydantic import ValidationError
@@ -16,7 +16,7 @@ def load_data(pipeline: Pipeline):
     """Load data into the first persistence layer using Logstash"""
     headers = {'Content-type': 'application/json'}
     try:
-        logstash_endpoint = os.getenv("LOGSTASH_ENDPOINT")
+        logstash_endpoint = LOGSTASH_ENDPOINT
         requests.post(logstash_endpoint, headers=headers, data=pipeline.toJSON())
     except requests.exceptions.ConnectionError:
         print("Connection to Logstash failed.")
