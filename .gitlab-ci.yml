@@ -51,6 +51,7 @@ build-job:   # This job also runs in the build stage.
 
 test:
   stage: Test
+  image: python:3.8
   before_script:
     - python -m venv .venv
     - source .venv/bin/activate
