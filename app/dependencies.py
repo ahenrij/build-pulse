@@ -1,5 +1,6 @@
 import os
 
+import requests
 from dotenv import load_dotenv
 from fastapi import Header, HTTPException
 
@@ -20,3 +21,9 @@ def get_token_header(x_gitlab_token: str = Header()):
 def set_gpat_header_token():
     """Middleware that sets GitLab Personnal Access Token"""
     return {"PRIVATE-TOKEN": GITLAB_PERSONAL_ACCESS_TOKEN}
+
+## Utility functions
+def check_endpoint(endpoint: str):
+    """Checks if the specified endpoint is up and running"""
+    resp = requests.get(endpoint, headers=set_gpat_header_token())
+    return resp.status_code == 200

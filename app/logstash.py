@@ -1,6 +1,6 @@
 import requests
 from fastapi import HTTPException
-from internal.pipeline import Pipeline
+from models.pipeline import Pipeline
 
 def check_connection(logstash_endpoint: str):
     res = requests.get(logstash_endpoint)

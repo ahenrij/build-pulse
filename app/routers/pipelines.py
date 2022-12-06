@@ -4,7 +4,7 @@ import requests
 from dependencies import (LOGSTASH_ENDPOINT, get_token_header,
                           set_gpat_header_token)
 from fastapi import APIRouter, Depends, HTTPException, Response
-from internal.pipeline import Pipeline
+from models.pipeline import Pipeline
 from pydantic import ValidationError
 
 router = APIRouter(
@@ -34,11 +34,15 @@ def extract_pipeline_data(pipeline: Pipeline):
 
         if check_endpoint(endpoint):
             for job in pipeline.builds:
-                job.logs = extract_job_logs(endpoint, job.id)
+                req = f"{endpoint}/jobs/{str(job.id)}/trace"
+                logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
+                job.logs = logs
         else:
             raise HTTPException(status_code=404, detail="Project not found")
             
         pipeline.json()
+        print(pipeline)
+
         logstash.load_data(pipeline, LOGSTASH_ENDPOINT)
 
     except ValidationError:

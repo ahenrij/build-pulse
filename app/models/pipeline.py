@@ -1,7 +1,7 @@
 import json
 from typing import Optional
 
-from internal.job import Job
+from models.job import Job
 from pydantic import BaseModel
 
 
