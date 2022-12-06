@@ -1,9 +1,9 @@
 from fastapi import FastAPI
-from routers import router
+from routers import pipelines
 
 app = FastAPI()
 
-app.include_router(router.router)
+app.include_router(pipelines.router)
 
 @app.get("/")
 def root():
