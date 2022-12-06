@@ -59,9 +59,3 @@ def test_no_data_webhook():
   header = {"x-gitlab-token": X_GITLAB_TOKEN}
   response = client.post("pipelines/data-extraction", headers=header)
   assert response.status_code == 422
-
-def test_webhook():
-    data = json.dumps(dummy_data, indent = 4)
-    header = {"x-gitlab-token": X_GITLAB_TOKEN}
-    response = client.post("pipelines/data-extraction", headers=header, data=data)
-    assert response.status_code == 200
