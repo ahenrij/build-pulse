@@ -17,25 +17,11 @@
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
 stages:          # List of stages for jobs, and their order of execution
-  - Checkout
-  - CreateTag
   - SonarQube
   - Build
   - Test
   - Publish
   - PushTag
-
-checkout-job:       # This job runs in the checkout stage, which runs first.
-  stage: Checkout
-  script:
-    - echo "Checking out..."
-    - echo "Checkout complete."
-
-create-tag-job:       # This job runs in the create tag stage, which runs second.
-  stage: CreateTag
-  script:
-    - echo "Creating tag..."
-    - echo "Tag created."
 
 sonarqube-job:   # This job runs in the sonarqube stage.
   stage: SonarQube    # It only starts when the job in the previous stages completes successfully.
@@ -65,15 +51,15 @@ test:
     - echo X_GITLAB_TOKEN=$X_GITLAB_TOKEN >> .env
     - python -m pytest
   
-publish-job:      # This job runs in the publish stage.
-  stage: Publish  # It should only runs when *both* jobs in the test stage complete successfully.
+publish-job:
+  stage: Publish
   environment: production
   script:
     - echo "Publishing changes..."
     - echo "Changes successfully published."
 
-publish-tag-job:      # This job runs in the push tag stage.
-  stage: PushTag  # It only runs when all previous stages complete successfully.
+publish-tag-job:
+  stage: PushTag
   script:
     - echo "Pushing tag..."
     - echo "Tag successfully pushed."
