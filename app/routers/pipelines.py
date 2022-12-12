@@ -37,7 +37,6 @@ def extract_pipeline_data(pipeline: Pipeline):
             job.logs = logs
 
     except ValidationError:
-        print(pipeline)
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
 
     try:
