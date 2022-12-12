@@ -1,10 +1,10 @@
 
-import logstash
 import requests
 from dependencies import (LOGSTASH_ENDPOINT, get_token_header,
                           set_gpat_header_token)
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException
 from models.pipeline import Pipeline
+from output.logstash import load_data
 from pydantic import ValidationError
 
 router = APIRouter(
@@ -27,7 +27,7 @@ def extract_pipeline_data(pipeline: Pipeline):
     """Route that handles POST requests from webhooks. Returns status 200 to avoid repeated webhooks from GitLab."""
     try:
         if(pipeline.object_attributes.finished_at == None):
-            #We want to wait for the pipeline to be ran to extract its data
+            #wait for the pipeline to be ran to extract its data
             return
 
         endpoint = f"https://gitlab.com/api/v4/projects/{str(pipeline.project.id)}"
@@ -43,9 +43,10 @@ def extract_pipeline_data(pipeline: Pipeline):
         pipeline.json()
         print(pipeline)
 
-        logstash.load_data(pipeline, LOGSTASH_ENDPOINT)
-
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
-    except HTTPException:
+
+    try:
+        load_data(pipeline, LOGSTASH_ENDPOINT)
+    except:
         raise HTTPException(status_code=500, detail="Connection to logstash failed...")
