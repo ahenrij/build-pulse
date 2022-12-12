@@ -1,7 +1,7 @@
 
 import requests
 from dependencies import (LOGSTASH_ENDPOINT, get_token_header,
-                          set_gpat_header_token)
+                          set_gpat_header_token, check_endpoint)
 from fastapi import APIRouter, Depends, HTTPException
 from models.pipeline import Pipeline
 from output.logstash import load_data
@@ -12,10 +12,6 @@ router = APIRouter(
     tags=["pipelines"],
     dependencies=[Depends(get_token_header)]
 )       
-
-def check_endpoint(endpoint: str):
-    resp = requests.get(endpoint, headers=set_gpat_header_token())
-    return resp.status_code == 200
 
 def extract_job_logs(endpoint: str, job_id: int):
     req = f"{endpoint}/jobs/{str(job_id)}/trace"
@@ -32,21 +28,19 @@ def extract_pipeline_data(pipeline: Pipeline):
 
         endpoint = f"https://gitlab.com/api/v4/projects/{str(pipeline.project.id)}"
 
-        if check_endpoint(endpoint):
-            for job in pipeline.builds:
-                req = f"{endpoint}/jobs/{str(job.id)}/trace"
-                logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
-                job.logs = logs
-        else:
+        if not check_endpoint(endpoint):
             raise HTTPException(status_code=404, detail="Project not found")
-            
-        pipeline.json()
-        print(pipeline)
+               
+        for job in pipeline.builds:
+            req = f"{endpoint}/jobs/{str(job.id)}/trace"
+            logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
+            job.logs = logs
 
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
 
     try:
+        pipeline.json()
         load_data(pipeline, LOGSTASH_ENDPOINT)
     except:
         raise HTTPException(status_code=500, detail="Connection to logstash failed...")

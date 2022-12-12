@@ -10,8 +10,6 @@ def load_data(pipeline: Pipeline, logstash_endpoint: str):
     """Load data into the first persistence layer using Logstash"""
     headers = {'Content-type': 'application/json'}
 
-    try:
-        requests.post(logstash_endpoint, headers=headers, data=pipeline.toJSON())
-    except HTTPException:
-        print("raise exception logstash")
+    if not check_connection():
         raise HTTPException
+    requests.post(logstash_endpoint, headers=headers, data=pipeline.toJSON())
