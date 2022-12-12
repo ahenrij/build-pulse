@@ -22,7 +22,7 @@ def extract_job_logs(endpoint: str, job_id: int):
 def extract_pipeline_data(pipeline: Pipeline):
     """Route that handles POST requests from webhooks. Returns status 200 to avoid repeated webhooks from GitLab."""
     try:
-        if(pipeline.object_attributes.finished_at == None):
+        if(pipeline.object_attributes.finished_at is None):
             #wait for the pipeline to be ran to extract its data
             return
 
@@ -37,6 +37,7 @@ def extract_pipeline_data(pipeline: Pipeline):
             job.logs = logs
 
     except ValidationError:
+        print(pipeline)
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
 
     try:
