@@ -1,15 +1,13 @@
 import json
 from typing import Optional
 
+from models.commit import Commit
 from models.job import Job
+from models.project import Project
 from pydantic import BaseModel
 
 
-class Project(BaseModel):
-    id: int
-    web_url: str
-
-class PipelineInfo(BaseModel):
+class PipelineInformation(BaseModel):
     """Model that represents the data that we want to persist from a pipeline"""
     id: int
     iid: int
@@ -22,9 +20,10 @@ class PipelineInfo(BaseModel):
     duration: Optional[str] = None
 
 class Pipeline(BaseModel):
-    object_attributes: PipelineInfo
+    object_attributes: PipelineInformation
     builds: list[Job]
     project: Project
+    commit: Optional[Commit]
 
     def toJSON(self):
         return json.dumps(self, default=lambda o: o.__dict__, 
