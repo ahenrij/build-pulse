@@ -20,8 +20,6 @@ stages:          # List of stages for jobs, and their order of execution
   - SonarQube
   - Build
   - Test
-  - Publish
-  - PushTag
 
 sonarqube-job:   # This job runs in the sonarqube stage.
   stage: SonarQube    # It only starts when the job in the previous stages completes successfully.
@@ -50,16 +48,3 @@ test:
     - echo LOGSTASH_ENDPOINT=$LOGSTASH_ENDPOINT >> .env
     - echo X_GITLAB_TOKEN=$X_GITLAB_TOKEN >> .env
     - python -m pytest
-  
-publish-job:
-  stage: Publish
-  environment: production
-  script:
-    - echo "Publishing changes..."
-    - echo "Changes successfully published."
-
-publish-tag-job:
-  stage: PushTag
-  script:
-    - echo "Pushing tag..."
-    - echo "Tag successfully pushed."
