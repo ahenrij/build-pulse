@@ -19,7 +19,7 @@ GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
 def extract_job_logs(job_id: int):
     """Extracts a job's logs from a GitLab endpoint"""
 
-    req = f"{GITLAB_ROOT_ENDPOINT}/jobs/{str(job_id)}/trace"
+    req = f"{GITLAB_ROOT_ENDPOINT}jobs/{str(job_id)}/trace"
     logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
     return logs
 
