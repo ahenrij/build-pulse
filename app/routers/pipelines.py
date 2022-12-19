@@ -16,10 +16,10 @@ router = APIRouter(
 
 GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
 
-def extract_job_logs(job_id: int):
+def extract_job_logs(job_id: int, endpoint: str):
     """Extracts a job's logs from a GitLab endpoint"""
 
-    req = f"{GITLAB_ROOT_ENDPOINT}jobs/{str(job_id)}/trace"
+    req = f"{endpoint}/jobs/{str(job_id)}/trace"
     logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
     return logs
 
@@ -39,7 +39,8 @@ def extract_pipeline_data(pipeline: Pipeline):
             raise HTTPException(status_code=404, detail="Project not found")
                
         for job in pipeline.builds:
-            job.logs = extract_job_logs(job.id)
+            print(job.id)
+            job.logs = extract_job_logs(job.id, endpoint)
 
         pipeline.json()
         load_data(pipeline)
