@@ -1,8 +1,16 @@
+import os
+
 import requests
 from models.pipeline import Pipeline
 
-def load_data(pipeline: Pipeline, logstash_endpoint: str):
+LOGSTASH_ENDPOINT = os.getenv('LOGSTASH_ENDPOINT')
+
+def load_data(pipeline: Pipeline):
     """Load data into the first persistence layer using Logstash"""
+    
+    if LOGSTASH_ENDPOINT == "":
+        raise ValueError("Unable to find Logstash endpoint in the configuration file...")
+
     headers = {'Content-type': 'application/json'}
 
-    requests.post(logstash_endpoint, headers=headers, data=pipeline.toJSON())
+    requests.post(LOGSTASH_ENDPOINT, headers=headers, data=pipeline.toJSON())

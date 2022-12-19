@@ -1,11 +1,12 @@
 
 import requests
-from dependencies import (LOGSTASH_ENDPOINT, get_token_header,
-                          set_gpat_header_token, check_endpoint)
+from dependencies import (check_endpoint, get_token_header,
+                          set_gpat_header_token)
 from fastapi import APIRouter, Depends, HTTPException
 from models.pipeline import Pipeline
 from output.logstash import load_data
 from pydantic import ValidationError
+from requests import exceptions
 
 router = APIRouter(
     prefix="/pipelines",
@@ -13,34 +14,36 @@ router = APIRouter(
     dependencies=[Depends(get_token_header)]
 )       
 
-def extract_job_logs(endpoint: str, job_id: int):
-    req = f"{endpoint}/jobs/{str(job_id)}/trace"
+GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
+
+def extract_job_logs(job_id: int):
+    """Extracts a job's logs from a GitLab endpoint"""
+
+    req = f"{GITLAB_ROOT_ENDPOINT}/jobs/{str(job_id)}/trace"
     logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
     return logs
 
+
 @router.post("/data-extraction")
 def extract_pipeline_data(pipeline: Pipeline):
-    """Route that handles POST requests from webhooks. Returns status 200 to avoid repeated webhooks from GitLab."""
+    """Route that handles POST requests to process webhooks."""
+
     try:
         if(pipeline.object_attributes.finished_at is None):
-            #wait for the pipeline to be ran to extract its data
+            #wait for the pipeline to be ran before extracting its data
             return
 
-        endpoint = f"https://gitlab.com/api/v4/projects/{str(pipeline.project.id)}"
+        endpoint = GITLAB_ROOT_ENDPOINT + str(pipeline.project.id)
 
         if not check_endpoint(endpoint):
             raise HTTPException(status_code=404, detail="Project not found")
                
         for job in pipeline.builds:
-            req = f"{endpoint}/jobs/{str(job.id)}/trace"
-            logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
-            job.logs = logs
+            job.logs = extract_job_logs(job.id)
 
+        pipeline.json()
+        load_data(pipeline)
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
-
-    try:
-        pipeline.json()
-        load_data(pipeline, LOGSTASH_ENDPOINT)
-    except:
+    except (exceptions.RequestException):
         raise HTTPException(status_code=500, detail="Connection to logstash failed...")
