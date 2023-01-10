@@ -39,7 +39,6 @@ def extract_pipeline_data(pipeline: Pipeline):
             raise HTTPException(status_code=404, detail="Project not found")
                
         for job in pipeline.builds:
-            print(job.id)
             job.logs = extract_job_logs(job.id, endpoint)
 
         pipeline.json()
