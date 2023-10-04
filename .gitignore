@@ -1,6 +1,7 @@
 .env
+*.pytest_cache
 venv/
-
 *.DS_STORE
 *.csv
 *.json
+*.DS_STORE

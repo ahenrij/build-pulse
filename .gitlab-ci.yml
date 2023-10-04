@@ -17,25 +17,9 @@
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
 stages:          # List of stages for jobs, and their order of execution
-  - Checkout
-  - CreateTag
   - SonarQube
   - Build
-  - Publish
-  - PushTag
-  - ExtractData
-
-checkout-job:       # This job runs in the checkout stage, which runs first.
-  stage: Checkout
-  script:
-    - echo "Checking out..."
-    - echo "Checkout complete."
-
-create-tag-job:       # This job runs in the create tag stage, which runs second.
-  stage: CreateTag
-  script:
-    - echo "Creating tag..."
-    - echo "Tag created."
+  - Test
 
 sonarqube-job:   # This job runs in the sonarqube stage.
   stage: SonarQube    # It only starts when the job in the previous stages completes successfully.
@@ -49,32 +33,18 @@ build-job:   # This job also runs in the build stage.
     - echo "Building code..."
     - echo "Build completed."
 
-publish-job:      # This job runs in the publish stage.
-  stage: Publish  # It should only runs when *both* jobs in the test stage complete successfully.
-  environment: production
-  script:
-    - echo "Publishing changes..."
-    - echo "Changes successfully published."
-
-publish-tag-job:      # This job runs in the push tag stage.
-  stage: PushTag  # It only runs when all previous stages complete successfully.
-  script:
-    - echo "Pushing tag..."
-    - echo "Tag successfully pushed."
-
-extract-data-job:
+test:
+  stage: Test
   image: python:3.9.6
-  stage: ExtractData
-  variables:
-    ARG: $CI_PIPELINE_ID
-    FILE_NAME: "pipeline_$ARG-extracted-data.json"
+  before_script:
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - cd app
   script:
     - echo GITLAB_PERSONAL_ACCESS_TOKEN=$GITLAB_PERSONAL_ACCESS_TOKEN >> .env
     - echo GITLAB_REPO_ROOT_URL=$GITLAB_REPO_ROOT_URL >> .env
-    - cd jobs && pip install -r requirements.txt
-    - python3 ./pipeline-data-extraction-job.py $ARG
-  artifacts:
-    paths:
-      - "./jobs/$FILE_NAME"
-    expire_in: 1 week
-
+    - echo LOGSTASH_ENDPOINT=$LOGSTASH_ENDPOINT >> .env
+    - echo X_GITLAB_TOKEN=$X_GITLAB_TOKEN >> .env
+    - python -m pytest
