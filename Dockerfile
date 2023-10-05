@@ -1,18 +1,41 @@
-FROM python:3.9
+# ======================================== #
+#               Base Image                 #
+# ======================================== #
+FROM python:3.10.5-slim-buster as base
 
-# 
-WORKDIR /code
+# Install missing packages and poetry
+RUN apt-get update \ 
+    && apt-get install -y --no-install-recommends curl \
+    && curl -sSL https://install.python-poetry.org | python3 - \
+    && apt-get remove --purge -y curl \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
 
-# 
-COPY ./requirements.txt /code/requirements.txt
+# Copy package config files and deps installation script
+COPY ./pyproject.toml ./poetry.lock ./scripts/poetry-install.sh ./
 
-# 
-RUN pip install --no-cache-dir --upgrade -r /code/requirements.txt
+ENV PATH="/root/.local/bin:$PATH"
 
-# 
-COPY ./app /code/app
+# Install dependencies
+RUN poetry config virtualenvs.create false \
+  && chmod +x ./poetry-install.sh \
+  && ./poetry-install.sh \
+  && poetry run pip cache purge
 
-ENV PYTHONPATH "${PYTHONPATH}:./app"
+# Copy application files
+COPY . .
 
-# 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+RUN chmod +x scripts/start.sh
+
+# Start the API
+CMD ["scripts/start.sh"]
+
+
+# ======================================== #
+#              Testing Image               #
+# ======================================== #
+FROM base AS test
+
+# Install dev dependencies
+RUN ./poetry-install.sh -d \
+  && poetry run pip cache purge
