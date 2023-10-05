@@ -6,7 +6,7 @@ from app.dependencies import (
     set_gpat_header_token
 )
 from app.models.pipeline import Pipeline
-from app.output.logstash import load_data
+from app.storage import elastic_storage
 from pydantic import ValidationError
 from requests import exceptions
 
@@ -42,7 +42,7 @@ def extract_pipeline_data(pipeline: Pipeline):
             job.logs = extract_job_logs(job.id, endpoint)
 
         pipeline.json()
-        load_data(pipeline)
+        elastic_storage.store(pipeline)
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
     except (exceptions.RequestException):
