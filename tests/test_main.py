@@ -1,6 +1,6 @@
 import json
 
-from dependencies import X_GITLAB_TOKEN
+from app import dependencies
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -56,6 +56,6 @@ def test_wrong_token_webhook():
     assert response.status_code == 400
 
 def test_no_data_webhook():
-  header = {"x-gitlab-token": X_GITLAB_TOKEN}
+  header = {"x-gitlab-token": dependencies.X_GITLAB_TOKEN}
   response = client.post("pipelines/data-extraction", headers=header)
   assert response.status_code == 422
