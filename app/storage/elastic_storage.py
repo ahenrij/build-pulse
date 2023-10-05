@@ -1,7 +1,6 @@
 import logging
 import requests
 
-from app.models import Pipeline
 from app.core.config import settings
 from .abstract_storage import AbstractStorage
 
@@ -14,7 +13,7 @@ class ElasticStorage(AbstractStorage):
         super().__init__()
         self._logger = logging.getLogger(__name__)
 
-    def store(self, pipeline: Pipeline) -> bool:
+    def store(self, pipeline: any) -> bool:
         """Store data through logstash."""
         headers = {"Content-type": "application/json"}
         try:

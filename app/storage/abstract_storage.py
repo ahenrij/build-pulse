@@ -6,7 +6,7 @@ from abc import ABC
 class AbstractStorage(ABC):
     """Abstract Storage Class."""
 
-    def store(self, pipeline: any, id: str) -> bool:
+    def store(self, pipeline: any) -> bool:
         """Store pipeline data."""
         raise NotImplementedError("This method should be override in concrete class.")
 

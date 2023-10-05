@@ -41,8 +41,8 @@ def extract_pipeline_data(pipeline: Pipeline):
         for job in pipeline.builds:
             job.logs = extract_job_logs(job.id, endpoint)
 
-        pipeline.json()
-        elastic_storage.store(pipeline)
+        pipeline.save()
+        
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
     except (exceptions.RequestException):
