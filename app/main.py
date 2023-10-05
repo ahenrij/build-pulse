@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import pipelines
+from app.routers import pipelines
 
 app = FastAPI()
 
