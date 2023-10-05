@@ -29,6 +29,12 @@ Create (or activate) virtual environment
 poetry shell
 ```
 
+Install pre-commit hooks (linting)
+
+```script
+pre-commit install
+```
+
 ### Start API
 
 ```console
