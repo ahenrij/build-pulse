@@ -6,7 +6,7 @@ from app.dependencies import (
     set_gpat_header_token
 )
 from app.models.pipeline import Pipeline
-from output.logstash import load_data
+from app.output.logstash import load_data
 from pydantic import ValidationError
 from requests import exceptions
 
@@ -25,7 +25,7 @@ def extract_job_logs(job_id: int, endpoint: str):
     return logs
 
 
-@router.post("/data-extraction")
+@router.post("/extract")
 def extract_pipeline_data(pipeline: Pipeline):
     """Route that handles POST requests to process webhooks."""
     try:

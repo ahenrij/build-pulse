@@ -1,6 +1,7 @@
 import os
 import requests
-from models.pipeline import Pipeline
+
+from app.models.pipeline import Pipeline
 
 
 LOGSTASH_ENDPOINT = os.getenv('LOGSTASH_ENDPOINT')

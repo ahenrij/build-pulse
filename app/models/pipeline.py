@@ -2,9 +2,9 @@ import json
 from typing import Optional
 from pydantic import BaseModel
 
-from models.commit import Commit
-from models.job import Job
-from models.project import Project
+from .commit import Commit
+from .job import Job
+from .project import Project
 
 
 class PipelineInformation(BaseModel):
