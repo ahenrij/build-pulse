@@ -1,0 +1,12 @@
+.venv
+.vscode
+.gitignore
+docker-compose.yml
+.dockerignore
+.data
+app-data
+__pycache__
+dist
+.mypy_cache
+.coverage
+.pytest_cache

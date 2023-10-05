@@ -1,10 +1,12 @@
-
 import requests
-from dependencies import (check_endpoint, get_token_header,
-                          set_gpat_header_token)
 from fastapi import APIRouter, Depends, HTTPException
-from models.pipeline import Pipeline
-from output.logstash import load_data
+from app.dependencies import (
+    check_endpoint, 
+    get_token_header,
+    set_gpat_header_token
+)
+from app.models.pipeline import Pipeline
+from app.output.logstash import load_data
 from pydantic import ValidationError
 from requests import exceptions
 
@@ -18,16 +20,14 @@ GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
 
 def extract_job_logs(job_id: int, endpoint: str):
     """Extracts a job's logs from a GitLab endpoint"""
-
     req = f"{endpoint}/jobs/{str(job_id)}/trace"
     logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
     return logs
 
 
-@router.post("/data-extraction")
+@router.post("/extract")
 def extract_pipeline_data(pipeline: Pipeline):
     """Route that handles POST requests to process webhooks."""
-
     try:
         if(pipeline.object_attributes.finished_at is None):
             #wait for the pipeline to be ran before extracting its data

@@ -4,4 +4,10 @@ venv/
 *.DS_STORE
 *.csv
 *.json
-*.DS_STORE
+__pycache__/
+.venv
+dist
+.data
+.mypy_cache
+.coverage
+*.idea
