@@ -1,27 +1,18 @@
 import requests
 from fastapi import APIRouter, Depends, HTTPException
-from app.dependencies import (
-    check_endpoint, 
-    get_token_header,
-    set_gpat_header_token
-)
+from app.api import dependencies
 from app.models.pipeline import Pipeline
-from app.storage import elastic_storage
 from pydantic import ValidationError
 from requests import exceptions
 
-router = APIRouter(
-    prefix="/pipelines",
-    tags=["pipelines"],
-    dependencies=[Depends(get_token_header)]
-)       
+router = APIRouter(dependencies=[Depends(dependencies.token)])       
 
 GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
 
 def extract_job_logs(job_id: int, endpoint: str):
     """Extracts a job's logs from a GitLab endpoint"""
     req = f"{endpoint}/jobs/{str(job_id)}/trace"
-    logs = requests.get(req, headers=set_gpat_header_token()).content.decode('utf-8')
+    logs = requests.get(req, headers=set_headers()).content.decode('utf-8')
     return logs
 
 
@@ -42,7 +33,7 @@ def extract_pipeline_data(pipeline: Pipeline):
             job.logs = extract_job_logs(job.id, endpoint)
 
         pipeline.save()
-        
+
     except ValidationError:
         raise HTTPException(status_code=422, detail="Unprocessable entity...")
     except (exceptions.RequestException):

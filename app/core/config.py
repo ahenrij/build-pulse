@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     LOGSTASH_URI: str
     STORAGE: str
 
+    GITLAB_API_BASE_URL: str = "https://gitlab.com/api/v4/projects/"
     GITLAB_PAT: str # Personal Access Token (PAT)
     GITLAB_REPO_URL: str
     X_GITLAB_TOKEN: str
