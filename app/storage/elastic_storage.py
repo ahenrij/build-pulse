@@ -1,12 +1,9 @@
-import os
 import logging
 import requests
 
 from app.models import Pipeline
+from app.core.config import settings
 from .abstract_storage import AbstractStorage
-
-
-LOGSTASH_ENDPOINT = os.getenv('LOGSTASH_ENDPOINT')
 
 
 class ElasticStorage(AbstractStorage):
@@ -17,7 +14,14 @@ class ElasticStorage(AbstractStorage):
         super().__init__()
         self._logger = logging.getLogger(__name__)
 
-    def store(pipeline: Pipeline):
-        """Store data through logstash pipeline"""
-        headers = {'Content-type': 'application/json'}
-        requests.post(LOGSTASH_ENDPOINT, headers=headers, data=pipeline.toJSON())
+    def store(self, pipeline: Pipeline) -> bool:
+        """Store data through logstash."""
+        headers = {"Content-type": "application/json"}
+        try:
+            requests.post(
+                settings.LOGSTASH_URI, headers=headers, data=pipeline.toJSON()
+            )
+            return True
+        except Exception as e:
+            self._logger.error("Storing pipeline failed. Error: %s", e)
+        return False
