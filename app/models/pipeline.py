@@ -9,6 +9,7 @@ from .project import Project
 
 class PipelineInformation(BaseModel):
     """Model that represents the data that we want to persist from a pipeline"""
+
     id: int
     iid: int
     sha: str
@@ -19,6 +20,7 @@ class PipelineInformation(BaseModel):
     finished_at: Optional[str] = None
     duration: Optional[str] = None
 
+
 class Pipeline(BaseModel):
     object_attributes: PipelineInformation
     builds: list[Job]
@@ -26,5 +28,4 @@ class Pipeline(BaseModel):
     commit: Optional[Commit]
 
     def toJSON(self):
-        return json.dumps(self, default=lambda o: o.__dict__, 
-            indent=4)
+        return json.dumps(self, default=lambda o: o.__dict__, indent=4)
