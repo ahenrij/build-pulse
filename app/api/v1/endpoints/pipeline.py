@@ -1,40 +1,34 @@
-import requests
-from fastapi import APIRouter, Depends, HTTPException
+"""Pipeline resource endpoints."""
+
+from fastapi import APIRouter, Depends, HTTPException, status
 from app.api import dependencies
 from app.models.pipeline import Pipeline
 from pydantic import ValidationError
 from requests import exceptions
 
-router = APIRouter(dependencies=[Depends(dependencies.token)])       
-
-GITLAB_ROOT_ENDPOINT = "https://gitlab.com/api/v4/projects/"
-
-def extract_job_logs(job_id: int, endpoint: str):
-    """Extracts a job's logs from a GitLab endpoint"""
-    req = f"{endpoint}/jobs/{str(job_id)}/trace"
-    logs = requests.get(req, headers=set_headers()).content.decode('utf-8')
-    return logs
+from app.services import GitLabApi
 
 
-@router.post("/extract")
+router = APIRouter(dependencies=[Depends(dependencies.token)])
+gitlab_api = GitLabApi()
+
+
+@router.post("/webhook")
 def extract_pipeline_data(pipeline: Pipeline):
     """Route that handles POST requests to process webhooks."""
     try:
-        if(pipeline.object_attributes.finished_at is None):
-            #wait for the pipeline to be ran before extracting its data
-            return
-
-        endpoint = GITLAB_ROOT_ENDPOINT + str(pipeline.project.id)
-
-        if not check_endpoint(endpoint):
-            raise HTTPException(status_code=404, detail="Project not found")
-               
+        if pipeline.object_attributes.finished_at is None:
+            raise HTTPException(
+                status_code=status.HTTP_425_TOO_EARLY, detail="Pipeline still running."
+            )
         for job in pipeline.builds:
-            job.logs = extract_job_logs(job.id, endpoint)
-
+            job.logs = gitlab_api.get_log_file(pipeline.project.id, job.id)
         pipeline.save()
 
     except ValidationError:
-        raise HTTPException(status_code=422, detail="Unprocessable entity...")
-    except (exceptions.RequestException):
-        raise HTTPException(status_code=500, detail="Connection to logstash failed...")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY)
+    except exceptions.RequestException:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Connection to logstash failed.",
+        )
