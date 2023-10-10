@@ -6,6 +6,7 @@ class CommitAuthor(BaseModel):
     name: str
     email: str
 
+
 class Commit(BaseModel):
     id: str
     message: Optional[str]

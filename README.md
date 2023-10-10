@@ -14,6 +14,12 @@ CI/CD pipelines metrics and logs extraction tool.
 * [Poetry](https://python-poetry.org/)
 * Docker
 * Docker Compose
+* [Hookdeck](https://hookdeck.com/cli#docker)
+
+### Resources
+
+* [Test and Replay GitLab Webhooks on localhost with Hookdeck](https://hookdeck.com/webhooks/platforms/how-to-test-and-replay-gitlab-webhooks-on-localhost-with-hookdeck#create-a-gitlab-webhook)
+* [GitLab - Create a personal access token (PAT)](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html)
 
 In the root directory of the project, follow the next steps
 
@@ -29,10 +35,24 @@ Create (or activate) virtual environment
 poetry shell
 ```
 
+Install pre-commit hooks (linting)
+
+```script
+pre-commit install
+```
+
 ### Start API
 
 ```console
 ./scripts/start.sh
+```
+
+### Configure Pipeline Events Webhook
+
+Use Hookdeck to generate url match for localhost webhook
+
+```console
+./scripts/pre-start.sh
 ```
 
 ## Usage
