@@ -18,7 +18,8 @@ class ElasticStorage(AbstractStorage):
         """Store data through logstash."""
         headers = {"Content-type": "application/json"}
         try:
-            requests.post(self.logstash_uri, headers=headers, data=pipeline.toJSON())
+            res = requests.post(self.logstash_uri, headers=headers, data=pipeline)
+            self._logger.info("Storing pipeline status code: %s" % res.status_code)
             return True
         except Exception as e:
             self._logger.error("Storing pipeline failed. Error: %s", e)
