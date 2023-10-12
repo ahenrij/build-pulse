@@ -23,6 +23,8 @@ def extract_pipeline_data(pipeline: Pipeline):
             )
         for job in pipeline.builds:
             job.logs = gitlab_api.get_log_file(pipeline.project.id, job.id)
+            job.project_id = pipeline.project.id
+            job.pipeline_id = pipeline.object_attributes.id
         pipeline.save()
 
     except ValidationError:

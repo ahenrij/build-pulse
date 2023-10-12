@@ -1,5 +1,10 @@
+"""Pipeline data model sent on status changes.
+
+https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html#pipeline-events
+"""
+
 import json
-from typing import Optional
+from typing import List, Optional
 from pydantic import BaseModel
 
 from app.storage import provider
@@ -9,22 +14,26 @@ from .project import Project
 
 
 class PipelineInformation(BaseModel):
-    """Model that represents the data that we want to persist from a pipeline"""
-
+    """Model for pipeline data.
+    
+    https://docs.gitlab.com/ee/api/pipelines.html
+    """
     id: int
     iid: int
+    ref: str
     sha: str
     source: str
     status: str
-    stages: list[str]
+    stages: List[str]
     created_at: Optional[str] = None
     finished_at: Optional[str] = None
     duration: Optional[str] = None
+    variables: List[dict] = []
 
 
 class Pipeline(BaseModel):
     object_attributes: PipelineInformation
-    builds: list[Job]
+    builds: List[Job]
     project: Project
     commit: Optional[Commit]
 
