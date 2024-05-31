@@ -1,9 +1,11 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Project(BaseModel):
-    id: int
-    name: str
-    web_url: str
-    default_branch: str
-    
+    """Project Schema"""
+
+    id: int = Field(...)
+    name: str = Field(...)
+    url: str = Field(..., alias="web_url")
+    namespace: str = Field()
+    default_branch: str = Field(...)
