@@ -1,5 +1,5 @@
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class CommitAuthor(BaseModel):
@@ -8,9 +8,22 @@ class CommitAuthor(BaseModel):
 
 
 class Commit(BaseModel):
-    id: str
+    id: str = Field(..., alias="sha")
     message: Optional[str]
     title: Optional[str]
-    timestamp: str
+    created_at: str = Field(..., alias="timestamp")
     url: str
     author: CommitAuthor
+
+    class Config:
+        schema_extra = {
+            "commit": {
+                "id": "0ff3ae198f8601a285adcf5c0fff204ee6fba5fd",
+                "message": "Test the CI integration.",
+                "short_id": "0ff3ae19",
+                "title": "Test the CI integration.",
+                "created_at": "2015-12-24T16:51:14.000+01:00",
+                "author_email": "admin@example.com",
+                "author_name": "Administrator",
+            }
+        }

@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "build-data-extraction"
+name = "build-pulse"
 version = "1.0.0"
-description = "CI/CD pipelines data extraction tool"
+description = "CI/CD pipelines real-time event data extraction tool"
 authors = ["Henri Aïdasso <ahenrij@gmail.com>"]
 license = "LICENSE"
 readme = "README.md"
