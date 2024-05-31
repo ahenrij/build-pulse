@@ -10,7 +10,7 @@ CI/CD pipelines metrics and logs extraction tool.
 
 ### Requirements
 
-* Python >= 3.9
+* Python >= 3.10
 * [Poetry](https://python-poetry.org/)
 * Docker
 * Docker Compose
