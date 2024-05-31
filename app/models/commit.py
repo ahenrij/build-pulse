@@ -2,18 +2,14 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 
-class CommitAuthor(BaseModel):
-    name: str
-    email: str
-
-
 class Commit(BaseModel):
     id: str = Field(..., alias="sha")
     message: Optional[str]
     title: Optional[str]
     created_at: str = Field(..., alias="timestamp")
     url: str
-    author: CommitAuthor
+    author_name: str = Field(...)
+    author_email: str = Field(...)
 
     class Config:
         schema_extra = {

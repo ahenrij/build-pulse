@@ -12,16 +12,7 @@ from .commit import Commit
 from .job import Job
 from .project import Project
 from .user import User
-
-
-class Runner(BaseModel):
-    """Runner Schema"""
-
-    id: int
-    description: str
-    active: bool
-    runner_type: str
-    is_shared: bool
+from .runner import Runner
 
 
 class Pipeline(BaseModel):

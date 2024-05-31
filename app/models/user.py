@@ -8,5 +8,6 @@ class User(BaseModel):
 
     id: int = Field(...)
     name: str = Field(...)
-    username: str = Field(...)
+    state: str = Field(None)
+    username: str = Field(None)
     email: EmailStr = Field(...)
