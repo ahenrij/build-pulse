@@ -12,7 +12,7 @@ from app.core.config import settings
 async def lifespan(app: FastAPI):  # noqa
     """Start the historical data collection."""
     # Collect data
-    glb = glbuild.GitLabBuild(token=settings.GITLAB_PAT, projects=[1538, 5427])
+    glb = glbuild.GitLabBuild(token=settings.GITLAB_PAT, projects=[4207231])
     glb.start(n=500, output="./data")
     yield
     # After app startup

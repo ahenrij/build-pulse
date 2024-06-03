@@ -514,13 +514,13 @@ test = ["coverage[toml]", "ddt (>=1.1.1,!=1.4.3)", "mock", "mypy", "pre-commit",
 
 [[package]]
 name = "glbuild"
-version = "0.1.4"
+version = "0.1.5"
 description = "Gitlab build jobs data collector. CLI tool and Python package."
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "glbuild-0.1.4-py3-none-any.whl", hash = "sha256:1c83f3ee56bba9f093a0e871695a29d45f3ecb49e8859d4d007029b737325702"},
-    {file = "glbuild-0.1.4.tar.gz", hash = "sha256:c3c04aec840599eb0e3f16051c13e4d7305e6e3d2961c79d695dd9f73880277c"},
+    {file = "glbuild-0.1.5-py3-none-any.whl", hash = "sha256:d93337140589a6ef179832608029808d7640c95d7221d80a4fc7b1adc50fc03c"},
+    {file = "glbuild-0.1.5.tar.gz", hash = "sha256:da3020db75351acc9fddaa6f4fdc70a7fbda16d162a7ba18967977b692a55086"},
 ]
 
 [package.dependencies]
