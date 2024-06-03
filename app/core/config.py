@@ -1,4 +1,5 @@
 """Settings."""
+from typing import Optional
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
@@ -22,6 +23,12 @@ class Settings(BaseSettings):
     GITLAB_API_BASE_URL: str = "https://gitlab.com/api/v4"
 
     GITLAB_PAT: str  # Personal Access Token (PAT)
+
+    GITLAB_PROJECTS: list[int]
+
+    GITLAB_MAX_HISTORICAL_BUILDS: Optional[int]
+
+    DATA_OUTPUT_TMP_DIR: str
 
 
 settings = Settings(_env_file=".env", _env_file_encoding="utf-8")

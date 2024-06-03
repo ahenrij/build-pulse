@@ -1,9 +1,11 @@
 """Main FastAPI entry point."""
 
-from contextlib import asynccontextmanager
 import uvicorn
 import glbuild
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from app import db
 from app.api.v1.main import api_router
 from app.core.config import settings
 
@@ -11,9 +13,14 @@ from app.core.config import settings
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # noqa
     """Start the historical data collection."""
-    # Collect data
-    glb = glbuild.GitLabBuild(token=settings.GITLAB_PAT, projects=[4207231])
-    glb.start(n=500, output="./data")
+    # Ingest historical data
+    glb = glbuild.GitLabBuild(
+        token=settings.GITLAB_PAT, projects=settings.GITLAB_PROJECTS
+    )
+    completed = glb.start(
+        n=settings.GITLAB_MAX_HISTORICAL_BUILDS, output=settings.DATA_OUTPUT_TMP_DIR
+    )
+    db.populate(completed)
     yield
     # After app startup
 
