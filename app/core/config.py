@@ -1,5 +1,6 @@
 """Settings."""
-from pydantic import BaseSettings
+from pydantic import ConfigDict
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -12,20 +13,15 @@ class Settings(BaseSettings):
         ValueError: if something is wrong with .env file
     """
 
+    model_config = ConfigDict(extra="allow")
+
     API_V1_STR: str = "/api/v1"
+
     PROJECT_NAME: str
-    LOGSTASH_URI: str
-    STORAGE: str
 
     GITLAB_API_BASE_URL: str = "https://gitlab.com/api/v4"
+
     GITLAB_PAT: str  # Personal Access Token (PAT)
-    X_GITLAB_TOKEN: str
-
-    class Config:
-        """Settings configs."""
-
-        case_sensitive = True
-        env_file = ".env"
 
 
-settings = Settings()
+settings = Settings(_env_file=".env", _env_file_encoding="utf-8")

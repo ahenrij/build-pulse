@@ -15,3 +15,11 @@ repos:
         files: ^(app/.*|tests/.*|.)
         types: [python]
         stages: [commit]
+    -   id: prospector
+        name: Prospector
+        description: 'This hook runs Prospector: https://github.com/landscapeio/prospector'
+        entry: prospector
+        language: system
+        files: ^(app/.*|tests/.*|.)
+        types: [file, python]
+        stages: [commit]
