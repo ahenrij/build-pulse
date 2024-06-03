@@ -8,6 +8,7 @@ __pycache__/
 .venv
 dist
 .data
+data
 .mypy_cache
 .coverage
 *.idea
