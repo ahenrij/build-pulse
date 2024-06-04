@@ -2,17 +2,18 @@
 
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, Field, AliasChoices
+from beanie import Document
+from pydantic import Field, AliasChoices
 
 from .user import User
 from .commit import Commit
 from .runner import Runner
 
 
-class Job(BaseModel):
+class Job(Document):
     """Job Schema"""
 
-    id: int = Field(...)
+    id: int = Field(..., alias="_id")
     stage: str = Field(..., alias="build_id")
     name: str = Field(..., alias="build_name")
     status: str = Field(..., alias="build_status")
