@@ -20,6 +20,10 @@ class Settings(BaseSettings):
 
     PROJECT_NAME: str
 
+    DATABASE_URL: str
+
+    MONGO_INITDB_DATABASE: str
+
     GITLAB_API_BASE_URL: str = "https://gitlab.com/api/v4"
 
     GITLAB_PAT: str  # Personal Access Token (PAT)

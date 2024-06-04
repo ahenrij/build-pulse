@@ -9,7 +9,7 @@ class Commit(BaseModel):
 
     id: str = Field(..., alias="sha")
     message: Optional[str]
-    title: Optional[str]
+    title: Optional[str] = Field(None, alias="name")
     created_at: str = Field(..., alias="timestamp")
     url: str
     author_name: str = Field(...)

@@ -15,6 +15,6 @@ def populate(completed: bool):
         completed (bool): data collection result.
     """
     if not completed:
-        logger.warning("Data collection did complete successfully")
+        logger.warning("Data collection did not complete successfully")
         return
     logger.info("Starting database updates...")

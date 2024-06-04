@@ -1,3 +1,5 @@
+"""Job models."""
+
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, Field, AliasChoices
@@ -11,26 +13,26 @@ class Job(BaseModel):
     """Job Schema"""
 
     id: int = Field(...)
-    stage: str = Field(...)
-    name: str = Field(...)
-    status: str = Field(...)
+    stage: str = Field(..., alias="build_id")
+    name: str = Field(..., alias="build_name")
+    status: str = Field(..., alias="build_status")
     branch: str = Field(alias="ref")
-    created_at: datetime = Field(...)
-    started_at: Optional[datetime] = Field(None)
-    finished_at: Optional[str] = Field(None)
-    duration: Optional[int] = Field(None)
-    queued_duration: Optional[int] = Field(None)
-    failure_reason: Optional[str] = Field(None)
+    created_at: datetime = Field(..., alias="build_created_at")
+    started_at: Optional[datetime] = Field(None, alias="build_started_at")
+    finished_at: Optional[str] = Field(None, alias="build_finished_at")
+    duration: Optional[int] = Field(None, alias="build_duration")
+    queued_duration: Optional[int] = Field(None, alias="build_queued_duration")
+    failure_reason: Optional[str] = Field(None, alias="build_failure_reason")
     allow_failure: bool = Field(...)
     logs: Optional[str] = Field(None)
     user: User = Field(...)
     commit: Optional[Commit] = Field(None)
     runner: Optional[Runner] = Field(None)
     environment: Optional[str] = Field(None, alias="environment.name")
-    pipelineId: int = Field(
+    pipeline_id: int = Field(
         ..., validation_alias=AliasChoices("pipeline.id", "pipeline_id")
     )
-    projectId: int = Field(
+    project_id: int = Field(
         ...,
         validation_alias=AliasChoices(
             "pipeline.project_id", "project_id", "project.id"
