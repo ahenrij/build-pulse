@@ -1,7 +1,8 @@
 """Jobs Service Module."""
 
 import logging
-from typing import List
+from tqdm import tqdm
+
 from app import utils
 from app.models.job import Job
 from app.core.config import settings
@@ -27,18 +28,18 @@ async def populate(completed: bool):
         job_dicts: list[dict] = utils.read_json_file(
             f"{settings.DATA_OUTPUT_TMP_DIR}/jobs_{project_id}.json"
         )
-        jobs = [Job(**job) for job in job_dicts]
-        count = await bulk_insert(jobs)
-        logger.info("%s jobs inserted for project %s", count, project_id)
+        # add log and save to db
+        for job_dict in tqdm(job_dicts, ncols=100):
+            job_dict["logs"] = utils.read_file(
+                f"{settings.DATA_OUTPUT_TMP_DIR}/logs/{project_id}/{job_dict['id']}.log"
+            )
+            job = Job(**job_dict)
+            await Job.save(job)
+        logger.info("%s jobs inserted for project %s", len(job_dicts), project_id)
+        # TODO: Clean up disk space
 
 
 async def insert(job: Job) -> Job:
     """Insert a new job into database."""
     await Job.insert(job)
     return await Job.find_one(Job.id == job.id)
-
-
-async def bulk_insert(jobs: List[Job]) -> int:
-    """Insert a list of jobs"""
-    result = await Job.insert_many(jobs)
-    return len(result.inserted_ids)

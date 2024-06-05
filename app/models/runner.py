@@ -1,5 +1,6 @@
 """Runner models."""
 
+from typing import Optional
 from pydantic import BaseModel
 
 
@@ -9,6 +10,6 @@ class Runner(BaseModel):
     id: int
     description: str
     active: bool
-    runner_type: str
-    is_shared: bool
-    ip_address: str
+    runner_type: Optional[str]
+    is_shared: Optional[bool]
+    ip_address: Optional[str]

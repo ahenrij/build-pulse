@@ -1,17 +1,19 @@
 """Commit Models."""
 
 from typing import Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, AliasChoices
 
 
 class Commit(BaseModel):
     """Commit Schema"""
 
-    id: str = Field(..., alias="sha")
+    id: str = Field(..., validation_alias=AliasChoices("id", "sha"))
     message: Optional[str]
-    title: Optional[str] = Field(None, alias="name")
-    created_at: str = Field(..., alias="timestamp")
-    url: str
+    title: Optional[str] = Field(None, validation_alias="name")
+    created_at: str = Field(
+        ..., validation_alias=AliasChoices("timestamp", "created_at")
+    )
+    url: Optional[str] = Field(None, validation_alias=AliasChoices("url", "web_url"))
     author_name: str = Field(...)
     author_email: str = Field(...)
 
