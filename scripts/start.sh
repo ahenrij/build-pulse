@@ -4,7 +4,7 @@
 docker-compose up -d --force-recreate
 
 # Let the DB start
-sleep 5;
+sleep 5
 
 # Start API
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
