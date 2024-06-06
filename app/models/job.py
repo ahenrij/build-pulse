@@ -1,13 +1,30 @@
 """Job models."""
 
 from datetime import datetime
-from typing import Optional
+from typing import Annotated, Optional
 from beanie import Document
-from pydantic import Field, AliasChoices, AliasPath
+from dateutil import parser
+from pydantic import Field, AliasChoices, AliasPath, BeforeValidator
 
 from .user import User
 from .commit import Commit
 from .runner import Runner
+
+
+def parse_datetime(value: str):
+    """Parse string datetime"""
+    if not isinstance(value, str):
+        return value
+    if value.strip():
+        try:
+            return parser.isoparse(value[:-4] if value.endswith(" UTC") else value)
+        except Exception as e:
+            raise ValueError(str(e))  # noqa
+    else:
+        return None
+
+
+date_time = Annotated[datetime | None, BeforeValidator(parse_datetime)]
 
 
 class Job(Document):
@@ -18,14 +35,18 @@ class Job(Document):
 
         use_state_management = True
 
-    id: int = Field(..., alias="_id")
-    stage: str = Field(..., validation_alias="build_id")
+    id: int = Field(
+        ...,
+        serialization_alias="_id",
+        validation_alias=AliasChoices("id", "_id", "build_id"),
+    )
+    stage: str = Field(..., validation_alias="build_stage")
     name: str = Field(..., validation_alias="build_name")
     status: str = Field(..., validation_alias="build_status")
     branch: str = Field(validation_alias="ref")
-    created_at: datetime = Field(..., validation_alias="build_created_at")
-    started_at: Optional[datetime] = Field(None, validation_alias="build_started_at")
-    finished_at: Optional[str] = Field(None, validation_alias="build_finished_at")
+    created_at: date_time = Field(..., validation_alias="build_created_at")
+    started_at: Optional[date_time] = Field(None, validation_alias="build_started_at")
+    finished_at: Optional[date_time] = Field(None, validation_alias="build_finished_at")
     duration: Optional[float] = Field(None, validation_alias="build_duration")
     queued_duration: Optional[float] = Field(
         None, validation_alias="build_queued_duration"
@@ -33,7 +54,7 @@ class Job(Document):
     failure_reason: Optional[str] = Field(
         None, coerce_numbers_to_str=True, validation_alias="build_failure_reason"
     )
-    allow_failure: bool = Field(...)
+    allow_failure: bool = Field(..., validation_alias="build_allow_failure")
     logs: Optional[str] = Field(None)
     user: User = Field(...)
     commit: Optional[Commit] = Field(None)

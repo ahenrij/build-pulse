@@ -1,7 +1,7 @@
 """User model schema."""
 
 from typing import Optional
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 
 class User(BaseModel):
@@ -9,6 +9,6 @@ class User(BaseModel):
 
     id: int = Field(...)
     name: str = Field(...)
-    state: str = Field(None)
+    state: Optional[str] = Field(None)
     username: str = Field(...)
-    email: Optional[EmailStr] = Field(None)
+    email: Optional[str] = Field(None)

@@ -39,7 +39,7 @@ async def populate(completed: bool):
         # TODO: Clean up disk space
 
 
-async def insert(job: Job) -> Job:
+async def save(job: Job) -> Job:
     """Insert a new job into database."""
-    await Job.insert(job)
+    await Job.save(job)
     return await Job.find_one(Job.id == job.id)

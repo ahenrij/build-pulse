@@ -7,11 +7,12 @@ from pydantic import BaseModel, Field, AliasChoices
 class Commit(BaseModel):
     """Commit Schema"""
 
-    id: str = Field(..., validation_alias=AliasChoices("id", "sha"))
+    id: int | str = Field(..., validation_alias=AliasChoices("id", "sha"))
+    sha: Optional[str] = Field(None)
     message: Optional[str]
     title: Optional[str] = Field(None, validation_alias="name")
-    created_at: str = Field(
-        ..., validation_alias=AliasChoices("timestamp", "created_at")
+    created_at: Optional[str] = Field(
+        None, validation_alias=AliasChoices("timestamp", "created_at")
     )
     url: Optional[str] = Field(None, validation_alias=AliasChoices("url", "web_url"))
     author_name: str = Field(...)

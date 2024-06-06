@@ -26,6 +26,8 @@ class Settings(BaseSettings):
 
     GITLAB_API_BASE_URL: str = "https://gitlab.com/api/v4"
 
+    X_GITLAB_TOKEN: str
+
     GITLAB_PAT: str  # Personal Access Token (PAT)
 
     GITLAB_PROJECTS: list[int]
