@@ -63,9 +63,13 @@ To require support, please contact <ahenrij@gmail.com>
 
 ## Roadmap
 
-- [x] Integrate historical data
+- [x] Configure database
 
-- [x] Listen to and Integrate real-time data
+- [x] Implement data models
+
+- [x] Integrate historical data using glbuild
+
+- [x] Listen to and Integrate real-time data via webhook
 
 - [ ] Schedule historical data collection for external projects
 
