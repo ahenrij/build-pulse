@@ -23,6 +23,8 @@ CI/CD pipelines metrics and logs extraction tool.
 
 In the root directory of the project, follow the next steps
 
+## Getting started
+
 Install dependencies
 
 ```script
@@ -52,20 +54,22 @@ pre-commit install
 Use Hookdeck to generate url match for localhost webhook
 
 ```console
-./scripts/pre-start.sh
+./scripts/post-start.sh
 ```
-
-## Usage
-
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
 ## Support
 
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+To require support, please contact <ahenrij@gmail.com>
 
 ## Roadmap
 
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- [x] Integrate historical data
+
+- [x] Listen to and Integrate real-time data
+
+- [ ] Schedule historical data collection for external projects
+
+- [ ] Add API metrics routes
 
 ## Contributing
 
