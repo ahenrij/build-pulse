@@ -37,7 +37,7 @@ Create (or activate) virtual environment
 poetry shell
 ```
 
-Install pre-commit hooks (linting)
+Install pre-commit hooks
 
 ```script
 pre-commit install
@@ -61,7 +61,7 @@ For localhost use Hookdeck to generate url match for localhost webhook and start
 ./scripts/post-start.sh
 ```
 
-## CI/CD Process Metrics
+## Process Metrics
 
  **Metric**               | **Description**
 --------------------------|-------------------------------------------------------------------------
