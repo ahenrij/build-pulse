@@ -1,6 +1,6 @@
-# Pipeline Data Extraction
+# Build Pulse
 
-CI/CD pipelines metrics and logs extraction tool.
+CI/CD Process real-time monitoring framework including CI/CD pipelines metrics and logs extraction tool.
 
 ## Supported CI/CD Tools
 
@@ -57,7 +57,7 @@ Use Hookdeck to generate url match for localhost webhook
 ./scripts/post-start.sh
 ```
 
-### Metrics
+### CI/CD Process Metrics
 
  **Metric**               | **Description**
 --------------------------|-------------------------------------------------------------------------
