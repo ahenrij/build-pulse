@@ -57,6 +57,15 @@ Use Hookdeck to generate url match for localhost webhook
 ./scripts/post-start.sh
 ```
 
+### Metrics
+
+ **Metric**               | **Description**
+--------------------------|-------------------------------------------------------------------------
+ **Lead Time**            | The time it takes for a commit to be built, tested, and deployed
+ **Deployment Frequency** | The frequency at which the software releases are deployed to production
+ **Mean Time To Restore** | The mean time required to restore CI/CD pipelines after failure
+ **Failure Rate**         | The percentage of integration and deployment pipelines that failed
+
 ## Support
 
 To require support, please contact <ahenrij@gmail.com>
