@@ -2,7 +2,7 @@
 
 CI/CD Process real-time monitoring framework including CI/CD pipelines metrics and logs extraction tool.
 
-## Supported CI/CD Tools
+## Supported
 
 * GitLab CI/CD
 
