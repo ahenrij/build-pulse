@@ -43,21 +43,25 @@ Install pre-commit hooks (linting)
 pre-commit install
 ```
 
-### Start API
+### Start Application
 
 ```console
 ./scripts/start.sh
 ```
 
-### Configure Pipeline Events Webhook
+Historical data collection is run at application startup and might take a while to complete.
 
-Use Hookdeck to generate url match for localhost webhook
+### Listening to Job events
+
+Configure GitLab job events webhook to send data to the `/api/v1/job/ingest` endpoint.
+
+For localhost use Hookdeck to generate url match for localhost webhook and start listening.
 
 ```console
 ./scripts/post-start.sh
 ```
 
-### CI/CD Process Metrics
+## CI/CD Process Metrics
 
  **Metric**               | **Description**
 --------------------------|-------------------------------------------------------------------------
