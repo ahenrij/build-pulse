@@ -1,7 +1,7 @@
 #! /usr/bin/env bash
 
 # Start container services
-docker-compose up -d --force-recreate
+docker compose up -d --force-recreate
 
 # Let the DB start
 sleep 5
