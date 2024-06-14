@@ -65,10 +65,13 @@ For localhost use Hookdeck to generate url match for localhost webhook and start
 
  **Metric**               | **Description**
 --------------------------|-------------------------------------------------------------------------
- **Lead Time**            | The time it takes for a commit to be built, tested, and deployed
- **Deployment Frequency** | The frequency at which the software releases are deployed to production
- **Mean Time To Restore** | The mean time required to restore CI/CD pipelines after failure
- **Failure Rate**         | The percentage of integration and deployment pipelines that failed
+ **Pipeline Duration**            | The mean time it takes for CI/CD pipelines to run
+ **Deployment Frequency** | The frequency at which the deployment jobs are successfully executed
+ **Failure Rate**         | The percentage of pipeline jobs that failed
+ **Brown Failure Rate**         | The percentage of failed  jobs that changed to success after retries [[ref](https://mcis.cs.queensu.ca/publications/2022/icse22.pdf)]
+ **Brown Failure Duration**         | The total machine time of failed jobs that changed to success after retries
+ **Brown Failure Repair Delay**         | The total elapsed time between retries of brown failures.
+ **Mean Time To Repair** | The mean time that elapsed between failed jobs and their successful retries
 
 ## Support
 
@@ -76,17 +79,17 @@ To require support, please contact <ahenrij@gmail.com>
 
 ## Roadmap
 
-- [x] Configure database
+* [x] Configure database
 
-- [x] Implement data models
+* [x] Implement data models
 
-- [x] Integrate historical data using glbuild
+* [x] Integrate historical data using glbuild
 
-- [x] Listen to and Integrate real-time data via webhook
+* [x] Listen to and Integrate real-time data via webhook
 
-- [ ] Schedule historical data collection for external projects
+* [ ] Schedule historical data collection for external projects
 
-- [ ] Add API metrics routes
+* [ ] Add API metrics routes
 
 ## License
 
