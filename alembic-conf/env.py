@@ -10,6 +10,11 @@ from alembic import context
 from dotenv import load_dotenv
 import os
 
+import sys
+
+# Add the parent directory to the path so that we can import the models
+sys.path.append("..")
+
 # Load environment variables from .env file
 load_dotenv()
 
