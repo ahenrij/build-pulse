@@ -13,15 +13,31 @@ services:
 
   grafana:
     image: grafana/grafana-oss:latest
-    container_name: grafana_ct
     restart: always
     ports:
-      - "3001:3000"
+      - "3000:3000"
     volumes:
-      - gf-data:/var/lib/grafana
+      - gfdata:/var/lib/grafana
     environment:
       - GF_AUTH_ANONYMOUS_ENABLED=true
 
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - '${POSTGRES_PORT}:${POSTGRES_PORT}'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 volumes:
   dbdata:
-  gf-data:
+  gfdata:
+  pgdata:
