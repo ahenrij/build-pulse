@@ -2,7 +2,7 @@
 
 from sqlalchemy import Column, Integer, JSON
 
-from db.session import Base
+from app.db.session import Base
 
 
 class JsonJobs(Base):
