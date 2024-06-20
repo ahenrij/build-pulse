@@ -61,6 +61,53 @@ For localhost use Hookdeck to generate url match for localhost webhook and start
 ./scripts/post-start.sh
 ```
 
+## Display Metrics
+
+### Run all components using Docker compose
+
+```
+docker compose --env-file .env up
+```
+If you want to apply the modifications you've just made on your code. You can add the attribute `--build` at the end of the line.
+
+### Retrieve data from projects
+If you've never run the project yet. You should run the project first in order to retrieve data.
+To do so, you need to set up your .env file (see the *.env.example* file for more information) and start the project (See more in *Installation* section)
+
+### Copy data into PostgreSQL
+Grafana doesn't accept data from MongoDB (at least on the free version). In consequence, a minimalist tool has been written in order to copy/paste the data from MongoDB directly into a PostgreSQL database.
+*N.B: note that the data are stored directly in a JSONB format on PostgreSQL. There is no conversion to relational data*
+
+To start the copy/paste script, you can run this command, on the poetry environment (`poetry shell`):
+```
+python mongo_to_postgres/app.py
+```
+You will see a progress bar, you can just wait until finish.
+
+### Open Grafana and set up your dashboard
+Now, you can use the Grafana instance directly on this address: [localhost:3000](http://localhost:3000).
+
+First of all, you have to add the PostgreSQL database as a data source for your Grafana. To do that, you have to go to the connections section of the setting (click [here](http://localhost:3000/connections/add-new-connection)), search for PostgreSQL and click on *Add new data source*.
+
+Then, fill out the forms. Use the following information:
+**Field** | **Value**
+-|-
+**Name**|grafana-postgresql-datasource (you can change it but if you do, you will need to modify the *data_source* variable value on the dahboard)
+**Host URL**|[postgresql_container_name]:[port_number] (which is probably **postgres:5432**)
+**Database**|the database name you enter on your .env file (postgres by default)
+**TLS/SSL Mode**|Disable
+**Version**|15
+
+Now, you can use the already created dashboard, **Jobs metrics**, by importing it from from the folder *grafana/version* on this repository. (You have a + button where you can select *Import dashboard* in the top righ-hand corner). You can select to newest version of the associated JSON file.
+
+You can also create another dashboard if you want.
+
+### Save dashboards updates
+The Grafana instance is persistent only in the context of the container and the associated mounted storage. Due to that, modification you will do on Grafana will stay if you stop and restard you containers but not if you delete your containers and, in addition, not outside of your laptop.
+
+That's the reason why, if you want to save your modifications, you will have to export your dashboard by clicking on the share icon, select *Export*, leave the *Export for sharing externally* option off and click on **Save to file**.
+Then, don't forget to put your new file on the *grafana/version* folder in addition to the old ones.
+
 ## Process Metrics
 
  **Metric**               | **Description**

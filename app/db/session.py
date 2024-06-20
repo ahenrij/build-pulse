@@ -17,7 +17,8 @@ async def init():
     )
 
 
-engine = create_engine(settings.DATABASE_URL)
+# Start the session (PostgreSQL)
+engine = create_engine(settings.POSTGRES_URL)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

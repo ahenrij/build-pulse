@@ -40,7 +40,7 @@ target_metadata = app.models.models.Base.metadata
 # ... etc.
 
 # Load the DATABASE_URL from the environment variables
-config.set_main_option("sqlalchemy.url", os.getenv("DATABASE_URL"))
+config.set_main_option("sqlalchemy.url", os.getenv("POSTGRES_URL"))
 
 
 def run_migrations_offline() -> None:
