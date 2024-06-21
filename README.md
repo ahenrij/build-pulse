@@ -64,20 +64,25 @@ For localhost use Hookdeck to generate url match for localhost webhook and start
 ## Display Metrics
 
 ### Retrieve data from projects
+
 If you've never run the project yet. You should run the project first in order to retrieve data.
 To do so, you need to set up your .env file (see the *.env.example* file for more information) and start the project (See more in *Installation* section)
 
 ### Copy data into PostgreSQL
+
 Grafana doesn't accept data from MongoDB (at least on the free version). In consequence, a minimalist tool has been written in order to copy/paste the data from MongoDB directly into a PostgreSQL database.
 *N.B: note that the data are stored directly in a JSONB format on PostgreSQL. There is no conversion to relational data*
 
 To start the copy/paste script, you can run this command, on the poetry environment (`poetry shell`):
-```
+
+```bash
 python mongo_to_postgres/app.py
 ```
+
 You will see a progress bar, you can just wait until finish.
 
 ### Open Grafana and set up your dashboard
+
 Now, you can use the Grafana instance directly on this address: [localhost:3000](http://localhost:3000).
 
 First of all, you have to add the PostgreSQL database as a data source for your Grafana. To do that, you have to go to the connections section of the setting (click [here](http://localhost:3000/connections/add-new-connection)), search for PostgreSQL and click on *Add new data source*.
@@ -107,6 +112,7 @@ You also have two variables which are visible on top of the dashboard. The first
 In addition to that, you can use the date range picker on the top righ-hand corner in order to adjust the interval where the data is picked and displayed.
 
 ### Save dashboards updates
+
 The Grafana instance is persistent only in the context of the container and the associated mounted storage. Due to that, modification you will do on Grafana will stay if you stop and restard you containers but not if you delete your containers and, in addition, not outside of your laptop.
 
 That's the reason why, if you want to save your modifications, you will have to export your dashboard by clicking on the share icon, select *Export*, leave the *Export for sharing externally* option off and click on **Save to file**.
@@ -127,17 +133,17 @@ To require support, please contact <ahenrij@gmail.com>
 
 ## Roadmap
 
-- [x] Configure database
+* [x] Configure database
 
-- [x] Implement data models
+* [x] Implement data models
 
-- [x] Integrate historical data using glbuild
+* [x] Integrate historical data using glbuild
 
-- [x] Listen to and Integrate real-time data via webhook
+* [x] Listen to and Integrate real-time data via webhook
 
-- [ ] Schedule historical data collection for external projects
+* [ ] Schedule historical data collection for external projects
 
-- [ ] Add API metrics routes
+* [ ] Add API metrics routes
 
 ## License
 
