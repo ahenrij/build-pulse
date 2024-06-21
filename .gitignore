@@ -3,7 +3,7 @@
 venv/
 *.DS_STORE
 *.csv
-*.json
+app/*.json
 __pycache__/
 .venv
 dist
