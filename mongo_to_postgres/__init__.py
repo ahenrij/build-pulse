@@ -1,0 +1,1 @@
+"""Synchronize data with PostgreSQL."""

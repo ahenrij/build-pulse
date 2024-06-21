@@ -1,4 +1,5 @@
 """Copy data from MongoDB to PostgreSQL using information from .env file."""
+
 import pymongo
 import json
 from tqdm import tqdm
@@ -6,7 +7,7 @@ import os
 import sqlalchemy as sa
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
-from models import create_tables, Job
+from .models import create_tables, Job
 
 load_dotenv()
 
@@ -64,10 +65,8 @@ for doc in tqdm(
     job = Job(data=json.loads(data_value))
     session.add(job)
 
-# Commit the changes
+# Commit the changes and close
 session.commit()
-
-# Close the connections
 session.close()
 
-print("Data successfully copied !")
+print("Data successfully synchronized !")
