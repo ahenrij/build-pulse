@@ -1,6 +1,6 @@
 # Build Pulse
 
-CI/CD Process real-time monitoring framework including CI/CD pipelines metrics and logs extraction tool.
+CI/CD Pipelines real-time data integration and monitoring framework.
 
 ## Supported
 
