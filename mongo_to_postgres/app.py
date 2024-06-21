@@ -23,7 +23,6 @@ PG_PORT = int(os.environ.get("POSTGRES_PORT", "0"))
 PG_DB_NAME = os.environ.get("POSTGRES_DATABASE")
 PG_USER = os.environ.get("POSTGRES_USER")
 PG_PASSWORD = os.environ.get("POSTGRES_PASSWORD")
-PG_TABLE_NAME = os.environ.get("POSTGRES_TABLE_NAME")
 
 MONGO_COLLECTION_NAME = "Job"
 
