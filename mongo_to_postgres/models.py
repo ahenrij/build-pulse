@@ -1,8 +1,9 @@
 """General models for the PostgreSQL database."""
 import os
-from sqlalchemy import Column, Integer, JSON
+from sqlalchemy import Column, Integer
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm.decl_api import DeclarativeMeta
+from sqlalchemy.dialects.postgresql import JSONB
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -15,7 +16,7 @@ class Job(Base):
 
     __tablename__ = os.environ.get("POSTGRES_TABLE_NAME")
     id = Column(Integer, primary_key=True, autoincrement=True)
-    data = Column(JSON)
+    data = Column(JSONB)
 
 
 def create_tables(engine):

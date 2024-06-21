@@ -61,7 +61,7 @@ for doc in tqdm(
 ):
     data_value = json.dumps(doc, default=str)
     data_value = data_value.replace("NaN", "null")
-    job = Job(data=data_value)
+    job = Job(data=json.loads(data_value))
     session.add(job)
 
 # Commit the changes
