@@ -97,6 +97,15 @@ Now, you can use the already created dashboard, **Jobs metrics**, by importing i
 
 You can also create another dashboard if you want.
 
+### Use the *Jobs metrics* Grafana dashboard
+
+The dashboard have multiple rows, one for a global view and where you will have a calculation made for all projects (with average or sum depending of the metric).
+Other rows are automatically repeated for each project id and can be useful to see the diferences between two projects for example.
+
+You also have variables on the dasboard, the first one, hidden (you can modify it on the dashboard settings) is the **data source**. This variable is usefull because all panels refer to it, so you can modify your data source quickly.
+You also have two variables which are visible on top of the dashboard. The first one is named **Projects** and is the projects list. By default, the *All* setting is applied but you can easily filter projects thanks to it. The last variable is **Interval** belongs to the interval taken for metric calculation. By default, the setting is set to *day* but you can adjust it.
+In addition to that, you can use the date range picker on the top righ-hand corner in order to adjust the interval where the data is picked and displayed.
+
 ### Save dashboards updates
 The Grafana instance is persistent only in the context of the container and the associated mounted storage. Due to that, modification you will do on Grafana will stay if you stop and restard you containers but not if you delete your containers and, in addition, not outside of your laptop.
 
