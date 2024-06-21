@@ -63,13 +63,6 @@ For localhost use Hookdeck to generate url match for localhost webhook and start
 
 ## Display Metrics
 
-### Run all components using Docker compose
-
-```
-docker compose --env-file .env up
-```
-If you want to apply the modifications you've just made on your code. You can add the attribute `--build` at the end of the line.
-
 ### Retrieve data from projects
 If you've never run the project yet. You should run the project first in order to retrieve data.
 To do so, you need to set up your .env file (see the *.env.example* file for more information) and start the project (See more in *Installation* section)
@@ -94,9 +87,11 @@ Then, fill out the forms. Use the following information:
 -|-
 **Name**|grafana-postgresql-datasource (you can change it but if you do, you will need to modify the *data_source* variable value on the dahboard)
 **Host URL**|[postgresql_container_name]:[port_number] (which is probably **postgres:5432**)
-**Database**|the database name you enter on your .env file (postgres by default)
+**Database_name**|the database name you enter on your .env file (postgres by default)
+**Username**|The postgres username specified in the .env
+**Password**|The postgres password specified in the .env
 **TLS/SSL Mode**|Disable
-**Version**|15
+**Version**|16
 
 Now, you can use the already created dashboard, **Jobs metrics**, by importing it from from the folder *grafana/version* on this repository. (You have a + button where you can select *Import dashboard* in the top righ-hand corner). You can select to newest version of the associated JSON file.
 

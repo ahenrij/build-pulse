@@ -1,9 +1,11 @@
 """General models for the PostgreSQL database."""
-
+import os
 from sqlalchemy import Column, Integer, JSON
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm.decl_api import DeclarativeMeta
-import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 Base: DeclarativeMeta = declarative_base()
 
