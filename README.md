@@ -73,7 +73,7 @@ To do so, you need to set up your .env file (see the *.env.example* file for mor
 Grafana doesn't accept data from MongoDB (at least on the free version). In consequence, a minimalist tool has been written in order to copy/paste the data from MongoDB directly into a PostgreSQL database.
 *N.B: note that the data are stored directly in a JSONB format on PostgreSQL. There is no conversion to relational data*
 
-To start the copy/paste script, you can run this command, on the poetry environment (`poetry shell`):
+To start the synchronization script, you can run this command, on the poetry environment (`poetry shell`):
 
 ```bash
 python mongo_to_postgres/app.py

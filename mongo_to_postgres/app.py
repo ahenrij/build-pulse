@@ -7,7 +7,7 @@ import os
 import sqlalchemy as sa
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
-from .models import create_tables, Job
+from models import create_tables, Job
 
 load_dotenv()
 
@@ -17,13 +17,6 @@ MONGO_PORT = int(os.environ.get("MONGO_PORT", "0"))
 MONGO_DB_NAME = os.environ.get("MONGO_INITDB_DATABASE")
 MONGO_USER = os.environ.get("MONGO_INITDB_ROOT_USERNAME")
 MONGO_PASSWORD = os.environ.get("MONGO_INITDB_ROOT_PASSWORD")
-
-PG_HOST = os.environ.get("POSTGRES_HOST")
-PG_PORT = int(os.environ.get("POSTGRES_PORT", "0"))
-PG_DB_NAME = os.environ.get("POSTGRES_DATABASE")
-PG_USER = os.environ.get("POSTGRES_USER")
-PG_PASSWORD = os.environ.get("POSTGRES_PASSWORD")
-
 MONGO_COLLECTION_NAME = "Job"
 
 
@@ -32,7 +25,7 @@ def get_engine():
     return sa.create_engine(
         f"postgresql+psycopg2://{os.environ.get('POSTGRES_USER')}:"
         f"{os.environ.get('POSTGRES_PASSWORD')}@{os.environ.get('POSTGRES_HOST')}:"
-        f"{os.environ.get('POSTGRES_PORT')}/{os.environ.get('POSTGRES_DATABASE')}"
+        f"{os.environ.get('POSTGRES_PORT')}/{os.environ.get('POSTGRES_DB')}"
     )
 
 
