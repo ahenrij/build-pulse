@@ -47,6 +47,7 @@ session = Session()
 mongo_data = mongo_collection.find()
 
 # Data insertion into PostgreSQL
+jobs = []
 for doc in tqdm(
     mongo_data,
     desc="Inserting documents",
@@ -55,9 +56,10 @@ for doc in tqdm(
     data_value = json.dumps(doc, default=str)
     data_value = data_value.replace("NaN", "null")
     job = Job(data=json.loads(data_value))
-    session.add(job)
+    jobs.append(job)
 
 # Commit the changes and close
+session.bulk_save_objects(jobs)
 session.commit()
 session.close()
 

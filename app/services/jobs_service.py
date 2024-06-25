@@ -1,11 +1,14 @@
 """Jobs Service Module."""
 
 import logging
+from beanie import BulkWriter
 from tqdm import tqdm
 
 from app import utils
 from app.models.job import Job
 from app.core.config import settings
+
+from beanie.odm.operators.update.general import Set
 
 
 logging.basicConfig(level=logging.INFO)
@@ -29,12 +32,17 @@ async def populate(completed: bool):
             f"{settings.DATA_OUTPUT_TMP_DIR}/jobs_{project_id}.json"
         )
         # add log and save to db
-        for job_dict in tqdm(job_dicts, ncols=100):
-            job_dict["logs"] = utils.read_file(
-                f"{settings.DATA_OUTPUT_TMP_DIR}/logs/{project_id}/{job_dict['id']}.log"
-            )
-            job = Job(**job_dict)
-            await Job.save(job)
+        async with BulkWriter() as bulk_writer:
+            for job_dict in tqdm(job_dicts, ncols=100):
+                job_dict["logs"] = utils.read_file(
+                    f"{settings.DATA_OUTPUT_TMP_DIR}/logs/{project_id}/{job_dict['id']}.log"
+                )
+                job = Job(**job_dict)
+                await Job.find_one({Job.id: job.id}).upsert(
+                    Set({Job.name: job.name}), on_insert=job
+                )
+            bulk_writer.commit()
+
         logger.info("%s jobs inserted for project %s", len(job_dicts), project_id)
         # TODO: Clean up disk space
 

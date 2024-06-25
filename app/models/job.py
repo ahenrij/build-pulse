@@ -56,7 +56,7 @@ class Job(Document):
     )
     allow_failure: bool = Field(..., validation_alias="build_allow_failure")
     logs: Optional[str] = Field(None)
-    user: User = Field(...)
+    user: Optional[User] = Field(None)
     commit: Optional[Commit] = Field(None)
     runner: Optional[Runner] = Field(None)
     environment: Optional[str] = Field(None, validation_alias="environment.name")
