@@ -24,8 +24,8 @@ async def lifespan(app: FastAPI):  # noqa
     completed = glb.start(
         n=settings.GITLAB_MAX_HISTORICAL_BUILDS, output=settings.DATA_OUTPUT_TMP_DIR
     )
-    await service.populate(completed)
     # """
+    await service.populate(completed)
     yield
     # After app startup
 

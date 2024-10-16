@@ -36,5 +36,7 @@ class Settings(BaseSettings):
 
     DATA_OUTPUT_TMP_DIR: str
 
+    POSTGRES_URL: str
+
 
 settings = Settings(_env_file=".env", _env_file_encoding="utf-8")
