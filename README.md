@@ -88,6 +88,7 @@ Now, you can use the Grafana instance directly on this address: [localhost:3000]
 First of all, you have to add the PostgreSQL database as a data source for your Grafana. To do that, you have to go to the connections section of the setting (click [here](http://localhost:3000/connections/add-new-connection)), search for PostgreSQL and click on *Add new data source*.
 
 Then, fill out the forms. Use the following information:
+
 **Field** | **Value**
 -|-
 **Name**|grafana-postgresql-datasource (you can change it but if you do, you will need to modify the *data_source* variable value on the dahboard)
