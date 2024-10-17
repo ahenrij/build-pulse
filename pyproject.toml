@@ -25,6 +25,7 @@ alembic = "^1.13.1"
 tqdm = "^4.66.4"
 sqlalchemy = {extras = ["mypy"], version = "^2.0.31"}
 psycopg2-binary = "^2.9.9"
+sqlmodel = "^0.0.22"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^3.4.0"
