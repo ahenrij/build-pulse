@@ -42,7 +42,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             for job in (
                 db.query(self.model).filter(self.model.id.in_(jobs.keys())).all()
             ):
-                db.merge(jobs.pop(job["id"]))
+                db.merge(jobs.pop(job.id))
 
             # Only add the jobs which did not exist in the database
             db.add_all(jobs.values())
