@@ -1,6 +1,6 @@
 """Job models."""
 
-from sqlalchemy import Column, Integer, String, Double, Boolean, Text
+from sqlalchemy import Column, BigInteger, String, Double, Boolean, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql.sqltypes import TIMESTAMP
 
@@ -10,7 +10,7 @@ from app.db.base_class import Base
 class Job(Base):
     """Job Schema"""
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(BigInteger, primary_key=True, index=True, autoincrement=False)
     stage = Column(String(64), nullable=False)
     name = Column(String(255), nullable=False)
     status = Column(String(64), nullable=False)
@@ -27,5 +27,5 @@ class Job(Base):
     commit = Column(JSONB)
     runner = Column(JSONB)
     environment = Column(String(255))
-    pipeline_id = Column(Integer)
-    project_id = Column(Integer)
+    pipeline_id = Column(BigInteger)
+    project_id = Column(BigInteger)

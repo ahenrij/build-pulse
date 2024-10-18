@@ -1,6 +1,8 @@
 """Job Data Access Object."""
 
 import logging
+from fastapi.encoders import jsonable_encoder
+import simplejson
 from sqlalchemy.orm import Session
 from tqdm import tqdm
 
@@ -25,23 +27,26 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             job_dicts: list[dict] = utils.read_json_file(
                 f"{settings.DATA_OUTPUT_TMP_DIR}/jobs_{project_id}.json"
             )
+            # Convert nan values to null for model validation
+            job_dicts = simplejson.loads(simplejson.dumps(job_dicts, ignore_nan=True))
             # Create a dictionnary mapping each job_id to its job dict.
             jobs = {}
             for job in tqdm(job_dicts, ncols=100):
                 job["logs"] = utils.read_file(
                     f"{settings.DATA_OUTPUT_TMP_DIR}/logs/{project_id}/{job['id']}.log"
                 )
-                jobs[job["id"]] = job
+                obj_in_data = jsonable_encoder(JobCreate(**job))
+                jobs[job["id"]] = self.model(**obj_in_data)  # type: ignore
 
             # Only merge those jobs which already exist in the database
             for job in (
                 db.query(self.model).filter(self.model.id.in_(jobs.keys())).all()
             ):
-                db.session.merge(jobs.pop(job["id"]))
+                db.merge(jobs.pop(job["id"]))
 
             # Only add the jobs which did not exist in the database
-            db.session.add_all(jobs.values())
-            db.session.commit()
+            db.add_all(jobs.values())
+            db.commit()
             logger.info("%s jobs inserted for project %s", len(job_dicts), project_id)
             # TODO: Clean up disk space
 
