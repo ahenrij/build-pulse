@@ -1,31 +1,40 @@
 """Main FastAPI entry point."""
 
+import logging
 import uvicorn
 import glbuild
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.db import session
-from app.services import jobs_service as service
+from app.db.session import SessionLocal
 from app.api.v1.main import api_router
 from app.core.config import settings
+from app import dao
+
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # noqa
     """Start the historical data collection."""
-    # Initialize db
-    await session.init()
-    # Ingest historical data
+    # Collect historical data
     # """
     glb = glbuild.GitLabBuild(
-        token=settings.GITLAB_PAT, projects=settings.GITLAB_PROJECTS
+        base_url=settings.GITLAB_BASE_URL,
+        token=settings.GITLAB_PAT,
+        projects=settings.GITLAB_PROJECTS,
     )
     completed = glb.start(
         n=settings.GITLAB_MAX_HISTORICAL_BUILDS, output=settings.DATA_OUTPUT_TMP_DIR
     )
     # """
-    await service.populate(completed)
+    if not completed:
+        logger.warning("Data collection did not complete successfully")
+        return
+    with SessionLocal() as db:
+        dao.job.bulk_upsert(db)
     yield
     # After app startup
 
