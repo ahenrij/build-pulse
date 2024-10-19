@@ -29,3 +29,5 @@ class Job(Base):
     environment = Column(String(255))
     pipeline_id = Column(BigInteger)
     project_id = Column(BigInteger)
+    flaky = Column(Boolean, default=False)
+    flaky_reason = Column(String(255))
