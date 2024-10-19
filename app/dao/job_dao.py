@@ -2,7 +2,6 @@
 
 import logging
 from fastapi.encoders import jsonable_encoder
-import simplejson
 from sqlalchemy.orm import Session
 from tqdm import tqdm
 
@@ -27,9 +26,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             job_dicts: list[dict] = utils.read_json_file(
                 f"{settings.DATA_OUTPUT_TMP_DIR}/jobs_{project_id}.json"
             )
-            # Convert nan values to null for model validation
-            job_dicts = simplejson.loads(simplejson.dumps(job_dicts, ignore_nan=True))
-            # Create a dictionnary mapping each job_id to its job dict.
+            # Create a dictionnary mapping each id to its job dict.
             jobs = {}
             for job in tqdm(job_dicts, ncols=100):
                 job["logs"] = utils.read_file(

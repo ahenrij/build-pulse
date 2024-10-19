@@ -1,8 +1,9 @@
 """Utilities module."""
 
 import os
-import json
+import simplejson
 from typing import Optional
+from json_repair import repair_json
 
 
 def read_json_file(filepath: str) -> Optional[list[dict]]:
@@ -10,7 +11,9 @@ def read_json_file(filepath: str) -> Optional[list[dict]]:
     data: Optional[list[dict]] = None
     if os.path.isfile(filepath):
         with open(filepath, mode="r", encoding="utf-8") as f:
-            data = json.load(f)
+            content = f.read()
+            data = repair_json(content, return_objects=True)
+            data = simplejson.loads(simplejson.dumps(data, ignore_nan=True))
     return data
 
 
