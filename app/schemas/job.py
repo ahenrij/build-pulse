@@ -1,7 +1,7 @@
 """Job models."""
 
 from datetime import datetime
-from typing import Annotated, Optional
+from typing import Annotated, Any, Optional
 from dateutil import parser
 from pydantic import (
     BaseModel,
@@ -9,6 +9,7 @@ from pydantic import (
     AliasChoices,
     AliasPath,
     BeforeValidator,
+    field_validator,
 )
 
 from .user import User
@@ -87,6 +88,14 @@ class JobBase(BaseModel):
             AliasPath("project", "id"),
         ),
     )
+
+    @field_validator("*")
+    @classmethod
+    def clean_string(cls, v: Any) -> Any:
+        """Clean string fields from null character."""
+        if isinstance(v, str):
+            return v.replace("\x00", "\uFFFD")
+        return v
 
 
 class JobCreate(JobBase):
