@@ -35,6 +35,7 @@ async def lifespan(app: FastAPI):  # noqa
         return
     with SessionLocal() as db:
         dao.job.bulk_upsert(db)
+        dao.job.update_flakiness(db)
     yield
     # After app startup
 

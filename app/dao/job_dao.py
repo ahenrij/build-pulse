@@ -2,6 +2,7 @@
 
 import logging
 from fastapi.encoders import jsonable_encoder
+from sqlalchemy import Integer, func, distinct
 from sqlalchemy.orm import Session
 from tqdm import tqdm
 
@@ -18,6 +19,21 @@ logger = logging.getLogger(__name__)
 
 class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
     """Job DAO."""
+
+    def update_flakiness(self, db: Session):
+        """Update records to identify `flaky` jobs"""
+        flaky_job_ids = db.scalars(
+            db.query(func.unnest(func.array_agg(self.model.id), type_=Integer))  # noqa
+            .where(self.model.status.in_(["success", "failed"]))
+            .group_by(self.model.project_id, self.model.name, self.model.commit)
+            .having(func.count(distinct(self.model.status)) == 2)  # noqa
+        ).all()
+        # Update records
+        db.query(self.model).filter(self.model.id.in_(flaky_job_ids)).update(
+            {self.model.flaky: True}, synchronize_session=False
+        )
+        db.commit()
+        logger.info("%s flaky jobs updated", len(flaky_job_ids))
 
     def bulk_upsert(self, db: Session):
         """Update/Insert JSON jobs saved on disk."""
@@ -44,8 +60,8 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             # Only add the jobs which did not exist in the database
             db.add_all(jobs.values())
             db.commit()
-            logger.info("%s jobs inserted for project %s", len(job_dicts), project_id)
             # TODO: Clean up disk space
+            logger.info("%s jobs inserted for project %s", len(job_dicts), project_id)
 
 
 job = JobDAO(Job)
