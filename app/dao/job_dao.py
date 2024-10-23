@@ -2,10 +2,9 @@
 
 import logging
 from typing import Optional
+from sqlalchemy.orm import Session
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy import Integer, func, distinct
-from sqlalchemy.orm import Session
-from tqdm import tqdm
 
 from app.dao.base import BaseDAO
 from app.models import Job
@@ -26,7 +25,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             .filter(self.model.project_id == project_id)
             .scalar()
         )
-        return int(count) or 0
+        return int(count or 0)
 
     def last_id(self, db: Session, project_id: int) -> int:
         """Returns the last job ID for `project_id`."""
@@ -35,7 +34,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             .filter(self.model.project_id == project_id)
             .scalar()
         )
-        return int(max) or 0
+        return int(max or 0)
 
     def logs(self, db: Session, project_id: int, job_id: int) -> Optional[str]:
         """Returns the logs of `job_id` in `project_id`."""
@@ -62,15 +61,15 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         """Update/Insert JSON jobs saved on disk."""
         # Create a dictionnary mapping each id to its job instance.
         jobs_dict = {}
-        for job in tqdm(jobs, ncols=120):
+        for job in jobs:
             obj_in_data = jsonable_encoder(JobCreate(**job))
             jobs_dict[job["id"]] = self.model(**obj_in_data)  # type: ignore
 
         # Only merge those jobs which already exist in the database
-        for job in (
+        for saved_job in (
             db.query(self.model).filter(self.model.id.in_(jobs_dict.keys())).all()
         ):
-            db.merge(jobs_dict.pop(job.id))
+            db.merge(jobs_dict.pop(saved_job.id))
         # Only add the jobs which did not exist in the database
         new_jobs = jobs_dict.values()
         db.add_all(new_jobs)
