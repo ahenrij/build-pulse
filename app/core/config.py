@@ -30,11 +30,11 @@ class Settings(BaseSettings):
 
     GITLAB_PROJECTS: list[int]
 
-    GITLAB_MAX_HISTORICAL_BUILDS: Optional[int]
+    GITLAB_MAX_HISTORICAL_BUILDS: Optional[int] = None
 
     DATA_OUTPUT_TMP_DIR: str
 
-    DATA_REFRESH_INTERVAL: int
+    DATA_REFRESH_INTERVAL: Optional[int] = None
 
     POSTGRES_URL: str
 
