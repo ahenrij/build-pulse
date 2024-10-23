@@ -71,11 +71,11 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Implement data models
 
-* [x] Integrate historical data using _glbuild_
+* [x] Integrate build data using _glbuild_
 
 * [x] Listen to and Integrate real-time data via webhook
 
-* [ ] Schedule historical data collection for external projects
+* [x] Schedule data collection for external projects
 
 * [ ] Add API metrics routes
 
