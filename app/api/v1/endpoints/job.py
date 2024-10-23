@@ -12,7 +12,7 @@ router = APIRouter(dependencies=[Depends(dependencies.token)])
 gitlab_api = GitLabApi()
 
 
-@router.post("/ingest")
+@router.post("/integrate")
 async def integrate(
     *, db: Session = Depends(dependencies.get_db), job: schemas.JobCreate
 ):
