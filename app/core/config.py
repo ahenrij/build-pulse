@@ -34,6 +34,8 @@ class Settings(BaseSettings):
 
     DATA_OUTPUT_TMP_DIR: str
 
+    DATA_REFRESH_INTERVAL: int
+
     POSTGRES_URL: str
 
 

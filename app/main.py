@@ -4,6 +4,7 @@ import logging
 import uvicorn
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
+from apscheduler.schedulers.background import BackgroundScheduler
 
 from app.api.v1.main import api_router
 from app.core.config import settings
@@ -14,13 +15,29 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
+def configure_scheduler(app: FastAPI):
+    """Configure the background scheduler."""
+    app.scheduler = BackgroundScheduler()
+    app.scheduler.add_job(
+        services.job.collect_and_integrate,
+        "interval",
+        seconds=settings.DATA_REFRESH_INTERVAL,
+    )
+    app.scheduler.start()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # noqa
-    """Start the historical data collection."""
-    # Data integration
+    """API lifespan."""
+    # on app startup
+    app.scheduler = None
     services.job.collect_and_integrate()
-    # After app startup
+    if settings.DATA_REFRESH_INTERVAL:
+        configure_scheduler(app)
     yield
+    # on app shutdown
+    if app.scheduler:
+        app.scheduler.shutdown()
 
 
 app = FastAPI(
