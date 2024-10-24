@@ -1,10 +1,12 @@
 """Commit Models."""
 
 from typing import Optional
-from pydantic import BaseModel, Field, AliasChoices
+from pydantic import Field, AliasChoices
+
+from app.schemas.base import BaseSchema
 
 
-class Commit(BaseModel):
+class Commit(BaseSchema):
     """Commit Schema"""
 
     id: int | str = Field(..., validation_alias=AliasChoices("id", "sha"))

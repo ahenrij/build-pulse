@@ -1,10 +1,12 @@
 """User model schema."""
 
 from typing import Optional
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from app.schemas.base import BaseSchema
 
 
-class User(BaseModel):
+class User(BaseSchema):
     """User Schema"""
 
     id: int = Field(...)
