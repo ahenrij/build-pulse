@@ -757,13 +757,13 @@ test = ["coverage[toml]", "ddt (>=1.1.1,!=1.4.3)", "mock", "mypy", "pre-commit",
 
 [[package]]
 name = "glbuild"
-version = "0.1.21"
+version = "0.1.22"
 description = "GitLab pipeline jobs data collector. CLI tool and Python package."
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "glbuild-0.1.21-py3-none-any.whl", hash = "sha256:89c7f983b92cd81fb983d01733a95b201aabe4a6963e73f44e9bd30160aaaeab"},
-    {file = "glbuild-0.1.21.tar.gz", hash = "sha256:52a52803d5ddde357ab646a75950c05bf12c3c865012ea58978c23581a8f2cb7"},
+    {file = "glbuild-0.1.22-py3-none-any.whl", hash = "sha256:a5426d678e79df258f0357259bcd4bfd7531cd89c8a031f0c419a34bb368385d"},
+    {file = "glbuild-0.1.22.tar.gz", hash = "sha256:f9222c47439c33fa7272cec67a7370cb5dd109ca545ddc3cf0c81ce338c64c12"},
 ]
 
 [package.dependencies]
