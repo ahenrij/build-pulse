@@ -1,24 +1,23 @@
 """Commit Models."""
 
-from typing import Optional
-from pydantic import Field, AliasChoices
+from pydantic import BaseModel, Field, AliasChoices
 
-from app.schemas.base import BaseSchema
+from app.schemas.base import string, date_time
 
 
-class Commit(BaseSchema):
+class Commit(BaseModel):
     """Commit Schema"""
 
     id: int | str = Field(..., validation_alias=AliasChoices("id", "sha"))
-    sha: Optional[str] = Field(None)
-    message: Optional[str]
-    title: Optional[str] = Field(None, validation_alias="name")
-    created_at: Optional[str] = Field(
+    sha: string = Field(None)
+    message: string
+    title: string = Field(None, validation_alias="name")
+    created_at: date_time = Field(
         None, validation_alias=AliasChoices("timestamp", "created_at")
     )
-    url: Optional[str] = Field(None, validation_alias=AliasChoices("url", "web_url"))
-    author_name: str = Field(...)
-    author_email: str = Field(...)
+    url: string = Field(None, validation_alias=AliasChoices("url", "web_url"))
+    author_name: string = Field(...)
+    author_email: string = Field(...)
 
     class Config:
         """Commit Config."""

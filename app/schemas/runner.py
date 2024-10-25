@@ -1,17 +1,17 @@
 """Runner models."""
 
 from typing import Optional
-from pydantic import Field
+from pydantic import BaseModel, Field
 
-from app.schemas.base import BaseSchema
+from app.schemas.base import string
 
 
-class Runner(BaseSchema):
+class Runner(BaseModel):
     """Runner Schema"""
 
     id: int
-    description: str
+    description: string
     active: bool
-    runner_type: Optional[str]
+    runner_type: string
     is_shared: Optional[bool]
-    ip_address: Optional[str] = Field(None)
+    ip_address: string = Field(None)

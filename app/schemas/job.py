@@ -3,19 +3,20 @@
 from typing import Optional
 
 from pydantic import (
+    BaseModel,
     Field,
     AliasChoices,
     AliasPath,
 )
 
-from app.schemas.base import BaseSchema, date_time
+from app.schemas.base import string, date_time
 
 from .user import User
 from .commit import Commit
 from .runner import Runner
 
 
-class JobBase(BaseSchema):
+class JobBase(BaseModel):
     """Job Schema"""
 
     class Settings:
@@ -27,17 +28,17 @@ class JobBase(BaseSchema):
         ...,
         validation_alias=AliasChoices("id", "_id", "build_id"),
     )
-    stage: str = Field(..., alias=AliasChoices("build_stage", "stage"))
-    name: str = Field(..., validation_alias=AliasChoices("build_name", "name"))
-    status: str = Field(..., validation_alias=AliasChoices("build_status", "status"))
-    branch: str = Field(validation_alias="ref")
+    stage: string = Field(..., alias=AliasChoices("build_stage", "stage"))
+    name: string = Field(..., validation_alias=AliasChoices("build_name", "name"))
+    status: string = Field(..., validation_alias=AliasChoices("build_status", "status"))
+    branch: string = Field(validation_alias="ref")
     created_at: date_time = Field(
         ..., validation_alias=AliasChoices("build_created_at", "created_at")
     )
-    started_at: Optional[date_time] = Field(
+    started_at: date_time = Field(
         None, validation_alias=AliasChoices("build_started_at", "started_at")
     )
-    finished_at: Optional[date_time] = Field(
+    finished_at: date_time = Field(
         None, validation_alias=AliasChoices("build_finished_at", "finished_at")
     )
     duration: Optional[float] = Field(
@@ -46,7 +47,7 @@ class JobBase(BaseSchema):
     queued_duration: Optional[float] = Field(
         None, validation_alias=AliasChoices("build_queued_duration", "queued_duration")
     )
-    failure_reason: Optional[str] = Field(
+    failure_reason: string = Field(
         None,
         coerce_numbers_to_str=True,
         validation_alias=AliasChoices("build_failure_reason", "failure_reason"),
@@ -54,11 +55,11 @@ class JobBase(BaseSchema):
     allow_failure: bool = Field(
         ..., validation_alias=AliasChoices("build_allow_failure", "allow_failure")
     )
-    logs: Optional[str] = Field(None)
+    logs: string = Field(None)
     user: Optional[User] = Field(None)
     commit: Optional[Commit] = Field(None)
     runner: Optional[Runner] = Field(None)
-    environment: Optional[str] = Field(None, validation_alias="environment.name")
+    environment: string = Field(None, validation_alias="environment.name")
     pipeline_id: int = Field(
         ..., validation_alias=AliasChoices(AliasPath("pipeline", "id"), "pipeline_id")
     )

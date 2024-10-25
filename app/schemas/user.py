@@ -1,16 +1,15 @@
 """User model schema."""
 
-from typing import Optional
-from pydantic import Field
+from pydantic import BaseModel, Field
 
-from app.schemas.base import BaseSchema
+from app.schemas.base import string
 
 
-class User(BaseSchema):
+class User(BaseModel):
     """User Schema"""
 
     id: int = Field(...)
-    name: str = Field(...)
-    state: Optional[str] = Field(None)
-    username: str = Field(...)
-    email: Optional[str] = Field(None)
+    name: string = Field(...)
+    state: string = Field(None)
+    username: string = Field(...)
+    email: string = Field(None)
