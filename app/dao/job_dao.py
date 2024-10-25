@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy import Integer, func, distinct
 
+from app.utils.utils import clean_string
 from app.dao.base import BaseDAO
 from app.models import Job
 from app.schemas import JobCreate, JobUpdate
@@ -53,7 +54,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             db.query(self.model)
             .filter(self.model.project_id == project_id)
             .filter(self.model.id == job_id)
-            .update({self.model.logs: logs}, synchronize_session=False)
+            .update({self.model.logs: clean_string(logs)}, synchronize_session=False)
         )
         db.commit()
 

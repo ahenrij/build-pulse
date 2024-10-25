@@ -2,7 +2,8 @@
 
 import os
 import simplejson
-from typing import Optional
+from dateutil import parser
+from typing import Any, Optional
 from json_repair import repair_json
 
 
@@ -24,3 +25,25 @@ def read_file(filepath: str) -> Optional[str]:
         with open(filepath, mode="r", encoding="utf-8") as f:
             content = f.read()
     return content
+
+
+def parse_datetime(value: str):
+    """Parse string datetime"""
+    if not isinstance(value, str):
+        return value
+    if value.strip():
+        try:
+            return parser.isoparse(value[:-4] if value.endswith(" UTC") else value)
+        except Exception as e:
+            raise ValueError(str(e))  # noqa
+    else:
+        return None
+
+
+def clean_string(value: Optional[Any]):
+    """Clean string fields from null character."""
+    if isinstance(value, bytes):
+        value = value.decode(encoding="utf-8", errors="replace")
+    if isinstance(value, str):
+        return value.replace("\x00", "\uFFFD")
+    return None
