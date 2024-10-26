@@ -27,8 +27,7 @@ class JobService:
             )
             completed = glb.start(
                 n_last=settings.GITLAB_MAX_HISTORICAL_BUILDS,
-                refresh=False,
-                historical=True,
+                refresh=True,
             )
             if not completed:
                 logger.warning("Data collection did not complete successfully")
