@@ -1,6 +1,6 @@
 # Build Pulse
 
-CI/CD Pipelines (builds) real-time and continuous data integration component.
+CI/CD Pipelines (builds) historical and continuous data integration component.
 
 ## Supported
 
