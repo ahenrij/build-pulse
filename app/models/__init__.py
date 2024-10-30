@@ -4,3 +4,4 @@ Fields are inferred from https://docs.gitlab.com/ee/user/project/integrations/we
 """
 
 from .job import Job  # noqa
+from .project import Project  # noqa
