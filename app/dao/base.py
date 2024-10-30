@@ -17,7 +17,7 @@ UpdateSchemaType = TypeVar("UpdateSchemaType", bound=BaseModel)
 class BaseDAO(ABC, Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
     """Abstract base DAO with CRUD actions."""
 
-    def __init__(self, model: Type[ModelType]):
+    def __init__(self, model: Type[ModelType], create_schema: Type[CreateSchemaType]):
         """
         DAO object with default methods to Create, Read, Update, Delete (CRUD).
 
@@ -27,6 +27,7 @@ class BaseDAO(ABC, Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         * `schema`: A Pydantic model (schema) class
         """
         self.model = model
+        self.create_schema = create_schema
 
     def find_one(self, db: Session, id: Any) -> Optional[ModelType]:
         """Get entity by id.
@@ -93,7 +94,7 @@ class BaseDAO(ABC, Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         if isinstance(obj_in, dict):
             update_data = obj_in
         else:
-            update_data = obj_in.dict(exclude_unset=True)
+            update_data = obj_in.model_dump(exclude_unset=True)
         for field in obj_data:
             if field in update_data:
                 setattr(db_obj, field, update_data[field])
@@ -101,6 +102,33 @@ class BaseDAO(ABC, Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.commit()
         db.refresh(db_obj)
         return db_obj
+
+    def upsert(self, db: Session, objects: list[dict]):
+        """Update or Insert JSON objects.
+
+        Args:
+            db (Session): Database session.
+            objects (list[dict]): The dicts of entities to persist in database.
+
+        Returns:
+            int: Number of entity persisted.
+        """
+        # Create a dictionnary mapping each id to its obj instance.
+        objs_dict: dict[int, ModelType] = {}
+        for obj in objects:
+            obj_in_data = jsonable_encoder(self.create_schema(**obj))
+            objs_dict[obj["id"]] = self.model(**obj_in_data)  # type: ignore
+
+        # Only merge those jobs which already exist in the database
+        for saved_obj in (
+            db.query(self.model).filter(self.model.id.in_(objs_dict.keys())).all()
+        ):
+            db.merge(objs_dict.pop(saved_obj.id))
+        # Only add the objects which did not exist in the database
+        new_objs = objs_dict.values()
+        db.add_all(new_objs)
+        db.commit()
+        return len(new_objs)
 
     def remove(self, db: Session, *, id: int) -> Optional[ModelType]:
         """Delete an entity.

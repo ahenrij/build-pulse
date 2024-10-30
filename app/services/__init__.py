@@ -2,3 +2,4 @@
 
 from .gitlab_api import GitLabApi  # noqa
 from .job import job  # noqa
+from .project import project  # noqa
