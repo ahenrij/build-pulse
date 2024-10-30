@@ -3,7 +3,6 @@
 import logging
 from typing import Optional
 from sqlalchemy.orm import Session
-from fastapi.encoders import jsonable_encoder
 from sqlalchemy import Integer, func, distinct
 
 from app.utils.utils import clean_string
@@ -58,25 +57,6 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         )
         db.commit()
 
-    def upsert(self, db: Session, jobs: list[dict]):
-        """Update/Insert JSON jobs saved on disk."""
-        # Create a dictionnary mapping each id to its job instance.
-        jobs_dict = {}
-        for job in jobs:
-            obj_in_data = jsonable_encoder(JobCreate(**job))
-            jobs_dict[job["id"]] = self.model(**obj_in_data)  # type: ignore
-
-        # Only merge those jobs which already exist in the database
-        for saved_job in (
-            db.query(self.model).filter(self.model.id.in_(jobs_dict.keys())).all()
-        ):
-            db.merge(jobs_dict.pop(saved_job.id))
-        # Only add the jobs which did not exist in the database
-        new_jobs = jobs_dict.values()
-        db.add_all(new_jobs)
-        db.commit()
-        return len(new_jobs)
-
     def update_flakiness(self, db: Session):
         """Update records to identify `flaky` jobs"""
         flaky_job_ids = db.scalars(
@@ -93,4 +73,4 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         logger.info("%s flaky jobs updated", len(flaky_job_ids))
 
 
-job = JobDAO(Job)
+job = JobDAO(Job, JobCreate)

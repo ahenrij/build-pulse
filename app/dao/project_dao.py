@@ -1,6 +1,7 @@
 """Project Data Access Object."""
 
 import logging
+
 from app.dao.base import BaseDAO
 from app.models import Project
 from app.schemas import ProjectCreate, ProjectUpdate
@@ -14,4 +15,4 @@ class ProjectDAO(BaseDAO[Project, ProjectCreate, ProjectUpdate]):
     """Project DAO."""
 
 
-project = ProjectDAO(Project)
+project = ProjectDAO(Project, ProjectCreate)
