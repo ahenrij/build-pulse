@@ -72,5 +72,10 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         db.commit()
         logger.info("%s flaky jobs updated", len(flaky_job_ids))
 
+    def upsert(self, db: Session, objects: list[dict]) -> int:
+        count = super().upsert(db, objects)
+        # send notification
+        return count
+
 
 job = JobDAO(Job, JobCreate)

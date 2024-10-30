@@ -6,7 +6,7 @@ import glbuild
 from app.db.session import SessionLocal
 from app.core.config import settings
 from app import dao
-from app.storage.sql_db_storage import SQLDbStorage
+from app import storage
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -23,7 +23,7 @@ class JobService:
                 token=settings.GITLAB_PAT,
                 projects=settings.GITLAB_PROJECTS,
                 only_failure_logs=True,
-                storage=SQLDbStorage(db, dao.job),
+                storage=storage.DatabaseStorage(db, dao.job),
             )
             completed = glb.start(
                 n_last=settings.GITLAB_MAX_HISTORICAL_BUILDS,
