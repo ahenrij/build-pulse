@@ -5,6 +5,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import Integer, func, distinct
 
+from app.broker import publisher
 from app.utils.utils import clean_string
 from app.dao.base import BaseDAO
 from app.models import Job
@@ -74,7 +75,7 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
 
     def upsert(self, db: Session, objects: list[dict]) -> int:
         count = super().upsert(db, objects)
-        # send notification
+        publisher.broadcast(routing_key="project", data=objects)
         return count
 
 
