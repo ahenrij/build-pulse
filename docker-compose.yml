@@ -17,7 +17,7 @@ services:
       timeout: 5s
       retries: 10
 
-  rabbitmq:
+  broker:
     container_name: rabbitmq
     image: "rabbitmq:3.6-management-alpine"
     restart: always
