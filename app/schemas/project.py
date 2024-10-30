@@ -16,7 +16,7 @@ class ProjectBase(BaseModel):
     star_count: int = Field(...)
     forks_count: int = Field(...)
     created_at: date_time = Field(...)
-    last_activity_at = Field(...)
+    last_activity_at: date_time = Field(...)
 
 
 class ProjectCreate(ProjectBase):
