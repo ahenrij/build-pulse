@@ -12,3 +12,6 @@ logger = logging.getLogger(__name__)
 
 class ProjectDAO(BaseDAO[Project, ProjectCreate, ProjectUpdate]):
     """Project DAO."""
+
+
+project = ProjectDAO(Project)

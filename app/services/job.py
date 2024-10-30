@@ -15,9 +15,6 @@ logger = logging.getLogger(__name__)
 class JobService:
     """Job Service Class."""
 
-    def update_projects(self):
-        """Update projects metadata."""
-
     def collect_and_integrate(self):
         """Collect and integrate job data from projects."""
         with SessionLocal() as db:
