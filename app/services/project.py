@@ -29,3 +29,6 @@ class ProjectService:
                 dao.project.create(
                     db, obj_in=jsonable_encoder(ProjectCreate(**project))
                 )
+
+
+project = ProjectService()
