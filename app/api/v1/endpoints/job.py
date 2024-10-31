@@ -1,8 +1,7 @@
 """Pipeline resource endpoints."""
 
-from fastapi import APIRouter, Depends, status
-from fastapi.responses import JSONResponse
-from app.api import dependencies
+from fastapi import APIRouter, Depends
+from app.api import dependencies, responses
 from app import dao, schemas
 from sqlalchemy.orm import Session
 from app.services import gitlab_api, job as job_service
@@ -17,13 +16,13 @@ async def integrate(
 ):
     """Reverse API endpoint to process webhooks POST requests."""
     if job.finished_at is None:
-        return JSONResponse(
-            status_code=status.HTTP_425_TOO_EARLY,
-            content={"detail": "Pipeline still running."},
-        )
+        return responses.too_early("Pipeline still running.")
     # Integrate incoming data
     job.logs = gitlab_api.get_log_file(job.project_id, job.id)
-    saved_job = dao.job.create(db=db, obj_in=job)
-    # Run post-processing
-    job_service.post_processing()
-    return saved_job
+    try:
+        dao.job.create(db=db, obj_in=job)
+        # Run post-processing
+        job_service.post_processing()
+        return responses.success("Data integrated")
+    except:
+        return responses.server_error("Error saving job in database")
