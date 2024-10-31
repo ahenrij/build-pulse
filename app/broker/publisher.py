@@ -1,6 +1,5 @@
 """Message Broker Publisher."""
 
-import json
 import pika
 import logging
 
@@ -19,7 +18,7 @@ class Publisher:
         self.exchange = exchange
         self.EXCHANGE_TYPE = "topic"
 
-    def broadcast(self, routing_key: str, data: list[dict]):
+    def broadcast(self, routing_key: str, message: str):
         """Broadcast message to routing key."""
         connection = self.create_connection()
         # Create channel and exchange
@@ -30,9 +29,9 @@ class Publisher:
         )
         # Publishes message to the exchange with the given routing key
         channel.basic_publish(
-            exchange=self.exchange, routing_key=routing_key, body=json.dumps(data)
+            exchange=self.exchange, routing_key=routing_key, body=message
         )
-        logger.info("[x] Sent %s data for %s", len(data), routing_key)
+        logger.info("[x] Sent new data notification for %s", routing_key)
 
     def create_connection(self):
         """Returns connection to Message Queue."""

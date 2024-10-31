@@ -3,6 +3,7 @@
 import logging
 import glbuild
 
+from app.broker import publisher
 from app.db.session import SessionLocal
 from app.core.config import settings
 from app import dao
@@ -32,8 +33,16 @@ class JobService:
             if not completed:
                 logger.warning("Data collection did not complete successfully")
                 return
-            # integrate
+            # Run post processing on successful completion
+            self.post_processing()
+
+    def post_processing(self):
+        """Post-process data after integration."""
+        # Compute metrics
+        with SessionLocal() as db:
             dao.job.update_flakiness(db)
+        # Broadcast new data is available
+        publisher.broadcast(routing_key="jobs", message="new data available")
 
 
 job = JobService()
