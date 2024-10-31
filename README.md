@@ -43,6 +43,18 @@ Install pre-commit hooks
 pre-commit install
 ```
 
+Run tests
+
+```script
+poetry run pytest tests
+```
+
+Update revision after any change to database model files
+
+```script
+alembic revision --autogenerate -m "revision message"
+```
+
 ### Start Application
 
 ```console
