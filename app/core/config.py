@@ -1,4 +1,5 @@
 """Settings."""
+
 from typing import Optional
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
@@ -35,6 +36,14 @@ class Settings(BaseSettings):
     DATA_REFRESH_INTERVAL: Optional[int] = None
 
     POSTGRES_URL: str
+
+    MESSAGE_QUEUE_HOST: str
+
+    MESSAGE_QUEUE_PORT: int
+
+    RABBITMQ_DEFAULT_USER: str
+
+    RABBITMQ_DEFAULT_PASS: str
 
 
 settings = Settings(_env_file=".env", _env_file_encoding="utf-8")

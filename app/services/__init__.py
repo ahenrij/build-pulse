@@ -1,5 +1,5 @@
 """App services and external services (e.g., APIs)."""
 
-from .gitlab_api import GitLabApi  # noqa
+from .gitlab_api import gitlab_api  # noqa
 from .job import job  # noqa
 from .project import project  # noqa

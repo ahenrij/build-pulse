@@ -11,7 +11,7 @@ from .abstract_storage import AbstractStorage
 logging.basicConfig(level=logging.INFO)
 
 
-class SQLDbStorage(AbstractStorage):
+class DatabaseStorage(AbstractStorage):
     """SQL Database Storage Class."""
 
     def __init__(self, db: Session, dao: JobDAO):

@@ -1,6 +1,6 @@
 # Build Pulse
 
-CI/CD Pipelines (builds) real-time and continuous data integration component.
+CI/CD Pipelines (builds) historical and real-time data integration component.
 
 ## Supported
 
@@ -41,6 +41,18 @@ Install pre-commit hooks
 
 ```script
 pre-commit install
+```
+
+Run tests
+
+```script
+poetry run pytest tests
+```
+
+Update revision after any change to database model files
+
+```script
+alembic revision --autogenerate -m "revision message"
 ```
 
 ### Start Application
