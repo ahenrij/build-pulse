@@ -31,7 +31,7 @@ class JobBase(BaseModel):
     stage: string = Field(..., alias=AliasChoices("build_stage", "stage"))
     name: string = Field(..., validation_alias=AliasChoices("build_name", "name"))
     status: string = Field(..., validation_alias=AliasChoices("build_status", "status"))
-    branch: string = Field(validation_alias="ref")
+    branch: string = Field(validation_alias=AliasChoices("ref", "branch"))
     created_at: date_time = Field(
         ..., validation_alias=AliasChoices("build_created_at", "created_at")
     )
@@ -59,7 +59,9 @@ class JobBase(BaseModel):
     user: Optional[User] = Field(None)
     commit: Optional[Commit] = Field(None)
     runner: Optional[Runner] = Field(None)
-    environment: string = Field(None, validation_alias="environment.name")
+    environment: string = Field(
+        None, validation_alias=AliasChoices("environment.name", "environment")
+    )
     pipeline_id: int = Field(
         ..., validation_alias=AliasChoices(AliasPath("pipeline", "id"), "pipeline_id")
     )

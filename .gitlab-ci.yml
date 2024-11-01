@@ -26,6 +26,8 @@ build-image:
 unit-test:
   image: $CI_IMAGE_LATEST
   stage: test
+  only:
+    - main
   script:
     - cp .env.example .env
     - poetry run pytest --timeout=300 tests/

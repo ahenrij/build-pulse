@@ -1,10 +1,11 @@
 """Job Data Access Object."""
 
 import logging
-from typing import Optional
+from typing import List, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import Integer, func, distinct
 
+from app.filters import JobFilter
 from app.utils.utils import clean_string
 from app.dao.base import BaseDAO
 from app.models import Job
@@ -71,6 +72,12 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         )
         db.commit()
         logger.info("%s flaky jobs updated", len(flaky_job_ids))
+
+    async def filter_jobs(self, db: Session, filter: JobFilter) -> List[Job]:
+        """Query jobs using filter."""
+        query = filter.filter(db.query(self.model))
+        query = filter.sort(query)
+        return db.execute(query).scalars().all()
 
 
 job = JobDAO(Job, JobCreate)
