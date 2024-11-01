@@ -1,0 +1,29 @@
+stages:
+  - build
+  - test
+
+build-image:
+  image: docker:20.10.16
+  stage: build
+  variables:
+    CI_IMAGE_CURRENT: "${CI_REGISTRY}/${CI_PROJECT_PATH}:${CI_COMMIT_SHORT_SHA}"
+    CI_IMAGE_LATEST: "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
+  only:
+    - main
+  services:
+    - docker:20.10.16-dind
+  before_script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker build -t ${CI_IMAGE_CURRENT} -t ${CI_IMAGE_LATEST} -f Dockerfile .
+    - docker push ${CI_IMAGE_CURRENT}
+    - docker push ${CI_IMAGE_LATEST}
+  after_script:
+    - docker logout ${CI_REGISTRY}
+
+unit-test:
+  image: $CI_IMAGE_LATEST
+  stage: test
+  script:
+    - poetry run pytest --timeout=300 tests/
