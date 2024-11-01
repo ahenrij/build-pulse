@@ -1,7 +1,6 @@
 """Middlewares module."""
 
 from typing import Generator
-from contextlib import contextmanager
 from app.db.session import SessionLocal
 from fastapi import Header, HTTPException
 
@@ -25,9 +24,3 @@ def get_db() -> Generator:
         yield db
     finally:
         db.close()
-
-
-@contextmanager
-def get_context_db():
-    """Get db session in context manager."""
-    return get_db()

@@ -1,19 +1,20 @@
 """Pipeline resource endpoints."""
 
+from typing import List
 from fastapi import APIRouter, Depends
+from fastapi_filter import FilterDepends
 from app.api import dependencies, responses
-from app import schemas
+from app import schemas, dao
 from sqlalchemy.orm import Session
+from app.filters import JobFilter
 from app.services import gitlab_api, job as job_service
 
 
-router = APIRouter(dependencies=[Depends(dependencies.token)])
+router = APIRouter()
 
 
-@router.post("/integrate")
-async def integrate(
-    *, _: Session = Depends(dependencies.get_db), job: schemas.JobCreate
-):
+@router.post("/integrate", dependencies=[Depends(dependencies.token)])
+async def integrate(*, job: schemas.JobCreate):
     """Reverse API endpoint to process webhooks POST requests."""
     if job.finished_at is None:
         return responses.too_early("Pipeline still running.")
@@ -24,3 +25,13 @@ async def integrate(
         return responses.success("Data integrated")
     except:
         return responses.server_error("Error saving job in database")
+
+
+@router.get("/", response_model=List[schemas.Job])
+async def search_jobs(
+    *,
+    job_filter: JobFilter = FilterDepends(JobFilter),
+    db: Session = Depends(dependencies.get_db)
+):
+    """Query jobs."""
+    return await dao.job.filter_jobs(db, filter=job_filter)
