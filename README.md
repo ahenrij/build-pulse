@@ -91,7 +91,7 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Broadcast new data availability in broker
 
-* [ ] Add API metrics routes
+* [x] Add API data search routes
 
 ## License
 
