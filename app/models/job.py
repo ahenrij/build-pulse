@@ -29,5 +29,8 @@ class Job(Base):
     environment = Column(String(255))
     pipeline_id = Column(BigInteger)
     project_id = Column(BigInteger)
+    # computed
     flaky = Column(Boolean, default=False)
     flaky_reason = Column(String(255))
+    # virtual
+    flaky_hat = Column(Boolean, default=False)
