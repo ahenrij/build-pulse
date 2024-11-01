@@ -89,6 +89,8 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Schedule data collection for external projects
 
+* [x] Broadcast new data availability in broker
+
 * [ ] Add API metrics routes
 
 ## License
