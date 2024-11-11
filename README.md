@@ -81,13 +81,29 @@ docker compose up -d
 cat /path/to/glbuilds-*.sql | ./scripts/restore.sh
 ```
 
-Start `build-pulse` application.
+#### Development mode
+
+Start `build-pulse` application in development mode.
 
 ```console
 ./scripts/start.sh
 ```
 
 Please note that historical data collection with refresh is performed at application startup and may take some time to complete.
+
+#### Docker
+
+Build `build-pulse` Docker image.
+
+```console
+docker build -t buildpulse:latest .
+```
+
+Run `build-pulse` Docker image.
+
+```console
+docker run --env-file .env buildpulse
+```
 
 ### Listening to Job Events
 
