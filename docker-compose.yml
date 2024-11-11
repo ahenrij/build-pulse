@@ -12,7 +12,7 @@ services:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=buildpulse
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - cbdtdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
       interval: 10s
@@ -31,4 +31,4 @@ services:
       - RABBITMQ_DEFAULT_PASS=password
 
 volumes:
-  pgdata:
+  cbdtdata:
