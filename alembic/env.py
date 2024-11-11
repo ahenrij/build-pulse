@@ -41,7 +41,7 @@ def get_url():
         str: database connection url
     """
 
-    return env_conf["POSTGRES_URL"]
+    return env_conf["DATA_STORE_URL"]
 
 
 def run_migrations_offline():

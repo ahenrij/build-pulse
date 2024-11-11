@@ -35,15 +35,7 @@ class Publisher:
 
     def create_connection(self):
         """Returns connection to Message Queue."""
-        credentials = pika.PlainCredentials(
-            username=settings.RABBITMQ_DEFAULT_USER,
-            password=settings.RABBITMQ_DEFAULT_PASS,
-        )
-        params = pika.ConnectionParameters(
-            host=settings.MESSAGE_QUEUE_HOST,
-            port=settings.MESSAGE_QUEUE_PORT,
-            credentials=credentials,
-        )
+        params = pika.URLParameters(settings.MESSAGE_QUEUE_URL)
         return pika.BlockingConnection(params)
 
 
