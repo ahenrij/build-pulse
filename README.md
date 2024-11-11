@@ -1,10 +1,16 @@
 # Build Pulse
 
 CI/CD pipelines (builds) historical and real-time data integration application.
+Microservices included:
 
-## Supported
+* build-pulse
+* cbdt-datastore
+* cbdt-message-queue
 
-* GitLab CI/CD
+## CI Systems
+
+* [x] GitLab CI/CD
+* [ ] GitHub Actions
 
 ## Installation
 
@@ -55,7 +61,7 @@ Update revision after any change to database model files
 alembic revision --autogenerate -m "revision message"
 ```
 
-Customize Env. variable values in `docker-compose.yaml` and `.env` files.
+Fill in required Env. variables in `.env` and `docker-compose.yaml` files.
 
 ```bash
 cp .env.example .env
@@ -87,7 +93,7 @@ Please note that historical data collection with refresh is performed at applica
 
 [Configure GitLab job events webhook](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html#configure-webhooks) to send data to the `/api/v1/job/integrate` endpoint.
 
-For `localhost` testing use [Hookdeck](https://hookdeck.com/cli#docker) to generate url match for localhost webhook and start listening.
+For __localhost testing__ use [Hookdeck](https://hookdeck.com/cli#docker) to generate url match for localhost webhook and start listening.
 
 ```console
 ./scripts/post-start.sh
@@ -103,7 +109,7 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Implement data models
 
-* [x] Integrate build data using _glbuild_
+* [x] Integrate build data using __glbuild__
 
 * [x] Listen to and Integrate real-time data via webhook
 
