@@ -1,14 +1,16 @@
 version: "3"
 
 services:
-  db:
-    image: postgres:latest
-    container_name: postgres
+  datastore:
+    image: postgres:17.0-alpine
+    container_name: cbdt-datastore
     restart: always
-    env_file:
-      - .env
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=buildpulse
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -18,14 +20,15 @@ services:
       retries: 10
 
   broker:
-    container_name: rabbitmq
-    image: "rabbitmq:3.6-management-alpine"
+    image: rabbitmq:3.6-management-alpine
+    container_name: cbdt-message-broker
     restart: always
     ports:
-      - "5672:5672"
-      - "15672:15672"
-    env_file:
-      - .env
+      - 5672:5672
+      - 15672:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=password
 
 volumes:
   pgdata:
