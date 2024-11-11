@@ -1,6 +1,6 @@
 # Build Pulse
 
-CI/CD Pipelines (builds) historical and real-time data integration component.
+CI/CD pipelines (builds) historical and real-time data integration application.
 
 ## Supported
 
@@ -10,10 +10,10 @@ CI/CD Pipelines (builds) historical and real-time data integration component.
 
 ### Requirements
 
-* Python >= 3.10
+* [Python](https://www.python.org/downloads/) >= 3.10
 * [Poetry](https://python-poetry.org/)
-* Docker
-* Docker Compose
+* [Docker](https://docs.docker.com/engine/install/)
+* [Docker Compose](https://docs.docker.com/compose/install/)
 * [Hookdeck](https://hookdeck.com/cli#docker)
 
 ### Resources
@@ -55,7 +55,27 @@ Update revision after any change to database model files
 alembic revision --autogenerate -m "revision message"
 ```
 
+Customize Env. variable values in `docker-compose.yaml` and `.env` files.
+
+```bash
+cp .env.example .env
+```
+
 ### Start Application
+
+Start the `data-store` and `message-broker` services.
+
+```console
+docker compose up -d
+```
+
+(Optional) Restore data dump if available.
+
+```bash
+cat /path/to/glbuilds-*.sql | ./scripts/restore.sh
+```
+
+Start `build-pulse` application.
 
 ```console
 ./scripts/start.sh
@@ -63,11 +83,11 @@ alembic revision --autogenerate -m "revision message"
 
 Please note that historical data collection with refresh is performed at application startup and may take some time to complete.
 
-### Listening to Job events
+### Listening to Job Events
 
-Configure GitLab job events webhook to send data to the `/api/v1/job/integrate` endpoint.
+[Configure GitLab job events webhook](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html#configure-webhooks) to send data to the `/api/v1/job/integrate` endpoint.
 
-For localhost use Hookdeck to generate url match for localhost webhook and start listening.
+For `localhost` testing use [Hookdeck](https://hookdeck.com/cli#docker) to generate url match for localhost webhook and start listening.
 
 ```console
 ./scripts/post-start.sh
