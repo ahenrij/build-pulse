@@ -69,11 +69,14 @@ cp .env.example .env
 
 ### Start Application
 
-Start the `data-store` and `message-broker` services.
+Start the `datastore` and `message-broker` services.
 
 ```console
 docker compose up -d
 ```
+
+* PostgreSQL database can be accessed at <http://localhost:5432> using [pgAdmin](https://www.pgadmin.org/)
+* RabbitMQ management dashboard is available at <http://localhost:15672>
 
 (Optional) Restore data dump if available.
 
