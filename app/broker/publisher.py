@@ -35,7 +35,7 @@ class Publisher:
 
     def create_connection(self):
         """Returns connection to Message Queue."""
-        params = pika.URLParameters(settings.MESSAGE_QUEUE_URL)
+        params = pika.URLParameters(settings.MESSAGE_BROKER_URL)
         return pika.BlockingConnection(params)
 
 

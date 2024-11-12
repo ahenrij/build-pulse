@@ -37,7 +37,7 @@ class Settings(BaseSettings):
 
     DATA_STORE_URL: str
 
-    MESSAGE_QUEUE_URL: str
+    MESSAGE_BROKER_URL: str
 
 
 settings = Settings(_env_file=".env", _env_file_encoding="utf-8")
