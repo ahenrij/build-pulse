@@ -78,7 +78,7 @@ docker compose up -d
 (Optional) Restore data dump if available.
 
 ```bash
-cat /path/to/glbuilds-*.sql | ./scripts/datastore/restore.sh
+cat /path/to/glbuilds-*.sql | ./scripts/data/restore.sh
 ```
 
 #### Development mode
