@@ -778,13 +778,13 @@ test = ["coverage[toml]", "ddt (>=1.1.1,!=1.4.3)", "mock", "mypy", "pre-commit",
 
 [[package]]
 name = "glbuild"
-version = "0.1.24"
+version = "0.1.25"
 description = "A lightweight library and CLI tool for historical GitLab build data and logs collection."
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "glbuild-0.1.24-py3-none-any.whl", hash = "sha256:88bdcc5c47a1efb83717819ee2a18ac3636247df3151dfaaefb6b9bfde4701be"},
-    {file = "glbuild-0.1.24.tar.gz", hash = "sha256:88c6578206f8dafbfa84da628d484c98d86c29847a34da719895281bbeff84e9"},
+    {file = "glbuild-0.1.25-py3-none-any.whl", hash = "sha256:67541b5fd6b6b2b56d51228353dea26ffa0897ee1690d8d9a0d772c29a9c264b"},
+    {file = "glbuild-0.1.25.tar.gz", hash = "sha256:2eda5db3f1603bd7e3f68b973e1d614fd77707ba44d5793ece2c064cd1742ffc"},
 ]
 
 [package.dependencies]
