@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "build-pulse"
 version = "1.0.0"
-description = "CI/CD pipelines (builds) historical and real-time data integration application."
+description = "Python application for historical and real-time build data integration."
 authors = ["Henri Aïdasso <ahenrij@gmail.com>"]
 license = "LICENSE"
 readme = "README.md"

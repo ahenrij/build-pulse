@@ -1,15 +1,10 @@
 # Build Pulse
 
-CI/CD pipelines (builds) historical and real-time data integration application.
+Python application for historical and real-time build (CI/CD pipeline) data integration.
 
 * build-pulse
 * cbdt-datastore
 * cbdt-message-queue
-
-## CI Systems
-
-* [x] GitLab CI/CD
-* [ ] GitHub Actions
 
 ## Installation
 
@@ -138,6 +133,11 @@ To require support, please contact <ahenrij@gmail.com>
 * [x] Add API data search routes
 
 * [ ] Improve unit tests coverage
+
+## Supported CI Systems
+
+* [x] GitLab CI/CD
+* [ ] GitHub Actions
 
 ## License
 
