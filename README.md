@@ -1,19 +1,19 @@
 # Build Pulse
 
-CI/CD Pipelines (builds) historical and real-time data integration component.
+Python application for historical and real-time build (CI/CD pipeline) data integration.
 
-## Supported
-
-* GitLab CI/CD
+* build-pulse
+* cbdt-datastore
+* cbdt-message-queue
 
 ## Installation
 
 ### Requirements
 
-* Python >= 3.10
+* [Python](https://www.python.org/downloads/) >= 3.10
 * [Poetry](https://python-poetry.org/)
-* Docker
-* Docker Compose
+* [Docker](https://docs.docker.com/engine/install/)
+* [Docker Compose](https://docs.docker.com/compose/install/)
 * [Hookdeck](https://hookdeck.com/cli#docker)
 
 ### Resources
@@ -49,13 +49,38 @@ Run tests
 poetry run pytest tests
 ```
 
-Update revision after any change to database model files
+(Optional) Update revision after any change to database model files
 
 ```script
 alembic revision --autogenerate -m "revision message"
 ```
 
+Fill in required Env. variables in `.env` and `docker-compose.yaml` files.
+
+```bash
+cp .env.example .env
+```
+
 ### Start Application
+
+Start the `datastore` and `message-broker` services.
+
+```console
+docker compose up -d
+```
+
+* PostgreSQL database can be accessed at <http://localhost:5432> using [pgAdmin](https://www.pgadmin.org/)
+* RabbitMQ management dashboard is available at <http://localhost:15672>
+
+(Optional) Restore data dump if available.
+
+```bash
+cat /path/to/glbuilds-*.sql | ./scripts/data/restore.sh
+```
+
+#### Development mode
+
+Start `build-pulse` application in development mode.
 
 ```console
 ./scripts/start.sh
@@ -63,11 +88,25 @@ alembic revision --autogenerate -m "revision message"
 
 Please note that historical data collection with refresh is performed at application startup and may take some time to complete.
 
-### Listening to Job events
+#### Docker
 
-Configure GitLab job events webhook to send data to the `/api/v1/job/integrate` endpoint.
+Build `build-pulse` Docker image.
 
-For localhost use Hookdeck to generate url match for localhost webhook and start listening.
+```console
+docker build -t buildpulse:latest .
+```
+
+Run `build-pulse` Docker image.
+
+```console
+docker run --env-file .env buildpulse
+```
+
+### Listening to Job Events
+
+[Configure GitLab job events webhook](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html#configure-webhooks) to send data to the `/api/v1/job/integrate` endpoint.
+
+For __localhost testing__ use [Hookdeck](https://hookdeck.com/cli#docker) to generate url match for localhost webhook and start listening.
 
 ```console
 ./scripts/post-start.sh
@@ -83,7 +122,7 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Implement data models
 
-* [x] Integrate build data using _glbuild_
+* [x] Integrate build data using __glbuild__
 
 * [x] Listen to and Integrate real-time data via webhook
 
@@ -92,6 +131,13 @@ To require support, please contact <ahenrij@gmail.com>
 * [x] Broadcast new data availability in broker
 
 * [x] Add API data search routes
+
+* [ ] Improve unit tests coverage
+
+## Supported CI Systems
+
+* [x] GitLab CI/CD
+* [ ] GitHub Actions
 
 ## License
 
