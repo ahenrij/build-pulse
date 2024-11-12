@@ -114,7 +114,7 @@ For __localhost testing__ use [Hookdeck](https://hookdeck.com/cli#docker) to gen
 
 ## Support
 
-To require support, please contact <ahenrij@gmail.com>
+To require support, please contact Henri Aïdasso (<henri.aidasso.1@ens.etsmtl.ca> | <ahenrij@gmail.com>)
 
 ## Roadmap
 
