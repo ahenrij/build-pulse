@@ -1,7 +1,6 @@
 # Build Pulse
 
 CI/CD pipelines (builds) historical and real-time data integration application.
-Microservices included:
 
 * build-pulse
 * cbdt-datastore
