@@ -49,7 +49,7 @@ Run tests
 poetry run pytest tests
 ```
 
-Update revision after any change to database model files
+(Optional) Update revision after any change to database model files
 
 ```script
 alembic revision --autogenerate -m "revision message"
