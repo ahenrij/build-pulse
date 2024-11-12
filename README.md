@@ -137,6 +137,8 @@ To require support, please contact <ahenrij@gmail.com>
 
 * [x] Add API data search routes
 
+* [ ] Improve unit tests coverage
+
 ## License
 
 This project is licensed under the terms of the MIT license.
