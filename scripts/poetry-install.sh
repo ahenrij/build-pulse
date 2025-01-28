@@ -15,5 +15,5 @@ if "$INSTALL_DEV"; then
     poetry install --no-root
 else
     echo 'Installing poetry no dev'
-    poetry install --no-root --no-dev
+    poetry install --no-root --without dev
 fi
