@@ -26,7 +26,7 @@ class JobService:
                 base_url=settings.GITLAB_BASE_URL,
                 token=settings.GITLAB_PAT,
                 projects=settings.GITLAB_PROJECTS,
-                only_failure_logs=True,
+                only_failure_logs=False,
                 storage=storage.DatabaseStorage(db, dao.job),
             )
             completed = glb.start(
