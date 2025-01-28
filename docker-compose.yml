@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   datastore:
     image: postgres:17.0-alpine
