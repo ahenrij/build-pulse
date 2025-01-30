@@ -32,6 +32,7 @@ async def lifespan(app: FastAPI):  # noqa
     # on app startup
     app.scheduler = None
     services.project.update_projects()
+    # services.job.update_logs()
     services.job.collect_and_integrate()
     if settings.DATA_REFRESH_INTERVAL:
         configure_scheduler(app)

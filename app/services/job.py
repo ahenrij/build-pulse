@@ -3,6 +3,7 @@
 import logging
 import glbuild
 from sqlalchemy.orm import Session
+from tqdm import tqdm
 
 from app.broker import publisher
 from app.db.session import SessionLocal
@@ -37,6 +38,27 @@ class JobService:
                 logger.warning("Data collection did not complete successfully")
                 return
             self.post_processing(db)
+
+    def update_logs(self):
+        """Update logs collection."""
+        with SessionLocal() as db:
+            glb = glbuild.GitLabBuild(
+                base_url=settings.GITLAB_BASE_URL,
+                token=settings.GITLAB_PAT,
+                projects=settings.GITLAB_PROJECTS,
+                only_failure_logs=False,
+                storage=storage.DatabaseStorage(db, dao.job),
+            )
+            for project_id in settings.GITLAB_PROJECTS:
+                logger.info("Updating logs for project %s...", project_id)
+                jobs = dao.job.successful_jobs_without_logs(db, project_id)
+                for job in tqdm(jobs):
+                    logs = glb._GitLabBuild__retrieve_job_logs(  # noqa
+                        project_id, job.id
+                    )
+                    if logs is not None:
+                        glb.storage.save_logs(project_id, job.id, logs)
+        logger.info("Success logs update completed!")
 
     def integrate_event_data(self, job: JobCreate):
         """Integrate real time job data on state change."""

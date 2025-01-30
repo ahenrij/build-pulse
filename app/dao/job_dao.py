@@ -48,6 +48,16 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         )
         return logs
 
+    def successful_jobs_without_logs(self, db: Session, project_id: int) -> List[Job]:
+        """Returns jobs without logs in `project_id`."""
+        return (
+            db.query(self.model)
+            .filter(self.model.project_id == project_id)
+            .filter(self.model.status == "success")
+            .filter(self.model.logs.is_(None))
+            .all()
+        )
+
     def update_logs(self, db: Session, project_id: int, job_id: int, logs: str):
         """Update the logs of `job_id` in `project_id`."""
         (
