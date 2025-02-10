@@ -34,5 +34,4 @@ class Job(Base):
     flaky_reason = Column(String(255))
     # virtual
     flaky_hat = Column(Boolean, default=False)
-    manifest = Column(JSONB, nullable=True)  # Store YAML as JSONB
-
+    manifest = Column(JSONB, nullable=True)

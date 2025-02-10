@@ -91,14 +91,15 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
     def get_jobs_for_project(self, db: Session, project_id: int) -> List[Job]:
         """Retrieve all jobs for a given project."""
         return db.query(self.model).filter(self.model.project_id == project_id).all()
-    
+
     def update_manifest(self, db: Session, job_id: int, manifest: dict):
         """Update job with manifest data."""
         job = db.query(self.model).filter(self.model.id == job_id).first()
         if job:
-            job.manifest = manifest  
+            job.manifest = manifest
             db.commit()
             db.refresh(job)
         return job
+
 
 job = JobDAO(Job, JobCreate)

@@ -25,9 +25,10 @@ class ReplaceUnknownTagsLoader(yaml.SafeLoader):
         """Replace unknown tags with their string representation, keeping the reference value."""
         return f"{node.tag} {node.value}"  # Example: `!reference [.if-merged]` → `"!reference [.if-merged]"`
 
-ReplaceUnknownTagsLoader.add_constructor(None, ReplaceUnknownTagsLoader.replace_unknown)  # Handle all unknown tags
 
-
+ReplaceUnknownTagsLoader.add_constructor(
+    None, ReplaceUnknownTagsLoader.replace_unknown
+)  # Handle all unknown tags
 
 
 class JobService:
@@ -50,9 +51,8 @@ class JobService:
             if not completed:
                 logger.warning("Data collection did not complete successfully")
                 return
-            self.store_manifests(db, glb)    
+            self.store_manifests(db, glb)
             self.post_processing(db)
-      
 
     def store_manifests(self, db: Session, glb):
         """Retrieve and store the YAML manifest files as JSONB in the database."""
@@ -67,11 +67,15 @@ class JobService:
                     continue
 
                 if not job.commit or "id" not in job.commit or not job.commit["id"]:
-                    logger.warning(f"Skipping job {job.id} - No valid commit SHA found.")
+                    logger.warning(
+                        f"Skipping job {job.id} - No valid commit SHA found."
+                    )
                     continue
 
                 commit_sha = job.commit["id"]
-                logger.info(f"Fetching YAML for project {project_id}, commit {commit_sha}...")
+                logger.info(
+                    f"Fetching YAML for project {project_id}, commit {commit_sha}..."
+                )
 
                 # Fetch YAML File
                 manifest_yaml = glb.retrieve_pipeline_yaml(project_id, commit_sha)
@@ -79,26 +83,33 @@ class JobService:
                 if manifest_yaml:
                     try:
                         # Use custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(manifest_yaml, Loader=ReplaceUnknownTagsLoader)
+                        yaml_dict = yaml.load(
+                            manifest_yaml, Loader=ReplaceUnknownTagsLoader
+                        )
 
                         if not isinstance(yaml_dict, dict):
-                            logger.warning(f"Skipping job {job.id} - YAML is not a valid dictionary.")
+                            logger.warning(
+                                f"Skipping job {job.id} - YAML is not a valid dictionary."
+                            )
                             continue
 
-                        dao.job.update_manifest(db, job.id, yaml_dict)  
+                        dao.job.update_manifest(db, job.id, yaml_dict)
 
-
-                        logger.info(f"Manifest stored as JSONB for job {job.id} (Branch: {job.branch}).")
+                        logger.info(
+                            f"Manifest stored as JSONB for job {job.id} (Branch: {job.branch})."
+                        )
 
                     except yaml.YAMLError as e:
-                        logger.warning(f"Skipping job {job.id} - YAML parsing error: {e}")
+                        logger.warning(
+                            f"Skipping job {job.id} - YAML parsing error: {e}"
+                        )
 
                 else:
-                    logger.warning(f"Failed to retrieve YAML for job {job.id} on branch {job.branch}")
+                    logger.warning(
+                        f"Failed to retrieve YAML for job {job.id} on branch {job.branch}"
+                    )
 
             logger.info("Manifest files successfully stored!")
-
-
 
     def update_logs(self):
         """Update logs collection."""
