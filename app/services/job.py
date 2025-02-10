@@ -18,15 +18,15 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
-class IgnoreUnknownTagsLoader(yaml.SafeLoader):
-    """Custom YAML loader that ignores unknown GitLab-specific tags like !reference."""
+class ReplaceUnknownTagsLoader(yaml.SafeLoader):
+    """Custom YAML Loader to replace unknown tags like `!reference` with their actual values."""
 
-def unknown_tag_constructor(loader, node):
-    """Ignore unknown YAML tags and return their raw string representation."""
-    return loader.construct_scalar(node) if isinstance(node, yaml.ScalarNode) else None
+    def replace_unknown(self, node):
+        """Replace unknown tags with their string representation, keeping the reference value."""
+        return f"{node.tag} {node.value}"  # Example: `!reference [.if-merged]` → `"!reference [.if-merged]"`
 
-# Register the constructor to ignore `!reference` and other unknown tags
-IgnoreUnknownTagsLoader.add_constructor(None, unknown_tag_constructor)
+ReplaceUnknownTagsLoader.add_constructor(None, ReplaceUnknownTagsLoader.replace_unknown)  # Handle all unknown tags
+
 
 
 
@@ -55,11 +55,11 @@ class JobService:
       
 
     def store_manifests(self, db: Session, glb):
-        """Retrieve and store the YAML manifest files for jobs."""
+        """Retrieve and store the YAML manifest files as JSONB in the database."""
         for project_id in settings.GITLAB_PROJECTS:
             logger.info(f"Fetching manifests for project {project_id}...")
 
-            jobs = dao.job.get_jobs_for_project(db, project_id)  # Fetch jobs for project
+            jobs = dao.job.get_jobs_for_project(db, project_id)
 
             for job in jobs:
                 if not job.branch:
@@ -78,14 +78,15 @@ class JobService:
 
                 if manifest_yaml:
                     try:
-                        # Convert YAML to a Python dictionary while ignoring unknown tags
-                        yaml_dict = yaml.load(manifest_yaml, Loader=IgnoreUnknownTagsLoader)
+                        # Use custom loader to replace unknown YAML tags with their actual values
+                        yaml_dict = yaml.load(manifest_yaml, Loader=ReplaceUnknownTagsLoader)
 
-                        # Convert to JSON
-                        json_data = json.dumps(yaml_dict, indent=2)  
+                        if not isinstance(yaml_dict, dict):
+                            logger.warning(f"Skipping job {job.id} - YAML is not a valid dictionary.")
+                            continue
 
-                        # Store in JSONB column
-                        dao.job.update_manifest(db, job.id, json_data)
+                        dao.job.update_manifest(db, job.id, yaml_dict)  
+
 
                         logger.info(f"Manifest stored as JSONB for job {job.id} (Branch: {job.branch}).")
 
