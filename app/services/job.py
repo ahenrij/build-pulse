@@ -51,65 +51,63 @@ class JobService:
             if not completed:
                 logger.warning("Data collection did not complete successfully")
                 return
-            self.store_manifests(db, glb)
+            self.store_manifests()
             self.post_processing(db)
 
-    def store_manifests(self, db: Session, glb):
-        """Retrieve and store the YAML manifest files as JSONB in the database."""
-        for project_id in settings.GITLAB_PROJECTS:
-            logger.info(f"Fetching manifests for project {project_id}...")
+    def store_manifests(self):
+        """Retrieve and store YAML manifest files as JSONB in the database."""
+        with SessionLocal() as db:
+            glb = glbuild.GitLabBuild(
+                base_url=settings.GITLAB_BASE_URL,
+                token=settings.GITLAB_PAT,
+                projects=settings.GITLAB_PROJECTS,
+                only_failure_logs=False,
+                storage=storage.DatabaseStorage(db, dao.job),
+            )
 
-            jobs = dao.job.get_jobs_for_project(db, project_id)
+            for project_id in settings.GITLAB_PROJECTS:
+                logger.info("Fetching manifests for project %s...", project_id)
 
-            for job in jobs:
-                if not job.branch:
-                    logger.warning(f"Skipping job {job.id} - No branch information.")
-                    continue
+                jobs = dao.job.get_jobs_for_project(db, project_id)
 
-                if not job.commit or "id" not in job.commit or not job.commit["id"]:
-                    logger.warning(
-                        f"Skipping job {job.id} - No valid commit SHA found."
-                    )
-                    continue
+                for job in jobs:
+                    if not job.branch:
+                        logger.warning("Skipping job %s - No branch information.", job.id)
+                        continue
 
-                commit_sha = job.commit["id"]
-                logger.info(
-                    f"Fetching YAML for project {project_id}, commit {commit_sha}..."
-                )
+                    if not job.commit or "id" not in job.commit or not job.commit["id"]:
+                        logger.warning("Skipping job %s - No valid commit SHA found.", job.id)
+                        continue
 
-                # Fetch YAML File
-                manifest_yaml = glb.retrieve_pipeline_yaml(project_id, commit_sha)
+                    commit_sha = job.commit["id"]
+                    logger.info("Fetching YAML for project %s, commit %s...", project_id, commit_sha)
 
-                if manifest_yaml:
+                    # Fetch YAML File
+                    manifest_yaml = glb.retrieve_pipeline_yaml(project_id, commit_sha)
+
+                    if not manifest_yaml:
+                        logger.warning("Failed to retrieve YAML for job %s on branch %s", job.id, job.branch)
+                        continue
+
                     try:
-                        # Use custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(
-                            manifest_yaml, Loader=ReplaceUnknownTagsLoader
-                        )
+                        # Custom loader to replace unknown YAML tags with their actual values
+                        yaml_dict = yaml.load(manifest_yaml, Loader=ReplaceUnknownTagsLoader)
 
                         if not isinstance(yaml_dict, dict):
-                            logger.warning(
-                                f"Skipping job {job.id} - YAML is not a valid dictionary."
-                            )
+                            logger.warning("Skipping job %s - YAML is not a valid dictionary.", job.id)
                             continue
 
+                        # Store the manifest in JSONB column
                         dao.job.update_manifest(db, job.id, yaml_dict)
 
-                        logger.info(
-                            f"Manifest stored as JSONB for job {job.id} (Branch: {job.branch})."
-                        )
+                        logger.info("Manifest stored as JSONB for job %s (Branch: %s).", job.id, job.branch)
 
                     except yaml.YAMLError as e:
-                        logger.warning(
-                            f"Skipping job {job.id} - YAML parsing error: {e}"
-                        )
-
-                else:
-                    logger.warning(
-                        f"Failed to retrieve YAML for job {job.id} on branch {job.branch}"
-                    )
+                        logger.warning("Skipping job %s - YAML parsing error: %s", job.id, e)
 
             logger.info("Manifest files successfully stored!")
+
+                
 
     def update_logs(self):
         """Update logs collection."""
