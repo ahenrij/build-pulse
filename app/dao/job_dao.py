@@ -4,7 +4,6 @@ import logging
 from typing import List, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import Integer, func, distinct
-
 from app.filters import JobFilter
 from app.utils.utils import clean_string
 from app.dao.base import BaseDAO
@@ -88,6 +87,19 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
         query = filter.filter(db.query(self.model))
         query = filter.sort(query)
         return db.execute(query).scalars().all()
+
+    def get_jobs_for_project(self, db: Session, project_id: int) -> List[Job]:
+        """Retrieve all jobs for a given project."""
+        return db.query(self.model).filter(self.model.project_id == project_id).all()
+
+    def update_manifest(self, db: Session, job_id: int, manifest: dict):
+        """Update job with manifest data."""
+        job = db.query(self.model).filter(self.model.id == job_id).first()
+        if job:
+            job.manifest = manifest
+            db.commit()
+            db.refresh(job)
+        return job
 
 
 job = JobDAO(Job, JobCreate)
