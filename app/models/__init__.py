@@ -5,4 +5,4 @@ Fields are inferred from https://docs.gitlab.com/ee/user/project/integrations/we
 
 from .job import Job  # noqa
 from .project import Project  # noqa
-from .ai_model import AI_model  # noqa
+from .ai_model import AI_model as AIModel  # noqa
