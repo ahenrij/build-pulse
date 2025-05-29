@@ -1,0 +1,62 @@
+"""Pipeline resource endpoints."""
+
+from typing import List, Optional
+from fastapi import APIRouter, Depends, File, Form, UploadFile, HTTPException
+from fastapi.responses import StreamingResponse
+from app.schemas.ai_model import AIModelCreate
+from app.api import dependencies, responses
+from app import schemas, dao
+from sqlalchemy.orm import Session
+from fastapi_filter import FilterDepends
+from filters import AIModelFilter
+from app.dao.ai_model_dao import ai_model
+
+router = APIRouter()
+
+
+@router.get("/", response_model=List[schemas.AIModel])
+async def search_ai_models(
+    *,
+    ai_model_filter: AIModelFilter = FilterDepends(AIModelFilter),
+    db: Session = Depends(dependencies.get_db),
+):
+    """Query AI models."""
+    return await dao.ai_model.filter_ai_models(db, filter=ai_model_filter)
+
+
+@router.get("/file", response_class=StreamingResponse)
+async def get_ai_model_file(project_id, db: Session = Depends(dependencies.get_db)):
+    """Query model file by projectId."""
+    obj = dao.ai_model.get_last_model(db, project_id)
+
+    if not obj:
+        raise HTTPException(404)
+
+    def file_stream():
+        yield obj.model
+
+    headers = {
+        "Content-Disposition": f'attachment; filename="model_{project_id}_{obj.version}.pkl"'
+    }
+    return StreamingResponse(
+        file_stream(),
+        media_type="application/octet-stream",
+        headers=headers,
+    )
+
+
+@router.post("/")
+async def insert_ai_model(
+    project_id: int = Form(...),
+    version: str = Form(...),
+    description: Optional[str] = None,
+    model: UploadFile = File(...),
+    db: Session = Depends(dependencies.get_db),
+):
+    """Integrate a new model."""
+    file_bytes = await model.read()
+    schema_in = AIModelCreate(
+        project_id=project_id, version=version, description=description
+    )
+    db_obj = ai_model.create(db, obj_in=schema_in, raw_bytes=file_bytes)
+    return responses.success(f"Model created with id {db_obj.id} ")

@@ -4,7 +4,7 @@
 FROM python:3.10.5-slim-buster as base
 
 # Install missing packages and poetry
-RUN apt-get update \ 
+RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
     && curl -sSL https://install.python-poetry.org | python3 - \
     && apt-get remove --purge -y curl \
