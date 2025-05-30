@@ -7,7 +7,7 @@ from app.dao.base import BaseDAO
 from app.models import AIModel
 from app.schemas import AIModelCreate, AIModelUpdate
 from typing import List
-from filters import AIModelFilter
+from app.filters import AIModelFilter
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

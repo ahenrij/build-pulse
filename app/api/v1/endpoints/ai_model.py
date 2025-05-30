@@ -8,7 +8,7 @@ from app.api import dependencies, responses
 from app import schemas, dao
 from sqlalchemy.orm import Session
 from fastapi_filter import FilterDepends
-from filters import AIModelFilter
+from app.filters import AIModelFilter
 from app.dao.ai_model_dao import ai_model
 
 router = APIRouter()
@@ -55,8 +55,8 @@ async def insert_ai_model(
 ):
     """Integrate a new model."""
     file_bytes = await model.read()
-    schema_in = AIModelCreate(
+    model_metadata = AIModelCreate(
         project_id=project_id, version=version, description=description
     )
-    db_obj = ai_model.create(db, obj_in=schema_in, raw_bytes=file_bytes)
+    db_obj = ai_model.create(db, obj_in=model_metadata, raw_bytes=file_bytes)
     return responses.success(f"Model created with id {db_obj.id} ")
