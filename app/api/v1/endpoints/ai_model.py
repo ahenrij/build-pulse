@@ -58,5 +58,9 @@ async def insert_ai_model(
     model_metadata = AIModelCreate(
         project_id=project_id, version=version, description=description
     )
+    existing_versions = ai_model.all_versions(db, project_id)
+    if existing_versions and version in existing_versions:
+        return responses.server_error(f"Version {version} already exists")
+
     db_obj = ai_model.create(db, obj_in=model_metadata, raw_bytes=file_bytes)
     return responses.success(f"Model created with id {db_obj.id} ")

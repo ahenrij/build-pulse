@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.dao.base import BaseDAO
 from app.models import AIModel
 from app.schemas import AIModelCreate, AIModelUpdate
-from typing import List
+from typing import List, Optional
 from app.filters import AIModelFilter
 
 logging.basicConfig(level=logging.INFO)
@@ -40,6 +40,19 @@ class AIModelDAO(BaseDAO[AIModel, AIModelCreate, AIModelUpdate]):
             .order_by(self.model.version.desc())
             .first()
         )
+
+    def all_versions(self, db: Session, project_id: int) -> Optional[List[str]]:
+        """Returns the ai model versions for `project_id`."""
+        versions = [
+            row[0]
+            for row in (
+                db.query(self.model.version)
+                .filter(self.model.project_id == project_id)
+                .all()
+            )
+        ]
+
+        return versions
 
 
 ai_model = AIModelDAO(AIModel, AIModelCreate)
