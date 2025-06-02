@@ -4,7 +4,7 @@ from sqlalchemy import Column, BigInteger, String, LargeBinary
 from app.db.base_class import Base
 
 
-class AI_model(Base):
+class AIModel(Base):
     """AI_model Schema"""
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)

@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import field_validator
 
-from app.models.ai_model import AI_model
+from app.models.ai_model import AIModel
 
 
 class AIModelFilter(Filter):
@@ -19,7 +19,7 @@ class AIModelFilter(Filter):
     class Constants(Filter.Constants):
         """Filter Constants."""
 
-        model = AI_model
+        model = AIModel
         search_field_name = "search"
         search_model_fields = ["description"]
 
