@@ -21,7 +21,7 @@ async def integrate(*, job: schemas.JobCreate):
     job.logs = gitlab_api.get_log_file(job.project_id, job.id)
     try:
         # Integrate incoming data
-        job_service.integrate_event_data(job=job)
+        job_service.integrate_event_data(job=job)  # type: ignore[attr-defined]
         return responses.success("Data integrated")
     except:
         return responses.server_error("Error saving job in database")

@@ -11,7 +11,6 @@ from app.core.config import settings
 from app import dao
 from app import storage
 from app.schemas.job import JobCreate
-import json
 
 
 logging.basicConfig(level=logging.INFO)
@@ -72,42 +71,63 @@ class JobService:
 
                 for job in jobs:
                     if not job.branch:
-                        logger.warning("Skipping job %s - No branch information.", job.id)
+                        logger.warning(
+                            "Skipping job %s - No branch information.", job.id
+                        )
                         continue
 
                     if not job.commit or "id" not in job.commit or not job.commit["id"]:
-                        logger.warning("Skipping job %s - No valid commit SHA found.", job.id)
+                        logger.warning(
+                            "Skipping job %s - No valid commit SHA found.", job.id
+                        )
                         continue
 
                     commit_sha = job.commit["id"]
-                    logger.info("Fetching YAML for project %s, commit %s...", project_id, commit_sha)
+                    logger.info(
+                        "Fetching YAML for project %s, commit %s...",
+                        project_id,
+                        commit_sha,
+                    )
 
                     # Fetch YAML File
                     manifest_yaml = glb.retrieve_pipeline_yaml(project_id, commit_sha)
 
                     if not manifest_yaml:
-                        logger.warning("Failed to retrieve YAML for job %s on branch %s", job.id, job.branch)
+                        logger.warning(
+                            "Failed to retrieve YAML for job %s on branch %s",
+                            job.id,
+                            job.branch,
+                        )
                         continue
 
                     try:
                         # Custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(manifest_yaml, Loader=ReplaceUnknownTagsLoader)
+                        yaml_dict = yaml.load(
+                            manifest_yaml, Loader=ReplaceUnknownTagsLoader
+                        )
 
                         if not isinstance(yaml_dict, dict):
-                            logger.warning("Skipping job %s - YAML is not a valid dictionary.", job.id)
+                            logger.warning(
+                                "Skipping job %s - YAML is not a valid dictionary.",
+                                job.id,
+                            )
                             continue
 
                         # Store the manifest in JSONB column
                         dao.job.update_manifest(db, job.id, yaml_dict)
 
-                        logger.info("Manifest stored as JSONB for job %s (Branch: %s).", job.id, job.branch)
+                        logger.info(
+                            "Manifest stored as JSONB for job %s (Branch: %s).",
+                            job.id,
+                            job.branch,
+                        )
 
                     except yaml.YAMLError as e:
-                        logger.warning("Skipping job %s - YAML parsing error: %s", job.id, e)
+                        logger.warning(
+                            "Skipping job %s - YAML parsing error: %s", job.id, e
+                        )
 
             logger.info("Manifest files successfully stored!")
-
-                
 
     def update_logs(self):
         """Update logs collection."""
