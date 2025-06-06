@@ -28,6 +28,12 @@ def test_get_jobs_bad_entity(client):
 
     response = client.get(JOB_API_ENDPOINT, params=bad_payload)
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+    error = response.json()
+    e = error["detail"][0]
+
+    assert e["loc"] == ["query", "project_id"]
+    assert e["type"] == "missing"
+    assert "field required" == e["msg"].lower()
 
 
 def test_create_job(client, mock_db_session):
@@ -80,6 +86,7 @@ def test_create_job(client, mock_db_session):
         JOB_API_ENDPOINT + "integrate", headers=headers, json=job_to_insert
     )
     assert response.status_code == status.HTTP_200_OK
+    assert response.json() == {"message": "Data integrated"}
 
 
 def test_create_job_bad_token(client):
@@ -140,3 +147,11 @@ def test_create_job_bad_entity(client):
 
     response = client.post(JOB_API_ENDPOINT + "integrate", params=bad_payload)
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+
+    error = response.json()
+    e = error["detail"][0]
+
+    assert e["loc"] == ["header", "x-gitlab-token"]
+    assert e["type"] == "missing"
+    assert "field required" == e["msg"].lower()
+
