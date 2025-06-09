@@ -112,6 +112,32 @@ For __localhost testing__ use [Hookdeck](https://hookdeck.com/cli#docker) to gen
 ./scripts/post-start.sh
 ```
 
+## Run e2e tests
+
+Open your Docker terminal or your system's command prompt and run:
+
+```console
+docker exec -it buildpulse bash
+```
+
+Navigate to the `tests` folder:
+
+```console
+cd tests
+```
+
+And finally, you can run the test with:
+
+```console
+pytest
+```
+
+> You can add the `-s` flag to display more informations in the output:
+>
+> ```bash
+> pytest -s
+> ```
+
 ## Support
 
 To require support, please contact Henri Aïdasso (<henri.aidasso.1@ens.etsmtl.ca> | <ahenrij@gmail.com>)

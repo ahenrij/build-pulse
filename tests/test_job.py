@@ -154,4 +154,3 @@ def test_create_job_bad_entity(client):
     assert e["loc"] == ["header", "x-gitlab-token"]
     assert e["type"] == "missing"
     assert "field required" == e["msg"].lower()
-

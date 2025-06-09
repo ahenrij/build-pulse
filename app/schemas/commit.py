@@ -1,6 +1,6 @@
 """Commit Models."""
 
-from pydantic import BaseModel, Field, AliasChoices
+from pydantic import BaseModel, ConfigDict, Field, AliasChoices
 
 from app.schemas.base import string, date_time
 
@@ -19,10 +19,8 @@ class Commit(BaseModel):
     author_name: string = Field(...)
     author_email: string = Field(...)
 
-    class Config:
-        """Commit Config."""
-
-        json_schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "commit": {
                 "id": "0ff3ae198f8601a285adcf5c0fff204ee6fba5fd",
                 "message": "Test the CI integration.",
@@ -33,3 +31,4 @@ class Commit(BaseModel):
                 "author_name": "Administrator",
             }
         }
+    )

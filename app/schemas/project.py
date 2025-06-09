@@ -1,6 +1,6 @@
 """Projects Models."""
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.base import string, date_time
 
@@ -30,10 +30,7 @@ class ProjectUpdate(ProjectBase):
 class ProjectInDB(ProjectBase):
     """Project in Database."""
 
-    class Config:
-        """Config."""
-
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # Properties to return to client
