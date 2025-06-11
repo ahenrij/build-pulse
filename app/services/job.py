@@ -163,5 +163,11 @@ class JobService:
         # Broadcast new data is available
         publisher.broadcast(routing_key="jobs", message="new data available")
 
+    def update_job(self, job_id, job_update_data):
+        """Update job data by id"""
+        with SessionLocal() as db:
+            job = dao.job.get_job_by_id(db, job_id)
+            return dao.job.update(db=db, db_obj=job, obj_in=job_update_data)
+
 
 job = JobService()
