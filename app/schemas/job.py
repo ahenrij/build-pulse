@@ -15,6 +15,7 @@ from app.schemas.base import string, date_time
 from .user import User
 from .commit import Commit
 from .runner import Runner
+from enums import FlakyHatEnum
 
 
 class JobBase(BaseModel):
@@ -80,8 +81,10 @@ class JobCreate(JobBase):
     """Job Create Schema."""
 
 
-class JobUpdate(JobBase):
+class JobUpdate(BaseModel):
     """Job Creation Schema."""
+
+    flaky_hat: Optional[FlakyHatEnum] = None
 
 
 class JobInDB(JobBase):

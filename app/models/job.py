@@ -1,10 +1,12 @@
 """Job models."""
 
 from sqlalchemy import Column, BigInteger, String, Double, Boolean, Text
+from sqlalchemy import Enum as SqlEnum
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql.sqltypes import TIMESTAMP
 
 from app.db.base_class import Base
+from app.enums import FlakyHatEnum
 
 
 class Job(Base):
@@ -33,5 +35,7 @@ class Job(Base):
     flaky = Column(Boolean, default=False)
     flaky_reason = Column(String(255))
     # virtual
-    flaky_hat = Column(Boolean, default=False)
+    flaky_hat = Column(
+        SqlEnum(FlakyHatEnum), default=FlakyHatEnum.NOT_PREDICTED, nullable=False
+    )
     manifest = Column(JSONB, nullable=True)
