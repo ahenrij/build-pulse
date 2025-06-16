@@ -6,20 +6,22 @@ from app.core.config import settings
 
 JOB_API_ENDPOINT = "api/v1/job/"
 
+# region List Jobs
 
-def test_get_jobs(client, mock_db_session):
+
+def test_get_jobs_ok(client, mock_db_session, mocker, fake_jobs):
     """Test getting jobs filtered by project_id."""
-    setup_mock_jobs(mock_db_session)
+    setup_mock_jobs(mock_db_session, mocker, fake_jobs)
     payload = {"project_id": "250833"}
 
     response = client.get(JOB_API_ENDPOINT, params=payload)
     assert response.status_code == status.HTTP_200_OK
 
     jobs = response.json()
-    assert len(jobs) == 2, f"Expected 2 job, got {len(jobs)}"
+    assert len(jobs) == len(fake_jobs), f"Expected 2 job, got {len(jobs)}"
 
     job = jobs[0]
-    assert job["id"] == 123456789
+    assert job["id"] == fake_jobs[0]["id"]
 
 
 def test_get_jobs_bad_entity(client):
@@ -36,51 +38,13 @@ def test_get_jobs_bad_entity(client):
     assert "field required" == e["msg"].lower()
 
 
-def test_create_job(client, mock_db_session):
-    """Test integrate job"""
-    setup_mock_jobs(mock_db_session)
+# endregion
 
-    job_to_insert = {
-        "id": 10043658706,
-        "stage": "test",
-        "name": "unit_tests",
-        "status": "failed",
-        "branch": "feature/new-api-endpoint",
-        "created_at": "2025-06-03T10:15:00Z",
-        "started_at": "2025-06-03T10:16:00Z",
-        "finished_at": "2025-06-03T10:25:00Z",
-        "duration": 540.0,
-        "queued_duration": 60.0,
-        "failure_reason": "Test suite failed",
-        "allow_failure": False,
-        "logs": "Traceback (most recent call last): ...",
-        "user": {
-            "id": 42,
-            "username": "jdoe",
-            "name": "John Doe",
-            "email": "jdoe@example.com",
-        },
-        "commit": {
-            "id": "abcdef1234567890",
-            "message": "Test the CI integration.",
-            "short_id": "0ff3ae19",
-            "title": "Test the CI integration.",
-            "created_at": "2015-12-24T16:51:14.000+01:00",
-            "author_email": "admin@example.com",
-            "author_name": "Administrator",
-        },
-        "runner": {
-            "id": 12,
-            "description": "GitLab Runner on AWS EC2",
-            "active": True,
-            "runner_type": "instance",
-            "is_shared": False,
-            "ip_address": "eee",
-        },
-        "environment": "staging",
-        "pipeline_id": 987654321,
-        "project_id": 250833,
-    }
+# region Create Job
+
+
+def test_create_job_ok(client, job_to_insert):
+    """Test integrate job"""
     headers = {"x-gitlab-token": settings.X_GITLAB_TOKEN}
     response = client.post(
         JOB_API_ENDPOINT + "integrate", headers=headers, json=job_to_insert
@@ -89,49 +53,8 @@ def test_create_job(client, mock_db_session):
     assert response.json() == {"message": "Data integrated"}
 
 
-def test_create_job_bad_token(client):
+def test_create_job_bad_token(client, job_to_insert):
     """Test integrate job with a bad Gitlab Token"""
-    job_to_insert = {
-        "id": 123456789,
-        "stage": "test",
-        "name": "unit_tests",
-        "status": "failed",
-        "branch": "feature/new-api-endpoint",
-        "created_at": "2025-06-03T10:15:00Z",
-        "started_at": "2025-06-03T10:16:00Z",
-        "finished_at": "2025-06-03T10:25:00Z",
-        "duration": 540.0,
-        "queued_duration": 60.0,
-        "failure_reason": "Test suite failed",
-        "allow_failure": False,
-        "logs": "Traceback (most recent call last): ...",
-        "user": {
-            "id": 42,
-            "username": "jdoe",
-            "name": "John Doe",
-            "email": "jdoe@example.com",
-        },
-        "commit": {
-            "id": "abcdef1234567890",
-            "message": "Test the CI integration.",
-            "short_id": "0ff3ae19",
-            "title": "Test the CI integration.",
-            "created_at": "2015-12-24T16:51:14.000+01:00",
-            "author_email": "admin@example.com",
-            "author_name": "Administrator",
-        },
-        "runner": {
-            "id": 12,
-            "description": "GitLab Runner on AWS EC2",
-            "active": True,
-            "runner_type": "instance",
-            "is_shared": False,
-            "ip_address": "eee",
-        },
-        "environment": "staging",
-        "pipeline_id": 987654321,
-        "project_id": 250833,
-    }
     headers = {"x-gitlab-token": "bad-token"}
     response = client.post(
         JOB_API_ENDPOINT + "integrate", headers=headers, json=job_to_insert
@@ -154,3 +77,6 @@ def test_create_job_bad_entity(client):
     assert e["loc"] == ["header", "x-gitlab-token"]
     assert e["type"] == "missing"
     assert "field required" == e["msg"].lower()
+
+
+# endregion

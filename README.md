@@ -69,8 +69,8 @@ Start the `datastore` and `message-broker` services.
 docker compose up -d
 ```
 
-* PostgreSQL database can be accessed at <http://localhost:5432> using [pgAdmin](https://www.pgadmin.org/)
-* RabbitMQ management dashboard is available at <http://localhost:15672>
+* PostgreSQL database can be accessed at [http://localhost:5432](http://localhost:5432) using [pgAdmin](https://www.pgadmin.org/)
+* RabbitMQ management dashboard is available at [http://localhost:15672](http://localhost:15672)
 
 (Optional) Restore data dump if available.
 
@@ -114,7 +114,7 @@ For __localhost testing__ use [Hookdeck](https://hookdeck.com/cli#docker) to gen
 
 ## Run e2e tests
 
-Open your Docker terminal or your system's command prompt and run:
+With the Broker started on port 5432, open your Docker terminal or your system's command prompt and run:
 
 ```console
 docker exec -it buildpulse bash
@@ -138,31 +138,41 @@ pytest
 > pytest -s
 > ```
 
+## Create Tests :
+
+1. Create or update a test file in the folder `tests`
+2. Add a test data file (if needed) in the `tests/data/` directory
+3. Create a fixture in `conftest.py` to load and provide your test data(if needed)
+   Example :
+
+   ```python
+   @pytest.fixture
+   def fake_ai_models(shared_datadir):
+   return json.loads((shared_datadir / "ai_models.json").read_text())
+   ```
+
+**(Optional)** Update or add helper functions in the `tests/mocks/` folder :
+
+If your test requires mocking a specific SQLAlchemy call that isn’t yet handled, you may need to add or extend a mock setup in `tests/mocks/`
+
 ## Support
 
 To require support, please contact Henri Aïdasso (<henri.aidasso.1@ens.etsmtl.ca> | <ahenrij@gmail.com>)
 
 ## Roadmap
 
-* [x] Configure database
-
-* [x] Implement data models
-
-* [x] Integrate build data using __glbuild__
-
-* [x] Listen to and Integrate real-time data via webhook
-
-* [x] Schedule data collection for external projects
-
-* [x] Broadcast new data availability in broker
-
-* [x] Add API data search routes
-
+* [X] Configure database
+* [X] Implement data models
+* [X] Integrate build data using __glbuild__
+* [X] Listen to and Integrate real-time data via webhook
+* [X] Schedule data collection for external projects
+* [X] Broadcast new data availability in broker
+* [X] Add API data search routes
 * [ ] Improve unit tests coverage
 
 ## Supported CI Systems
 
-* [x] GitLab CI/CD
+* [X] GitLab CI/CD
 * [ ] GitHub Actions
 
 ## License
