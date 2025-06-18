@@ -43,8 +43,10 @@ def test_get_jobs_bad_entity(client):
 # region Create Job
 
 
-def test_create_job_ok(client, job_to_insert):
+def test_create_job_ok(client, job_to_insert, mocker, fake_jobs, mock_db_session):
     """Test integrate job"""
+    setup_mock_jobs(mock_db_session, mocker, fake_jobs)
+
     headers = {"x-gitlab-token": settings.X_GITLAB_TOKEN}
     response = client.post(
         JOB_API_ENDPOINT + "integrate", headers=headers, json=job_to_insert
