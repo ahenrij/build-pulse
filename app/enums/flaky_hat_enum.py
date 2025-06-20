@@ -1,4 +1,5 @@
 """Flaky Hat Enum module."""
+
 from enum import Enum
 
 

@@ -5,6 +5,7 @@ Revises: 8a4713babc5e
 Create Date: 2025-06-11 11:35:54.916932
 
 """
+
 from typing import Sequence, Union
 
 from alembic import op
