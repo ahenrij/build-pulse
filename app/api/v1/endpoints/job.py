@@ -1,5 +1,6 @@
 """Pipeline resource endpoints."""
 
+import logging
 from typing import List
 from fastapi import APIRouter, Depends
 from fastapi_filter import FilterDepends
@@ -10,6 +11,8 @@ from app.filters import JobFilter
 from app.services import gitlab_api, job as job_service
 
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -23,7 +26,8 @@ async def integrate(*, job: schemas.JobCreate):
         # Integrate incoming data
         job_service.integrate_event_data(job=job)  # type: ignore[attr-defined]
         return responses.success("Data integrated")
-    except:
+    except Exception as e:
+        logger.info(e)
         return responses.server_error("Error saving job in database")
 
 
