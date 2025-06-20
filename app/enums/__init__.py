@@ -1,1 +1,1 @@
-from .flaky_hat_enum import FlakyHatEnum #noqa
+from .flaky_hat_enum import FlakyHatEnum  # noqa

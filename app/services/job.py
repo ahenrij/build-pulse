@@ -26,7 +26,7 @@ class ReplaceUnknownTagsLoader(yaml.SafeLoader):
 
 
 ReplaceUnknownTagsLoader.add_constructor(
-    None, ReplaceUnknownTagsLoader.replace_unknown
+    "*", ReplaceUnknownTagsLoader.replace_unknown
 )  # Handle all unknown tags
 
 
@@ -102,7 +102,7 @@ class JobService:
 
                     try:
                         # Custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(
+                        yaml_dict = yaml.load(  # nosec B506
                             manifest_yaml, Loader=ReplaceUnknownTagsLoader
                         )
 

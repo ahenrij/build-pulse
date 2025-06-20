@@ -15,7 +15,7 @@ from app.schemas.base import string, date_time
 from .user import User
 from .commit import Commit
 from .runner import Runner
-from enums import FlakyHatEnum
+from app.enums import FlakyHatEnum
 
 
 class JobBase(BaseModel):

@@ -12,8 +12,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '4ed9b46d85c1'
-down_revision: Union[str, None] = '8a4713babc5e'
+revision: str = "4ed9b46d85c1"
+down_revision: Union[str, None] = "8a4713babc5e"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
@@ -30,10 +30,12 @@ def upgrade() -> None:
     )
     flaky_hat_enum.create(bind, checkfirst=True)
 
-    op.execute("""
+    op.execute(
+        """
         ALTER TABLE job
           ALTER COLUMN flaky_hat DROP DEFAULT;
-    """)
+    """
+    )
 
     op.execute(
         """
@@ -51,19 +53,21 @@ def upgrade() -> None:
         server_default="NOT_PREDICTED",
     )
 
-
     op.execute("UPDATE job SET flaky_hat = 'NOT_PREDICTED';")
 
 
 def downgrade() -> None:
     bind = op.get_bind()
-     
-    op.execute("""
+
+    op.execute(
+        """
         ALTER TABLE job
           ALTER COLUMN flaky_hat DROP DEFAULT;
-    """)
+    """
+    )
 
-    op.execute("""
+    op.execute(
+        """
         ALTER TABLE job
           ALTER COLUMN flaky_hat
           TYPE BOOLEAN
@@ -71,7 +75,8 @@ def downgrade() -> None:
                    WHEN 'NOT_PREDICTED' THEN FALSE
                    ELSE TRUE
                  END;
-    """)
+    """
+    )
 
     op.alter_column(
         "job",
