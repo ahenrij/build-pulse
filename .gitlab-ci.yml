@@ -11,11 +11,13 @@ linting:
   image: python:3.11
   stage: lint
 
+  before_script:
+    - pip install --upgrade pip
+    - pip install poetry pre-commit
+    - poetry install --with dev --sync --no-interaction --no-ansi
+
   script:
-    - pip install poetry
-    - poetry install --with dev
-    - poetry run pre-commit install
-    - poetry run pre-commit run --all-files
+    - pre-commit run --all-files --color always
 
 test:
   image: python:3.11
