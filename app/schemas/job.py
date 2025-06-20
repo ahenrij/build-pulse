@@ -4,6 +4,7 @@ from typing import Optional
 
 from pydantic import (
     BaseModel,
+    ConfigDict,
     Field,
     AliasChoices,
     AliasPath,
@@ -86,10 +87,7 @@ class JobUpdate(JobBase):
 class JobInDB(JobBase):
     """Job in Database."""
 
-    class Config:
-        """Config."""
-
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # Properties to return to client

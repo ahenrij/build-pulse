@@ -36,11 +36,9 @@ target_metadata = Base.metadata  # noqa
 
 def get_url():
     """Get database connection string
-
     Returns:
         str: database connection url
     """
-
     return env_conf["DATA_STORE_URL"]
 
 
