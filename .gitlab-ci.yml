@@ -13,7 +13,8 @@ linting:
 
   script:
     - pip install poetry
-    - poetry install
+    - poetry install --with dev
+    - poetry run prec-commit install
     - poetry run pre-commit run --all-files
 
 test:
