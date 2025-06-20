@@ -21,3 +21,17 @@ def too_early(message: str):
     return JSONResponse(
         status_code=status.HTTP_425_TOO_EARLY, content={"message": message}
     )
+
+
+def conflict_error(message: str):
+    """409 Conflict JSON Response."""
+    return JSONResponse(
+        status_code=status.HTTP_409_CONFLICT, content={"message": message}
+    )
+
+
+def not_found(message: str):
+    """404 Not found JSON Response."""
+    return JSONResponse(
+        status_code=status.HTTP_404_NOT_FOUND, content={"message": message}
+    )
