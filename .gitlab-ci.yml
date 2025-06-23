@@ -14,8 +14,7 @@ linting:
     - pip install poetry
     - poetry install
     - poetry run pre-commit install
-    - poetry run pre-commit run --all-files
-
+    - PYTHONPATH=. poetry run pre-commit run --all-files
 test:
   image: python:3.11
   stage: test
