@@ -8,12 +8,13 @@ from app.api import dependencies, responses
 from app import schemas, dao
 from sqlalchemy.orm import Session
 from app.filters import JobFilter
-from app.services import gitlab_api
+from app.services.gitlab_api import GitLabApi
 from app import services
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 router = APIRouter()
+gitlab_api = GitLabApi()
 
 
 @router.post("/integrate", dependencies=[Depends(dependencies.token)])
