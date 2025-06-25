@@ -24,9 +24,13 @@ class AIModelDAO(BaseDAO[AIModel, AIModelCreate, AIModelUpdate]):
         query = filter.sort(query)
         return db.execute(query).scalars().all()
 
-    def create(self, db: Session, obj_in: AIModelCreate, raw_bytes: bytes) -> AIModel:
+    def insert_model(
+        self, db: Session, obj_in: AIModelCreate, raw_bytes: bytes
+    ) -> AIModel:
         """Insert ai model."""
-        db_obj = AIModel(**obj_in.model_dump(), model=raw_bytes)
+        model_data = obj_in.model_dump()
+        db_obj = AIModel(**model_data)
+        db_obj.model = raw_bytes
         db.add(db_obj)
         db.commit()
         db.refresh(db_obj)
