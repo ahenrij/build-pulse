@@ -3,8 +3,27 @@ variables:
   CI_IMAGE_LATEST: "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
 
 stages:
-  - build
+  - lint
   - test
+  - build
+
+linting:
+  image: python:3.11
+  stage: lint
+  script:
+    - pip install poetry
+    - poetry install
+    - poetry run pre-commit install
+    - poetry run pre-commit run --all-files
+test:
+  image: python:3.11
+  stage: test
+
+  script:
+    - pip install poetry
+    - poetry install
+    - cp .env.example .env
+    - poetry run pytest --timeout=300 tests/
 
 build-image:
   image: docker:20.10.16
@@ -22,12 +41,3 @@ build-image:
     - docker push ${CI_IMAGE_LATEST}
   after_script:
     - docker logout ${CI_REGISTRY}
-
-unit-test:
-  image: $CI_IMAGE_LATEST
-  stage: test
-  only:
-    - main
-  script:
-    - cp .env.example .env
-    - poetry run pytest --timeout=300 tests/

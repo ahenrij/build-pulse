@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Optional
 from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import field_validator
-
+from app.enums import FlakyHatEnum
 from app.models.job import Job
 
 
@@ -20,6 +20,7 @@ class JobFilter(Filter):
     created_at__gte: Optional[datetime] = None
     created_at__lte: Optional[datetime] = None
     order_by: Optional[list[str]] = ["+created_at"]
+    flaky_hat: Optional[FlakyHatEnum] = None
 
     class Constants(Filter.Constants):
         """Filter Constants."""

@@ -7,10 +7,12 @@ from app.models import AIModel
 def setup_mock_get_model_file(session, has_file: bool = True):
     """Set up mocks for getting ai models files"""
     fake_model_file = AIModel(
-        project_id=1111,
-        version="1.0.0",
-        description="string",
-        model=io.BytesIO(b"contenu du fichier model.pkl").getvalue(),
+        **{
+            "project_id": 1111,
+            "version": "1.0.0",
+            "description": "string",
+            "model": io.BytesIO(b"contenu du fichier model.pkl").getvalue(),
+        }
     )
 
     session.query.return_value.filter.return_value.order_by.return_value.first.return_value = (
