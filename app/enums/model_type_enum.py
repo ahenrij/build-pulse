@@ -1,0 +1,10 @@
+"""ModelType Enum module."""
+
+from enum import Enum
+
+
+class ModelTypeEnum(str, Enum):
+    """Enum for model type."""
+
+    FLAKINESS_DETECTION = "FLAKINESS_DETECTION"
+    FLAKINESS_DIAGNOSES = "FLAKINESS_DIAGNOSES"

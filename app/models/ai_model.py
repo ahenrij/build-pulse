@@ -2,6 +2,9 @@
 
 from sqlalchemy import Column, BigInteger, String, LargeBinary
 from app.db.base_class import Base
+from sqlalchemy import Enum as SqlEnum
+
+from app.enums import ModelTypeEnum
 
 
 class AIModel(Base):
@@ -12,3 +15,4 @@ class AIModel(Base):
     version = Column(String(64), nullable=False)
     description = Column(String(255), nullable=True)
     model = Column(LargeBinary, nullable=False)
+    model_type = Column(SqlEnum(ModelTypeEnum), nullable=False)
