@@ -101,5 +101,10 @@ class JobDAO(BaseDAO[Job, JobCreate, JobUpdate]):
             db.refresh(job)
         return job
 
+    def get_job_by_id(self, db: Session, job_id: int):
+        """Retrieve a job by id"""
+        job = db.query(self.model).filter(self.model.id == job_id).first()
+        return job
+
 
 job = JobDAO(Job, JobCreate)

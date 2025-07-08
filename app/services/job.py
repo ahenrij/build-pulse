@@ -1,4 +1,5 @@
 """Job Service Module."""
+
 import yaml
 import logging
 import glbuild
@@ -26,7 +27,7 @@ class ReplaceUnknownTagsLoader(yaml.SafeLoader):
 
 
 ReplaceUnknownTagsLoader.add_constructor(
-    None, ReplaceUnknownTagsLoader.replace_unknown
+    "*", ReplaceUnknownTagsLoader.replace_unknown
 )  # Handle all unknown tags
 
 
@@ -102,7 +103,7 @@ class JobService:
 
                     try:
                         # Custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(
+                        yaml_dict = yaml.load(  # nosec B506
                             manifest_yaml, Loader=ReplaceUnknownTagsLoader
                         )
 
@@ -162,6 +163,12 @@ class JobService:
         dao.job.update_flakiness(db)
         # Broadcast new data is available
         publisher.broadcast(routing_key="jobs", message="new data available")
+
+    def update_job(self, job_id, job_update_data):
+        """Update job data by id"""
+        with SessionLocal() as db:
+            job = dao.job.get_job_by_id(db, job_id)
+            return dao.job.update(db=db, db_obj=job, obj_in=job_update_data)
 
 
 job = JobService()
