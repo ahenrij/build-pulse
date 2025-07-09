@@ -6,7 +6,7 @@ import glbuild
 from sqlalchemy.orm import Session
 from tqdm import tqdm
 
-from app.broker import publisher
+from app.broker.publisher import publisher
 from app.db.session import SessionLocal
 from app.core.config import settings
 from app import dao

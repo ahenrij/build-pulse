@@ -23,7 +23,7 @@ def test_get_ai_models(client, mock_db_session, fake_ai_models, mocker):
     assert resp.status_code == status.HTTP_200_OK
 
     body = resp.json()
-    assert len(body) == len(fake_ai_models), "Deux modèles sont attendus"
+    assert len(body) == len(fake_ai_models)
     assert body[0]["project_id"] == fake_ai_models[0]["project_id"]
 
 
