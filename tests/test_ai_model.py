@@ -43,7 +43,11 @@ def test_create_ai_model_version_exists(  # pylint: disable=too-many-positional-
     """Test creating ai model with an existing version"""
     setup_mock_ai_models(mock_db_session, existing_versions, mocker)
 
-    data = {**fake_ai_model_to_create, "version": "1.0.2"}
+    data = {
+        **fake_ai_model_to_create,
+        "version": "1.0.2",
+        "model_type": "FLAKINESS_DETECTION",
+    }
     files = {"model": model_file}
 
     resp = client.post(AI_MODEL_API, data=data, files=files)
@@ -112,7 +116,10 @@ def test_get_ai_model_file_ok(client, mock_db_session, fake_ai_models):
     """Test getting a binary ai model file"""
     setup_mock_get_model_file(mock_db_session)
 
-    params = {"project_id": fake_ai_models[0]["project_id"]}
+    params = {
+        "project_id": fake_ai_models[0]["project_id"],
+        "model_type": fake_ai_models[0]["model_type"],
+    }
     resp = client.get(f"{AI_MODEL_API}file", params=params)
 
     assert resp.status_code == status.HTTP_200_OK
@@ -146,7 +153,10 @@ def test_get_ai_model_file_not_found(client, mock_db_session, fake_ai_models):
     """Test getting an unexistant ai model file"""
     setup_mock_get_model_file(mock_db_session, has_file=False)
 
-    params = {"project_id": fake_ai_models[0]["project_id"]}
+    params = {
+        "project_id": fake_ai_models[0]["project_id"],
+        "model_type": fake_ai_models[0]["model_type"],
+    }
     resp = client.get(f"{AI_MODEL_API}file", params=params)
 
     assert resp.status_code == status.HTTP_404_NOT_FOUND

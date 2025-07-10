@@ -12,10 +12,11 @@ def setup_mock_get_model_file(session, has_file: bool = True):
             "version": "1.0.0",
             "description": "string",
             "model": io.BytesIO(b"contenu du fichier model.pkl").getvalue(),
+            "model_type": "FLAKINESS_DETECTION",
         }
     )
 
-    session.query.return_value.filter.return_value.order_by.return_value.first.return_value = (
+    session.query.return_value.filter.return_value.filter.return_value.order_by.return_value.first.return_value = (
         fake_model_file if has_file else None
     )
 
@@ -25,7 +26,9 @@ def setup_mock_ai_models(session, return_value, mocker):
     # filter_ai_models query
     session.execute.return_value.scalars.return_value.all.return_value = return_value
 
-    session.query.return_value.filter.return_value.all.return_value = return_value
+    session.query.return_value.filter.return_value.filter.return_value.all.return_value = (
+        return_value
+    )
 
     def fake_refresh(obj):
         if getattr(obj, "id", None) is None:

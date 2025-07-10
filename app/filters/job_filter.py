@@ -21,6 +21,7 @@ class JobFilter(Filter):
     created_at__lte: Optional[datetime] = None
     order_by: Optional[list[str]] = ["+created_at"]
     flaky_hat: Optional[FlakyHatEnum] = None
+    failure_category: Optional[str] = None
 
     class Constants(Filter.Constants):
         """Filter Constants."""
