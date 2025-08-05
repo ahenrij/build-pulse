@@ -5,6 +5,7 @@ from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import field_validator
 
 from app.models.ai_model import AIModel
+from app.enums import ModelTypeEnum
 
 
 class AIModelFilter(Filter):
@@ -14,6 +15,7 @@ class AIModelFilter(Filter):
     id__in: Optional[list[int]] = None
     project_id: Optional[int] = None
     version: Optional[str] = None
+    model_type: Optional[ModelTypeEnum] = None
     order_by: Optional[list[str]] = ["+id"]
 
     class Constants(Filter.Constants):
