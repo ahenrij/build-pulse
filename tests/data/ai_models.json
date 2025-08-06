@@ -3,12 +3,16 @@
         "id": 123456789,
         "project_id": 250833,
         "version": "1.0.1",
-        "description": "Test"
+        "description": "Test",
+        "model_type": "FLAKINESS_DETECTION"
+
     },
     {
         "id": 61163,
         "project_id": 250833,
         "version": "1.0.2",
-        "description": "Test2"
+        "description": "Test2",
+        "model_type": "FLAKINESS_DETECTION"
+
     }
 ]

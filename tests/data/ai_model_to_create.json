@@ -1,5 +1,6 @@
 {
     "project_id": "250833",
     "version": "1.0.3",
-    "description": "description"
+    "description": "description",
+    "model_type": "FLAKINESS_DETECTION"
 }
