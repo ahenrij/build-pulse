@@ -27,10 +27,10 @@ async def search_ai_models(
 
 @router.get("/file", response_class=StreamingResponse)
 async def get_ai_model_file(
-    project_id, model_type, db: Session = Depends(dependencies.get_db)
+    project_id, type, db: Session = Depends(dependencies.get_db)
 ):
     """Query model file by projectId and model type."""
-    obj = dao.ai_model.get_last_model(db, project_id, model_type)
+    obj = dao.ai_model.get_last_model(db, project_id, type)
     if not obj:
         return responses.not_found(f"AI Model for project id {project_id} not found")
 
@@ -54,7 +54,7 @@ async def insert_ai_model(
     version: str = Form(...),
     description: Optional[str] = None,
     model: UploadFile = File(...),
-    model_type: ModelTypeEnum = Form(...),
+    type: ModelTypeEnum = Form(...),
     db: Session = Depends(dependencies.get_db),
 ):
     """Integrate a new model."""
@@ -63,9 +63,9 @@ async def insert_ai_model(
         project_id=project_id,
         version=version,
         description=description,
-        model_type=model_type,
+        type=type,
     )
-    existing_versions = ai_model.all_versions(db, project_id, model_type)
+    existing_versions = ai_model.all_versions(db, project_id, type)
     if existing_versions and version in existing_versions:
         return responses.conflict_error(f"Version {version} already exists")
 

@@ -11,7 +11,7 @@ class AIModelBase(BaseModel):
     project_id: int = Field(...)
     version: string = Field(pattern=r"^\d+\.\d+\.\d+$")
     description: string = None
-    model_type: ModelTypeEnum = Field(...)
+    type: ModelTypeEnum = Field(...)
 
 
 class AIModelCreate(AIModelBase):
