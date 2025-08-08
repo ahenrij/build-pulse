@@ -83,6 +83,20 @@ def model_file():
     return ("model.pkl", io.BytesIO(b"dummy model bytes"), "application/octet-stream")
 
 
+@pytest.fixture
+def fake_agent_traces(shared_datadir):
+    """Get agent traces mocked data"""
+    file = shared_datadir / "agent_traces.json"
+    return json.loads(file.read_text())
+
+
+@pytest.fixture
+def agent_trace_to_insert(shared_datadir):
+    """Get agent trace to insert mocked data"""
+    file = shared_datadir / "agent_traces.json"
+    return json.loads(file.read_text())[0]
+
+
 # endregion
 
 
