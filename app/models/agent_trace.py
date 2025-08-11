@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 class AgentTrace(Base):
     """Agent Trace Schema"""
 
-    __tablename__ = "agent_trace"
+    __tablename__: str = "agent_trace"
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)
     prompt = Column(String, nullable=False)
