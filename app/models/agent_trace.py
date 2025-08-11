@@ -3,12 +3,16 @@
 from sqlalchemy import Column, BigInteger, String, ARRAY
 from app.db.base_class import Base
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import declared_attr
 
 
 class AgentTrace(Base):
     """Agent Trace Schema"""
 
-    __tablename__: str = "agent_trace"
+    @declared_attr.directive
+    def __tablename__(cls) -> str:
+        """Custom table name for the agent trace model."""
+        return "agent_trace"
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)
     prompt = Column(String, nullable=False)
