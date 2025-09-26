@@ -12,7 +12,7 @@ def setup_mock_get_model_file(session, has_file: bool = True):
             "version": "1.0.0",
             "description": "string",
             "model": io.BytesIO(b"contenu du fichier model.pkl").getvalue(),
-            "model_type": "FLAKINESS_DETECTION",
+            "type": "FLAKINESS_DETECTION",
         }
     )
 

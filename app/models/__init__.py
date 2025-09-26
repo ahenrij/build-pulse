@@ -6,3 +6,4 @@ Fields are inferred from https://docs.gitlab.com/ee/user/project/integrations/we
 from .job import Job  # noqa
 from .project import Project  # noqa
 from .ai_model import AIModel  # noqa
+from .agent_trace import AgentTrace  # noqa

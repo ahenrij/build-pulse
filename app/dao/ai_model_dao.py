@@ -36,18 +36,18 @@ class AIModelDAO(BaseDAO[AIModel, AIModelCreate, AIModelUpdate]):
         db.refresh(db_obj)
         return db_obj
 
-    def get_last_model(self, db: Session, project_id, model_type) -> AIModel:
+    def get_last_model(self, db: Session, project_id, type) -> AIModel:
         """Query last ai model for a project."""
         return (
             db.query(self.model)
             .filter(self.model.project_id == project_id)
-            .filter(self.model.model_type == model_type)
+            .filter(self.model.type == type)
             .order_by(self.model.version.desc())
             .first()
         )
 
     def all_versions(
-        self, db: Session, project_id: int, model_type: str
+        self, db: Session, project_id: int, type: str
     ) -> Optional[List[str]]:
         """Returns the ai model versions for `project_id`."""
         versions = [
@@ -55,7 +55,7 @@ class AIModelDAO(BaseDAO[AIModel, AIModelCreate, AIModelUpdate]):
             for row in (
                 db.query(self.model.version)
                 .filter(self.model.project_id == project_id)
-                .filter(self.model.model_type == model_type)
+                .filter(self.model.type == type)
                 .all()
             )
         ]

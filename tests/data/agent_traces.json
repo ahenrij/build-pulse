@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1001,
+        "prompt": "How do I implement a binary search tree?",
+        "trace": [
+            {"step": 1, "action": "analyze_prompt", "details": "Understanding BST implementation requirements"},
+            {"step": 2, "action": "generate_code", "details": "Creating BST class structure"}
+        ],
+        "execution_time_ms": 2500,
+        "output": "Here's an implementation of a binary search tree in Python...",
+        "sources": [
+            "https://stackoverflow.com/questions/5444196/implementing-binary-search-tree",
+            "https://stackoverflow.com/questions/8288285/binary-search-tree-implementation-in-python"
+        ],
+        "job_id": 5001
+    },
+    {
+        "id": 1002,
+        "prompt": "Debug my sorting algorithm",
+        "trace": [
+            {"step": 1, "action": "code_review", "details": "Analyzing sorting implementation"},
+            {"step": 2, "action": "identify_bug", "details": "Found incorrect comparison operator"}
+        ],
+        "execution_time_ms": 1800,
+        "output": "The bug is in your comparison operator...",
+        "sources": ["https://stackoverflow.com/questions/18761766/debugging-sorting-algorithm"],
+        "job_id": 5001
+    }
+]
