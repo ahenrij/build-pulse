@@ -15,7 +15,7 @@ class AIModelFilter(Filter):
     id__in: Optional[list[int]] = None
     project_id: Optional[int] = None
     version: Optional[str] = None
-    model_type: Optional[ModelTypeEnum] = None
+    type: Optional[ModelTypeEnum] = None
     order_by: Optional[list[str]] = ["+id"]
 
     class Constants(Filter.Constants):

@@ -15,4 +15,4 @@ class AIModel(Base):
     version = Column(String(64), nullable=False)
     description = Column(String(255), nullable=True)
     model = Column(LargeBinary, nullable=False)
-    model_type = Column(SqlEnum(ModelTypeEnum), nullable=False)
+    type = Column(SqlEnum(ModelTypeEnum), nullable=False)

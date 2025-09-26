@@ -46,7 +46,7 @@ def test_create_ai_model_version_exists(  # pylint: disable=too-many-positional-
     data = {
         **fake_ai_model_to_create,
         "version": "1.0.2",
-        "model_type": "FLAKINESS_DETECTION",
+        "type": "FLAKINESS_DETECTION",
     }
     files = {"model": model_file}
 
@@ -118,7 +118,7 @@ def test_get_ai_model_file_ok(client, mock_db_session, fake_ai_models):
 
     params = {
         "project_id": fake_ai_models[0]["project_id"],
-        "model_type": fake_ai_models[0]["model_type"],
+        "type": fake_ai_models[0]["type"],
     }
     resp = client.get(f"{AI_MODEL_API}file", params=params)
 
@@ -155,7 +155,7 @@ def test_get_ai_model_file_not_found(client, mock_db_session, fake_ai_models):
 
     params = {
         "project_id": fake_ai_models[0]["project_id"],
-        "model_type": fake_ai_models[0]["model_type"],
+        "type": fake_ai_models[0]["type"],
     }
     resp = client.get(f"{AI_MODEL_API}file", params=params)
 

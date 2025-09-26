@@ -4,7 +4,7 @@
         "project_id": 250833,
         "version": "1.0.1",
         "description": "Test",
-        "model_type": "FLAKINESS_DETECTION"
+        "type": "FLAKINESS_DETECTION"
 
     },
     {
@@ -12,7 +12,7 @@
         "project_id": 250833,
         "version": "1.0.2",
         "description": "Test2",
-        "model_type": "FLAKINESS_DETECTION"
+        "type": "FLAKINESS_DETECTION"
 
     }
 ]
