@@ -138,7 +138,7 @@ pytest
 > pytest -s
 > ```
 
-## Create Tests :
+## Create Tests
 
 1. Create or update a test file in the folder `tests`
 2. Add a test data file (if needed) in the `tests/data/` directory
@@ -151,7 +151,7 @@ pytest
    return json.loads((shared_datadir / "ai_models.json").read_text())
    ```
 
-**(Optional)** Update or add helper functions in the `tests/mocks/` folder :
+__(Optional)__ Update or add helper functions in the `tests/mocks/` folder :
 
 If your test requires mocking a specific SQLAlchemy call that isn’t yet handled, you may need to add or extend a mock setup in `tests/mocks/`
 
