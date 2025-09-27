@@ -1,10 +1,10 @@
 """GitLab API module."""
 
 import logging
-from typing import Optional
 import requests
-from app.core.config import settings
+from typing import Optional
 from app.utils import constants
+from app.core.config import settings
 
 
 class GitLabApi:

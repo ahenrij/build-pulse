@@ -3,14 +3,13 @@
 import yaml
 import logging
 import glbuild
-from sqlalchemy.orm import Session
 from tqdm import tqdm
+from sqlalchemy.orm import Session
 
 from app.broker import publisher
 from app.db.session import SessionLocal
 from app.core.config import settings
-from app import dao
-from app import storage
+from app import dao, storage
 from app.schemas.job import JobCreate
 
 
