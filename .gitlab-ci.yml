@@ -22,10 +22,10 @@ build:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker build --target base -t $IMAGE_NAME:$IMAGE_TAG .
-    - docker save $IMAGE_NAME:$IMAGE_TAG > build.tar
+    - docker save $IMAGE_NAME:$IMAGE_TAG > image.tar
   artifacts:
     paths:
-      - build.tar
+      - image.tar
     expire_in: 1h
 
 
@@ -40,7 +40,7 @@ test:
   dependencies:
     - build
   script:
-    - docker load < build.tar
+    - docker load < image.tar
     - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
     - docker run --rm -v $CI_PROJECT_DIR:/app -w /app $IMAGE_NAME:$IMAGE_TAG-test bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
 
