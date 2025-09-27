@@ -6,10 +6,10 @@ def setup_mock_jobs(session, mocker, fake_jobs):
     mock_query = mocker.MagicMock()
 
     mocker.patch(
-        "app.services.gitlab_api.GitLabApi.get_log_file",
+        "app.services.gitlab_api.get_log_file",
         return_value=fake_jobs[0]["logs"],
     )
-    mocker.patch("app.broker.publisher.Publisher.broadcast", return_value=None)
+    mocker.patch("app.broker.publisher.broadcast", return_value=None)
 
     # filter_jobs query
     session.execute.return_value.scalars.return_value.all.return_value = fake_jobs
