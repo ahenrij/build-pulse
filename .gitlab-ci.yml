@@ -1,43 +1,86 @@
-variables:
-  CI_IMAGE_CURRENT: "${CI_REGISTRY}/${CI_PROJECT_PATH}:${CI_COMMIT_SHORT_SHA}"
-  CI_IMAGE_LATEST: "${CI_REGISTRY}/${CI_PROJECT_PATH}:latest"
-
 stages:
+  - build
   - lint
   - test
-  - build
+  - push
 
-linting:
-  image: python:3.11
-  stage: lint
-  script:
-    - pip install poetry
-    - poetry install
-    - poetry run pre-commit install
-    - poetry run pre-commit run --all-files
-test:
-  image: python:3.11
-  stage: test
+variables:
+  # GitLab Container Registry
+  IMAGE_NAME: "${CI_REGISTRY}/${CI_PROJECT_PATH}"
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
 
-  script:
-    - pip install poetry
-    - poetry install
-    - cp .env.example .env
-    - poetry run pytest --timeout=300 tests/
-
-build-image:
-  image: docker:20.10.16
+# ========================================
+# Build Docker image
+# ========================================
+build:
   stage: build
-  only:
-    - main
+  image: docker:24.0
   services:
-    - docker:20.10.16-dind
+    - docker:24.0-dind
   before_script:
     - docker info
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker build -t ${CI_IMAGE_CURRENT} -t ${CI_IMAGE_LATEST} -f Dockerfile .
-    - docker push ${CI_IMAGE_CURRENT}
-    - docker push ${CI_IMAGE_LATEST}
+    - docker build --target base -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker save $IMAGE_NAME:$IMAGE_TAG > build.tar
+  artifacts:
+    paths:
+      - build.tar
+    expire_in: 1h
+
+# ========================================
+# Linting
+# ========================================
+lint:
+  stage: lint
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  dependencies:
+    - build
+  script:
+    - docker load < build.tar
+    - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
+    - docker run --rm $IMAGE_NAME:$IMAGE_TAG-test poetry run pre-commit run --all-files
+
+# ========================================
+# Testing
+# ========================================
+test:
+  stage: test
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  dependencies:
+    - build
+  script:
+    - docker load < build.tar
+    - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
+    #- docker run --rm $IMAGE_NAME:$IMAGE_TAG-test poetry run pytest -v --maxfail=1 --disable-warnings -q
+    - docker run --rm $IMAGE_NAME:$IMAGE_TAG-test \
+        bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
+
+# ========================================
+# Push to registry
+# ========================================
+push:
+  stage: push
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  dependencies:
+    - build
+  before_script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker load < image.tar
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+    # Tag latest for default branch
+    - |
+      if [ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]; then
+        docker tag $IMAGE_NAME:$IMAGE_TAG $IMAGE_NAME:latest
+        docker push $IMAGE_NAME:latest
+      fi
   after_script:
     - docker logout ${CI_REGISTRY}
