@@ -42,8 +42,7 @@ test:
   script:
     - docker load < build.tar
     - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
-    - docker run --rm -v $CI_PROJECT_DIR:/app -w /app $IMAGE_NAME:$IMAGE_TAG-test \
-        bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
+    - docker run --rm -v $CI_PROJECT_DIR:/app -w /app $IMAGE_NAME:$IMAGE_TAG-test bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
 
 
 # ========================================
