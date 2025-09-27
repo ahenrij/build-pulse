@@ -31,17 +31,14 @@ build:
 # ========================================
 # Linting
 # ========================================
-lint:
+linting:
+  image: python:3.10-slim
   stage: lint
-  image: docker:24.0
-  services:
-    - docker:24.0-dind
-  dependencies:
-    - build
+  before_script:
+    - pip install poetry
+    - poetry install
   script:
-    - docker load < build.tar
-    - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
-    - docker run --rm $IMAGE_NAME:$IMAGE_TAG-test poetry run pre-commit run --all-files
+    - poetry run pre-commit run --all-files
 
 # ========================================
 # Testing
@@ -56,7 +53,6 @@ test:
   script:
     - docker load < build.tar
     - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
-    #- docker run --rm $IMAGE_NAME:$IMAGE_TAG-test poetry run pytest -v --maxfail=1 --disable-warnings -q
     - docker run --rm $IMAGE_NAME:$IMAGE_TAG-test \
         bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
 
