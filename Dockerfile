@@ -1,7 +1,7 @@
 # ======================================== #
 #               Base Image                 #
 # ======================================== #
-FROM python:3.10.5-slim-buster as base
+FROM python:3.10-slim AS base
 
 # Install missing packages and poetry
 RUN apt-get update \
