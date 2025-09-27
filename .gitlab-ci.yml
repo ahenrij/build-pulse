@@ -1,13 +1,28 @@
 stages:
+  - lint
   - build
-  #- lint
   - test
-  - push
+  - publish
 
 variables:
-  # GitLab Container Registry
   IMAGE_NAME: "${CI_REGISTRY}/${CI_PROJECT_PATH}"
   IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+
+
+
+# ========================================
+# Linting
+# ========================================
+linting:
+  image: python:3.10
+  stage: lint
+  before_script:
+    - pip install poetry
+    - poetry install
+  script:
+    - poetry run pre-commit install
+    - poetry run pre-commit run --all-files
+
 
 # ========================================
 # Build Docker image
@@ -28,7 +43,6 @@ build:
       - image.tar
     expire_in: 1h
 
-
 # ========================================
 # Testing
 # ========================================
@@ -42,14 +56,13 @@ test:
   script:
     - docker load < image.tar
     - docker build --target test -t $IMAGE_NAME:$IMAGE_TAG-test .
-    - docker run --rm -v $CI_PROJECT_DIR:/app -w /app $IMAGE_NAME:$IMAGE_TAG-test bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
-
+    - docker run --rm $IMAGE_NAME:$IMAGE_TAG-test bash -c "cp .env.example .env && poetry run pytest -v --timeout=300 --disable-warnings -q"
 
 # ========================================
 # Push to registry
 # ========================================
-push:
-  stage: push
+publish:
+  stage: publish
   image: docker:24.0
   services:
     - docker:24.0-dind
