@@ -10,7 +10,7 @@ from app.enums import FlakyHatEnum
 
 
 class Job(Base):
-    """Job Schema"""
+    """Job Model Class."""
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=False)
     stage = Column(String(64), nullable=False)

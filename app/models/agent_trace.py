@@ -1,18 +1,15 @@
-"""Agent trace model."""
+"""Agent Trace model."""
 
 from sqlalchemy import Column, BigInteger, String, ARRAY
-from app.db.base_class import Base
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import declared_attr
+
+from app.db.base_class import Base
 
 
 class AgentTrace(Base):
-    """Agent Trace Schema"""
+    """Agent Trace Model Class."""
 
-    @declared_attr.directive
-    def __tablename__(cls) -> str:
-        """Custom table name for the agent trace model."""
-        return "agent_trace"
+    __tablename__ = "agent_trace"
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)
     prompt = Column(String, nullable=False)

@@ -59,7 +59,6 @@ class AIModelDAO(BaseDAO[AIModel, AIModelCreate, AIModelUpdate]):
                 .all()
             )
         ]
-
         return versions
 
 

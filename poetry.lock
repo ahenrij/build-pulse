@@ -731,13 +731,13 @@ flake8 = "*"
 
 [[package]]
 name = "glbuild"
-version = "0.1.26"
+version = "0.1.27"
 description = "A lightweight library and CLI tool for historical GitLab build data and logs collection."
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "glbuild-0.1.26-py3-none-any.whl", hash = "sha256:993e40e9eeec15084e1b0c9231a3db225ef6242e5dbff350fd833b2f8f7b0b9f"},
-    {file = "glbuild-0.1.26.tar.gz", hash = "sha256:69f454a009611a81c97b2fcdf7650a40447bba856ea94ea21b5be567f3342321"},
+    {file = "glbuild-0.1.27-py3-none-any.whl", hash = "sha256:4ceca99c2837bc038fe6e0a8aa2cf4c45cb49f798ef7b88d301183ec8ce21353"},
+    {file = "glbuild-0.1.27.tar.gz", hash = "sha256:85addfc46834501fd4095d038de24531d2a9bbfae51228e6e3c50a50de969c55"},
 ]
 
 [package.dependencies]

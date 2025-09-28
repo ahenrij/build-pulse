@@ -1,4 +1,4 @@
-"""AI model models."""
+"""AIModel model."""
 
 from sqlalchemy import Column, BigInteger, String, LargeBinary
 from app.db.base_class import Base
@@ -8,7 +8,9 @@ from app.enums import ModelTypeEnum
 
 
 class AIModel(Base):
-    """AI_model Schema"""
+    """AIModel Model Class."""
+
+    __tablename__ = "ai_model"
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)
     project_id = Column(BigInteger, nullable=False)

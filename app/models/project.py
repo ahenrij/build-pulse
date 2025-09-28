@@ -1,4 +1,4 @@
-"""Project models."""
+"""Project model."""
 
 from sqlalchemy import TIMESTAMP, Integer, BigInteger, Column, String
 from sqlalchemy.dialects.postgresql import JSONB
