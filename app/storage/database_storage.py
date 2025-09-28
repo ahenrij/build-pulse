@@ -48,4 +48,4 @@ class DatabaseStorage(AbstractStorage):
     ):
         """Save pipeline YAML configuration file for each pipeline run (not for each job)."""
         obj = {"id": pipeline_id, "config": yaml_content, "project_id": project_id}
-        return self.pipeline_dao.upsert(self.db, obj)
+        return self.pipeline_dao.upsert(self.db, [obj])
