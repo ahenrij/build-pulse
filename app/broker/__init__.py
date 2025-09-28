@@ -1,3 +1,3 @@
 """Message Broker Module."""
 
-from .publisher import publisher  # noqa
+from .publish import publisher  # noqa
