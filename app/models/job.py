@@ -38,5 +38,4 @@ class Job(Base):
     flaky_hat = Column(
         SqlEnum(FlakyHatEnum), default=FlakyHatEnum.NOT_PREDICTED, nullable=False
     )
-    manifest = Column(JSONB, nullable=True)
     failure_category = Column(String(255), nullable=True)

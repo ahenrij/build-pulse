@@ -1,8 +1,7 @@
 """Job Service Module."""
 
-import yaml
 import logging
-import glbuild
+from glbuild import GitLabBuild
 from tqdm import tqdm
 from sqlalchemy.orm import Session
 
@@ -17,32 +16,13 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
-class ReplaceUnknownTagsLoader(yaml.SafeLoader):
-    """Custom YAML Loader to replace unknown tags like `!reference` with their actual values."""
-
-    def replace_unknown(self, node):
-        """Replace unknown tags with their string representation, keeping the reference value."""
-        return f"{node.tag} {node.value}"  # Example: `!reference [.if-merged]` → `"!reference [.if-merged]"`
-
-
-ReplaceUnknownTagsLoader.add_constructor(
-    "*", ReplaceUnknownTagsLoader.replace_unknown
-)  # Handle all unknown tags
-
-
 class JobService:
     """Job Service Class."""
 
     def collect_and_integrate(self):
         """Collect and integrate historical job data from projects."""
         with SessionLocal() as db:
-            glb = glbuild.GitLabBuild(
-                base_url=settings.GITLAB_BASE_URL,
-                token=settings.GITLAB_PAT,
-                projects=settings.GITLAB_PROJECTS,
-                only_failure_logs=False,
-                storage=storage.DatabaseStorage(db, dao.job),
-            )
+            glb = self._get_gitlab_build(db)
             completed = glb.start(
                 n_last=settings.GITLAB_MAX_HISTORICAL_BUILDS,
                 refresh=True,
@@ -50,95 +30,12 @@ class JobService:
             if not completed:
                 logger.warning("Data collection did not complete successfully")
                 return
-            self.store_manifests()
             self.post_processing(db)
-
-    def store_manifests(self):
-        """Retrieve and store YAML manifest files as JSONB in the database."""
-        with SessionLocal() as db:
-            glb = glbuild.GitLabBuild(
-                base_url=settings.GITLAB_BASE_URL,
-                token=settings.GITLAB_PAT,
-                projects=settings.GITLAB_PROJECTS,
-                only_failure_logs=False,
-                storage=storage.DatabaseStorage(db, dao.job),
-            )
-
-            for project_id in settings.GITLAB_PROJECTS:
-                logger.info("Fetching manifests for project %s...", project_id)
-
-                jobs = dao.job.get_jobs_for_project(db, project_id)
-
-                for job in jobs:
-                    if not job.branch:
-                        logger.warning(
-                            "Skipping job %s - No branch information.", job.id
-                        )
-                        continue
-
-                    if not job.commit or "id" not in job.commit or not job.commit["id"]:
-                        logger.warning(
-                            "Skipping job %s - No valid commit SHA found.", job.id
-                        )
-                        continue
-
-                    commit_sha = job.commit["id"]
-                    logger.info(
-                        "Fetching YAML for project %s, commit %s...",
-                        project_id,
-                        commit_sha,
-                    )
-
-                    # Fetch YAML File
-                    manifest_yaml = glb.retrieve_pipeline_yaml(project_id, commit_sha)
-
-                    if not manifest_yaml:
-                        logger.warning(
-                            "Failed to retrieve YAML for job %s on branch %s",
-                            job.id,
-                            job.branch,
-                        )
-                        continue
-
-                    try:
-                        # Custom loader to replace unknown YAML tags with their actual values
-                        yaml_dict = yaml.load(  # nosec B506
-                            manifest_yaml, Loader=ReplaceUnknownTagsLoader
-                        )
-
-                        if not isinstance(yaml_dict, dict):
-                            logger.warning(
-                                "Skipping job %s - YAML is not a valid dictionary.",
-                                job.id,
-                            )
-                            continue
-
-                        # Store the manifest in JSONB column
-                        dao.job.update_manifest(db, job.id, yaml_dict)
-
-                        logger.info(
-                            "Manifest stored as JSONB for job %s (Branch: %s).",
-                            job.id,
-                            job.branch,
-                        )
-
-                    except yaml.YAMLError as e:
-                        logger.warning(
-                            "Skipping job %s - YAML parsing error: %s", job.id, e
-                        )
-
-            logger.info("Manifest files successfully stored!")
 
     def update_logs(self):
         """Update logs collection."""
         with SessionLocal() as db:
-            glb = glbuild.GitLabBuild(
-                base_url=settings.GITLAB_BASE_URL,
-                token=settings.GITLAB_PAT,
-                projects=settings.GITLAB_PROJECTS,
-                only_failure_logs=False,
-                storage=storage.DatabaseStorage(db, dao.job),
-            )
+            glb = self._get_gitlab_build(db)
             for project_id in settings.GITLAB_PROJECTS:
                 logger.info("Updating logs for project %s...", project_id)
                 jobs = dao.job.successful_jobs_without_logs(db, project_id)
@@ -168,6 +65,17 @@ class JobService:
         with SessionLocal() as db:
             job = dao.job.get_job_by_id(db, job_id)
             return dao.job.update(db=db, db_obj=job, obj_in=job_update_data)
+
+    def _get_gitlab_build(self, db: Session) -> GitLabBuild:
+        """Factory for GitLabBuild with injected settings and storage."""
+        return GitLabBuild(
+            base_url=settings.GITLAB_BASE_URL,
+            token=settings.GITLAB_PAT,
+            projects=settings.GITLAB_PROJECTS,
+            only_failure_logs=settings.COLLECT_ONLY_FAILURE_LOGS,
+            storage=storage.DatabaseStorage(db, dao.job, dao.pipeline),
+            extract_config_file_versions=settings.EXTRACT_CONFIG_FILE_VERSIONS,
+        )
 
 
 job = JobService()

@@ -6,7 +6,7 @@ from app.db.base_class import Base
 
 
 class Project(Base):
-    """Job Model Class."""
+    """Project Model Class."""
 
     id = Column(BigInteger, primary_key=True, index=True, autoincrement=False)
     name = Column(String(255), nullable=False)

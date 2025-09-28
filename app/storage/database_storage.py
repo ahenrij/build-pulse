@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from glbuild.storage.abstract_storage import AbstractStorage
 
 from app.dao.job_dao import JobDAO
+from app.dao.pipeline_dao import PipelineDAO
 
 
 logging.basicConfig(level=logging.INFO)
@@ -14,12 +15,13 @@ logging.basicConfig(level=logging.INFO)
 class DatabaseStorage(AbstractStorage):
     """SQL Database Storage Class."""
 
-    def __init__(self, db: Session, job_dao: JobDAO):
+    def __init__(self, db: Session, job_dao: JobDAO, pipeline_dao: PipelineDAO):
         """SQL Database storage constructor."""
         super().__init__()
         self._logger = logging.getLogger(__name__)
         self.db = db
         self.job_dao = job_dao
+        self.pipeline_dao = pipeline_dao
 
     def ensure_storage_available(self):
         """Create data directories if not exists."""
@@ -45,4 +47,5 @@ class DatabaseStorage(AbstractStorage):
         self, project_id: int, pipeline_id: int, yaml_content: str
     ):
         """Save pipeline YAML configuration file for each pipeline run (not for each job)."""
-        raise NotImplementedError("This method should be override in concrete class.")
+        obj = {"id": pipeline_id, "config": yaml_content, "project_id": project_id}
+        return self.pipeline_dao.upsert(self.db, obj)

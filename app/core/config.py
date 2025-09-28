@@ -35,6 +35,10 @@ class Settings(BaseSettings):
 
     DATA_REFRESH_INTERVAL: Optional[int] = None
 
+    COLLECT_ONLY_FAILURE_LOGS: bool = True
+
+    EXTRACT_CONFIG_FILE_VERSIONS: bool = False
+
     DATA_STORE_URL: str
 
     MESSAGE_BROKER_URL: str
