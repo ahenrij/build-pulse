@@ -1,6 +1,7 @@
 """Main FastAPI entry point."""
 
 import logging
+import threading
 import uvicorn
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
@@ -26,16 +27,23 @@ def configure_scheduler(app: FastAPI):
     app.scheduler.start()
 
 
+def background_tasks():
+    """Launch background tasks on startup."""
+    services.project.update_projects()
+    # services.job.update_logs()
+    services.job.collect_and_integrate()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # noqa
     """API lifespan."""
     # on app startup
+    threading.Thread(target=background_tasks, daemon=True).start()
+
     app.scheduler = None
-    services.project.update_projects()
-    # services.job.update_logs()
-    services.job.collect_and_integrate()
     if settings.DATA_REFRESH_INTERVAL:
         configure_scheduler(app)
+
     yield
     # on app shutdown
     if app.scheduler:
